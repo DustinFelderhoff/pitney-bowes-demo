@@ -8,11 +8,6 @@ Expected files (populated by `../tools/fetch-assets.ps1`, which also writes `man
 - `automated-disputes.png`
 - `accurate-carrier-4x-2.png`
 - `sustainable-shipping.png`
-- `explainable-data.png`
-- `proactive-alerts.png` (downloaded from the CDN's `proactive-alerts-p-500.png`)
-- `yosi-clip-1-question-time-frame.gif`
-- `yosi-clip-2-month-to-date-answer.gif`
-- `yosi-clip-3-accessorial-breakdown.gif`
 
 All files are publicly available marketing material from intelligentaudit.com (current product; not
 a behind-login screenshot; not Dustin's own build). Source pages and CDN URLs are listed in

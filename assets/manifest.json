@@ -1,7 +1,7 @@
 ﻿{
     "source":  "intelligentaudit.com public marketing pages",
     "note":  "Publicly available marketing material from intelligentaudit.com (current product; not a behind-login screenshot; not Dustin\u0027s own build). Downloaded for offline display with attribution.",
-    "downloaded_at":  "2026-12-17T19:12:56Z",
+    "downloaded_at":  "2026-12-17T21:52:38Z",
     "assets":  [
                    {
                        "file":  "farbi-hero-2.png",
@@ -55,51 +55,6 @@
                        "caption":  "Sustainable shipping insights â€” reduce carbon footprint with actionable emissions data.",
                        "status":  "ok",
                        "bytes":  17047,
-                       "error":  null
-                   },
-                   {
-                       "file":  "explainable-data.png",
-                       "url":  "https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5ebe5645f7c0cd3a45aa2_explainable-data.png",
-                       "page":  "https://www.intelligentaudit.com/products/anomaly-detection",
-                       "caption":  "DeepDetectAI â€” explainable data to pinpoint the root cause.",
-                       "status":  "ok",
-                       "bytes":  12154,
-                       "error":  null
-                   },
-                   {
-                       "file":  "proactive-alerts.png",
-                       "url":  "https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5ebe5e184630887f39f1b_proactive-alerts-p-500.png",
-                       "page":  "https://www.intelligentaudit.com/products/anomaly-detection",
-                       "caption":  "DeepDetectAI â€” proactive alerts to stop the problem before it spreads.",
-                       "status":  "ok",
-                       "bytes":  8605,
-                       "error":  null
-                   },
-                   {
-                       "file":  "yosi-clip-1-question-time-frame.gif",
-                       "url":  "https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/6abfebf48af7e5d4ca061675_Yosi-Clip-1-Question-time-frame-1-5-1.gif",
-                       "page":  "https://www.intelligentaudit.com/products/yosi",
-                       "caption":  "Yosiâ„¢ clip 1 â€” question: time frame.",
-                       "status":  "ok",
-                       "bytes":  508416,
-                       "error":  null
-                   },
-                   {
-                       "file":  "yosi-clip-2-month-to-date-answer.gif",
-                       "url":  "https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/6abff2afe295fd8f60621134_Yosi-Clip-2-Month-to-date-answer-1-5-1.gif",
-                       "page":  "https://www.intelligentaudit.com/products/yosi",
-                       "caption":  "Yosiâ„¢ clip 2 â€” month-to-date answer.",
-                       "status":  "ok",
-                       "bytes":  1237969,
-                       "error":  null
-                   },
-                   {
-                       "file":  "yosi-clip-3-accessorial-breakdown.gif",
-                       "url":  "https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/6abff2af36059ceda8b11d2f_Yosi-Clip-3-Accessorial-breakdown-1-5-1.gif",
-                       "page":  "https://www.intelligentaudit.com/products/yosi",
-                       "caption":  "Yosiâ„¢ clip 3 â€” accessorial breakdown.",
-                       "status":  "ok",
-                       "bytes":  1621120,
                        "error":  null
                    }
                ]
