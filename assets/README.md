@@ -9,8 +9,8 @@ Expected files (populated by `../tools/fetch-assets.ps1`, which also writes `man
 - `accurate-carrier-4x-2.png`
 - `sustainable-shipping.png`
 
-All files are publicly available marketing material from intelligentaudit.com (current product; not
-a behind-login screenshot; not Dustin's own build). Source pages and CDN URLs are listed in
+All files are publicly available marketing material from intelligentaudit.com (current product page; not
+a behind-the-login screenshot). Source pages and CDN URLs are listed in
 `../README.md` and in the `fetch-assets.ps1` manifest.
 
 If a file is missing, `index.html` falls back to the public CDN URL and then to an attributed
