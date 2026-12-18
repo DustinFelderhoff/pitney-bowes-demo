@@ -263,6 +263,58 @@
   .audit-card.checks li { background: var(--blue-bg); color: var(--blue-dark); }
   .audit-card.exceptions li { background: var(--green-bg); color: var(--green); }
   .audit-fit { margin-top: 14px; }
+
+  /* ---------- How I build with AI ---------- */
+  .bignums.five { grid-template-columns: repeat(5, 1fr); }
+  .src-tag { font-size: .78rem; color: #cfe0f7; margin: 0 0 16px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tool-card h4 { margin: 0 0 4px; font-size: 1.04rem; color: var(--navy); }
+  .tool-card .who { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--blue-dark); }
+  .tool-card p { margin: 0 0 8px; font-size: .9rem; }
+  .tool-card ul { margin: 0; padding-left: 18px; font-size: .88rem; }
+  .tool-card li { margin-bottom: 4px; }
+  .adopt { background: #0b2545; color: #dbe6f5; border-radius: var(--radius); padding: 22px; }
+  .adopt h3 { color: #fff; margin: 0 0 6px; font-size: 1.25rem; }
+  .adopt > p { margin: 0 0 16px; font-size: .95rem; max-width: 860px; }
+  .adopt-table { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 1px; background: rgba(255, 255, 255, .15); border-radius: 12px; overflow: hidden; }
+  .adopt-table > div { background: #0f2f57; padding: 11px 14px; font-size: .88rem; }
+  .adopt-table .h { background: #133a6b; font-weight: 750; color: #fff; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
+  .adopt-table .astep { font-weight: 700; color: #9ecbff; }
+  .adopt-table .win { color: #b9f0d4; font-weight: 650; }
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .principle { display: flex; flex-direction: column; }
+  .principle .pn { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); margin: 0 0 4px; }
+  .principle h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
+  .principle .one { margin: 0 0 10px; font-size: .92rem; }
+  .principle .applied { background: #f3f6fb; border-radius: 10px; padding: 10px 12px; font-size: .86rem; margin-top: auto; }
+  .principle .applied strong { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .principle .applied ul { margin: 0; padding-left: 18px; }
+  .principle .applied li { margin-bottom: 3px; }
+  .principle.span-2 { grid-column: 1 / -1; }
+  .anatomy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+  .anat { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+  .anat:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; font-weight: 800; color: var(--blue); }
+  .anat .lvl { display: inline-block; font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+  .anat.a1 .lvl { background: var(--blue-bg); color: var(--blue-dark); }
+  .anat.a2 .lvl { background: #eef2f7; color: #51607a; }
+  .anat.a3 .lvl { background: var(--amber-bg); color: var(--amber); }
+  .anat.a4 .lvl { background: var(--green-bg); color: var(--green); }
+  .anat h4 { margin: 0 0 4px; font-size: .95rem; color: var(--navy); }
+  .anat p { margin: 0; font-size: .82rem; color: var(--muted); }
+  .anat code { font-size: .78rem; }
+  .loop-note { margin-top: 12px; font-size: .84rem; color: var(--muted); text-align: center; }
+  @media (max-width: 1000px) { .bignums.five { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    .tool-grid, .principles { grid-template-columns: 1fr; }
+    .principle.span-2 { grid-column: auto; }
+    .anatomy { grid-template-columns: 1fr; gap: 26px; }
+    .anat:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
+    .adopt-table { grid-template-columns: 1fr; }
+    .adopt-table .h { display: none; }
+    .adopt-table [data-co]::before { content: attr(data-co) ": "; font-weight: 750; color: #9ecbff; }
+    .adopt-table .astep { background: #133a6b; }
+    .bignums.five { grid-template-columns: repeat(2, 1fr); }
+  }
   .bynum { margin-bottom: 14px; }
   .bynum h4 { margin: 0 0 2px; font-size: 1rem; color: var(--navy); }
   .bynum .sub { margin: 0 0 12px; }
@@ -488,9 +540,10 @@
     <nav class="topnav" aria-label="Portfolio sections">
       <ul class="tabs" id="tabs">
         <li><a class="tab" href="#overview" data-view="overview">Overview</a></li>
+        <li><a class="tab" href="#ai" data-view="ai">How I build with AI</a></li>
         <li><a class="tab" href="#intelligent-audit" data-view="intelligent-audit">Intelligent Audit</a></li>
-        <li><a class="tab" href="#charter" data-view="charter">Charter Communications</a></li>
-        <li><a class="tab" href="#nymbl" data-view="nymbl">Nymbl Science</a></li>
+        <li><a class="tab" href="#charter" data-view="charter">Charter</a></li>
+        <li><a class="tab" href="#nymbl" data-view="nymbl">Nymbl</a></li>
         <li><a class="tab" href="#amp-robotics" data-view="amp-robotics">AMP Robotics</a></li>
         <li><a class="tab" href="#earlier-roles" data-view="earlier-roles">Earlier roles</a></li>
         <li><a class="tab" href="#independent" data-view="independent">Independent builds</a></li>
@@ -515,6 +568,7 @@
         Intelligent Audit, I replaced manual carrier-invoice retyping with a ChatGPT parser and a human-review gate.
       </p>
       <div class="hero-actions">
+        <a class="btn-hero" href="#ai">How I build with AI →</a>
         <a class="btn-hero" href="#intelligent-audit">See the featured deep-dive →</a>
         <a class="btn-hero ghost" href="#career-path">How my role changed</a>
       </div>
@@ -566,6 +620,7 @@
         <h2>Role by role</h2>
       </div>
       <div class="tab-cards">
+        <a class="card tab-card featured" href="#ai"><p class="kicker">Main selling point</p><h3>How I build with AI</h3><p>AI tooling other feature teams use, the seven principles behind it, and how I get teams to trust it.</p></a>
         <a class="card tab-card featured" href="#intelligent-audit"><p class="kicker">Featured · interactive</p><h3>Intelligent Audit</h3><p>ChatGPT invoice parser, confidence gate, a failed launch and the relaunch that stuck. Includes a simulator.</p></a>
         <a class="card tab-card" href="#charter"><p class="kicker">Current role</p><h3>Charter Communications</h3><p>Merger integration, experimentation, a design system, and an AI toolchain that turns requirements into stories.</p></a>
         <a class="card tab-card" href="#nymbl"><p class="kicker">Regulated product</p><h3>Nymbl Science</h3><p>HIPAA / SOC 2 release governance and an onboarding flow cut from 42 touchpoints to 12.</p></a>
@@ -580,6 +635,239 @@
 <!-- ================================================================ -->
 <!-- INTELLIGENT AUDIT (featured)                                      -->
 <!-- ================================================================ -->
+<!-- HOW I BUILD WITH AI (#ai) -->
+<section class="view" id="ai" aria-labelledby="ai-h">
+  <div class="vhero feature">
+    <div class="wrap">
+      <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Tools for feature teams <span class="dot-sep"></span> Designed to be trusted</p>
+      <h2 id="ai-h">I build AI tooling that other feature teams use, and I design it so they trust it.</h2>
+      <p class="lede">Reusable skills, guardrails, and confirmation gates that turn requirements into delivery work, with a human confirming every decision that matters.</p>
+      <div class="bignums five">
+        <div class="bignum"><div class="v">18</div><div class="k">skills on a Jira MCP</div></div>
+        <div class="bignum"><div class="v">20</div><div class="k">steering rules enforced on every interaction</div></div>
+        <div class="bignum"><div class="v">9-doc</div><div class="k">domain knowledge base</div></div>
+        <div class="bignum"><div class="v">240 / 120</div><div class="k">tickets / days behind the epic routing map</div></div>
+        <div class="bignum"><div class="v">5</div><div class="k">customer segments covered per requirement</div></div>
+      </div>
+      <p class="src-tag">Source: my work as Senior Product Manager at Charter Communications, Jul 2025 – present.</p>
+      <div class="hero-actions">
+        <a class="btn-hero" href="#ai-principles">My seven principles ↓</a>
+        <a class="btn-hero ghost" href="#ai-adoption">How I got teams to adopt it</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Tools for other teams -->
+    <div class="block" id="ai-tools">
+      <div class="section-head">
+        <p class="kicker">Charter Communications</p>
+        <h3>Tools I built for other teams</h3>
+        <p>PMs across the org hand-wrote stories, test plans, and defect reports with no shared standard, so acceptance criteria and edge-case coverage varied by author. I built shared tooling instead of another template.</p>
+      </div>
+      <div class="tool-grid">
+        <div class="card tool-card">
+          <p class="who">Requirements → Jira</p>
+          <h4>BRD-to-story toolchain</h4>
+          <p>Turns product requirements into stories, test plans, and defect reports.</p>
+          <ul>
+            <li><strong>18 skills</strong> on a Jira MCP with a cache-first architecture</li>
+            <li><strong>20 steering rules</strong> that enforce formatting, epic naming, and hierarchy on every interaction</li>
+            <li>Backed by a <strong>9-document</strong> domain knowledge base</li>
+          </ul>
+        </div>
+        <div class="card tool-card">
+          <p class="who">AI recommends, PM confirms</p>
+          <h4>Epic router</h4>
+          <p>Unlinked tickets piled up because epic assignment depended on tribal knowledge.</p>
+          <ul>
+            <li>JQL surfaces the unlinked tickets</li>
+            <li>A routing map learned from <strong>240 real tickets over 120 days</strong>, with confidence levels</li>
+            <li>A confirmation gate before any link is written; accuracy improved with each confirmation</li>
+          </ul>
+        </div>
+        <div class="card tool-card">
+          <p class="who">Coverage you can audit</p>
+          <h4>Segment-variant orchestrator</h4>
+          <p>One story per requirement left customer-segment differences unaddressed and untraceable.</p>
+          <ul>
+            <li>Maps each requirement to <strong>5 customer segments</strong> and generates variant stories</li>
+            <li>Emits a coverage matrix: a traceability grid back to the source requirement</li>
+            <li><a href="#charter">Try the traceability demo on the Charter tab</a> (invented sample content)</li>
+          </ul>
+        </div>
+        <div class="card tool-card">
+          <p class="who">Co-developed with AWS</p>
+          <h4>AI-driven development lifecycle</h4>
+          <p>Delivery ran as a sequential SDLC (BRD refinement, enablement, story creation, spec authoring) that lost context at every handoff.</p>
+          <ul>
+            <li>AI participates at each gate, with a defined handoff contract</li>
+            <li>The PM reviews at every gate instead of transcribing</li>
+            <li>Documented and run as a pilot</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adoption pattern -->
+    <div class="block" id="ai-adoption">
+      <div class="adopt">
+        <p class="kicker" style="color:#9ecbff;font-size:.72rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px">The differentiator</p>
+        <h3>How I got teams to adopt it: the same play, twice</h3>
+        <p>Shipping AI that works is the easy half. Twice, at two companies, the team didn't trust what the AI produced. Both times I made the same moves, and both times the second wave stuck.</p>
+        <div class="adopt-table" role="group" aria-label="Adoption pattern at Intelligent Audit and Charter">
+          <div class="h">Step</div>
+          <div class="h">Intelligent Audit · invoice parser</div>
+          <div class="h">Charter · Jira toolchain</div>
+
+          <div class="astep">1 · Trust broke</div>
+          <div data-co="Intelligent Audit">Low-confidence extractions were auto-accepted; the offshore ops team began re-checking everything by hand.</div>
+          <div data-co="Charter">Technically correct output sat unused because PMs didn't trust the epic recommendations.</div>
+
+          <div class="astep">2 · Pulled back</div>
+          <div data-co="Intelligent Audit">I pulled the automation back.</div>
+          <div data-co="Charter">I pulled the automation back.</div>
+
+          <div class="astep">3 · Trained</div>
+          <div data-co="Intelligent Audit">Three hands-on training sessions with the ops team.</div>
+          <div data-co="Charter">A workshop with a curriculum, prompt cheat sheets, and 3 guided exercises.</div>
+
+          <div class="astep">4 · Human confirms</div>
+          <div data-co="Intelligent Audit">A confidence threshold routes low-confidence results to human review; ops own the must-match rules.</div>
+          <div data-co="Charter">Approval redesigned so the AI recommends and the PM confirms.</div>
+
+          <div class="astep">5 · Result</div>
+          <div class="win" data-co="Intelligent Audit">The relaunch stuck.</div>
+          <div class="win" data-co="Charter">The second adoption wave stuck.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seven principles -->
+    <div class="block" id="ai-principles">
+      <div class="section-head">
+        <p class="kicker">Operating principles</p>
+        <h3>My seven principles for reliable AI tools</h3>
+        <p>They draw on spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC, adapted from building agent systems of my own.</p>
+      </div>
+      <div class="principles">
+        <div class="card principle">
+          <p class="pn">Principle 1</p>
+          <h4>Progressive disclosure</h4>
+          <p class="one">Load only the minimum context each step needs, instead of dumping every instruction and the full chat history into one prompt.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>Charter: 20 always-on steering rules, 18 skills loaded on demand, and a 9-document knowledge base behind a cache-first design.</li>
+            <li>Hermes Agent: context retention classes (critical, durable, session, ephemeral) that auto-compress at 85% capacity.</li>
+            <li>My agent projects: a lean global steering file, with domain rules isolated in on-demand skill files and compact artifacts passed between stages.</li>
+          </ul></div>
+        </div>
+        <div class="card principle">
+          <p class="pn">Principle 2</p>
+          <h4>Artifact-gated state machines</h4>
+          <p class="one">Files on disk, not the context window, are the source of truth between decisions.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>Charter AI-DLC: AI participates at each gate with a defined handoff contract, and the PM reviews.</li>
+            <li>My pipelines: every stage writes one concrete artifact and updates a state file, so runs survive crashes and smaller models don't suffer context rot.</li>
+          </ul></div>
+        </div>
+        <div class="card principle">
+          <p class="pn">Principle 3</p>
+          <h4>Separation of concerns &amp; least privilege</h4>
+          <p class="one">Separate read-only planning from write-capable execution, and give each agent the narrowest scope and toolset.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>Hermes Agent: 4 personas, each with a tool whitelist, iteration cap, and blocked actions. A handoff contract makes the parent verify every side effect. 65 tools audited across 26 toolsets, and zero unverified-artifact incidents since shipping.</li>
+            <li>Separate planning, building, and auditing agents, so no agent grades its own work or overwrites protected source files.</li>
+          </ul></div>
+        </div>
+        <div class="card principle">
+          <p class="pn">Principle 4</p>
+          <h4>Heterogeneous model routing</h4>
+          <p class="one">Match model capability and cost to the complexity of the task.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>High-synthesis strategy and writing go to stronger paid models.</li>
+            <li>Atomic research, verification, and simulation go to cheaper or free tiers, with automatic fallback on rate limits.</li>
+          </ul></div>
+        </div>
+        <div class="card principle">
+          <p class="pn">Principle 5</p>
+          <h4>Adaptive granularity</h4>
+          <p class="one">Decompose a task only until atomic workers succeed, and no further, so the output keeps its narrative cohesion.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>A decomposer agent picks single-pass (coarse) or sub-task (fine) execution based on the task's complexity.</li>
+          </ul></div>
+        </div>
+        <div class="card principle">
+          <p class="pn">Principle 6</p>
+          <h4>Closed-loop reflexion &amp; skill evolution</h4>
+          <p class="one">Improve by turning post-run evaluations into updated rules, rubrics, and skills on disk, not by retraining.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>Charter epic router: accuracy improved with each PM confirmation.</li>
+            <li>A reflector step runs after critic scoring, distills winning patterns and recurring flags into memory, and patches the skill files.</li>
+          </ul></div>
+        </div>
+        <div class="card principle span-2">
+          <p class="pn">Principle 7</p>
+          <h4>Evals over intuition</h4>
+          <p class="one">Measure every structural change to a prompt, skill, or decomposition against repeatable rubrics.</p>
+          <div class="applied"><strong>Where I've applied it</strong><ul>
+            <li>Intelligent Audit: a confidence threshold with human review, so uncertainty becomes an explicit queue instead of a silent error.</li>
+            <li>Story Sundays: a four-layer test gate (unit, hooks, integration on real Postgres, end-to-end), plus a dual-track A/B test compared weekly.</li>
+            <li>My agent projects: a logged granularity benchmark and periodic coarse-vs-fine A/B trials scored by independent critic agents, keeping the splits that help and pruning the ones that hurt.</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anatomy of a reusable skill -->
+    <div class="block" id="ai-anatomy">
+      <div class="section-head">
+        <p class="kicker">How the pieces fit</p>
+        <h3>Anatomy of a reusable skill</h3>
+        <p>What a feature team actually picks up when it uses one of my tools.</p>
+      </div>
+      <div class="anatomy" role="list" aria-label="Skill architecture, in order">
+        <div class="anat a1" role="listitem"><span class="lvl">Always loaded</span><h4>Global steering file</h4><p>Lean, always-on rules: formatting, naming, hierarchy, and what never to do.</p></div>
+        <div class="anat a2" role="listitem"><span class="lvl">Loaded on match</span><h4>Skill files</h4><p>Domain instructions that load only when the task matches the skill's trigger.</p></div>
+        <div class="anat a3" role="listitem"><span class="lvl">On disk</span><h4>Stage artifacts + state file</h4><p>One artifact per stage and a state file record progress, so work resumes after a crash.</p></div>
+        <div class="anat a4" role="listitem"><span class="lvl">Independent</span><h4>Checker</h4><p>A separate agent or human verifies the output. The builder never grades its own work.</p></div>
+      </div>
+      <p class="loop-note">↺ The checker's findings flow back into the steering file and skill files: closed-loop reflexion (principle 6).</p>
+    </div>
+
+    <!-- Portfolio note -->
+    <div class="block" id="ai-portfolio">
+      <div class="pm-note">
+        <p class="kicker">Built the same way</p>
+        <h3>This portfolio</h3>
+        <p>I produced this site with the workflow above: separate research, building, and independent fact-check agents, each with write access scoped to its own files. Every number was traced to an evidence record before publishing.</p>
+      </div>
+    </div>
+
+    <!-- Quick reference -->
+    <div class="block" id="ai-reference">
+      <div class="section-head">
+        <p class="kicker">Quick reference</p>
+        <h3>Principle → what it prevents → where I applied it</h3>
+      </div>
+      <div class="fit-wrap">
+        <table class="fit-table">
+          <thead><tr><th scope="col">Principle</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Progressive disclosure</td><td>Bloated prompts where instructions get diluted or ignored</td><td>Charter steering rules + on-demand skills; Hermes 85% auto-compression</td></tr>
+            <tr><td>2 · Artifact-gated state machines</td><td>Context rot, lost handoffs, and lost work after a crash</td><td>Charter AI-DLC gates; one artifact per stage plus a state file</td></tr>
+            <tr><td>3 · Least privilege</td><td>Agents overwriting source files or grading their own work</td><td>Hermes personas with tool whitelists; separate plan / build / audit agents</td></tr>
+            <tr><td>4 · Model routing</td><td>Overspending on simple tasks and stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for atomic work, automatic fallback</td></tr>
+            <tr><td>5 · Adaptive granularity</td><td>Over-splitting that loses cohesion, or under-splitting that overwhelms a worker</td><td>Decomposer choosing coarse vs. fine execution</td></tr>
+            <tr><td>6 · Closed-loop reflexion</td><td>Repeating the same mistakes run after run</td><td>Charter epic router learning from confirmations; reflector patching skills</td></tr>
+            <tr><td>7 · Evals over intuition</td><td>Structural changes judged by gut feel</td><td>Intelligent Audit confidence gate; Story Sundays test gate and A/B; critic-scored A/B trials</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTELLIGENT AUDIT (featured) -->
 <section class="view" id="intelligent-audit" aria-labelledby="ia-h">
   <div class="vhero feature">
     <div class="wrap">
