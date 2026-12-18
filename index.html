@@ -13,180 +13,166 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EDF%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --navy: #0b2545;
-    --navy-2: #13315c;
-    --ink: #172033;
-    --muted: #5b6779;
-    --line: #dde3ec;
-    --bg: #f5f7fb;
-    --card: #ffffff;
-    --blue: #1683fb;
-    --blue-dark: #0b5fc4;
-    --blue-bg: #e8f1fe;
-    --green: #0f7a55;
-    --green-bg: #e7f6ee;
-    --amber: #9a5b00;
-    --amber-bg: #fff4e0;
-    --red: #b42318;
-    --red-bg: #fdecea;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 26px rgba(16, 24, 40, .06);
+    --navy: #0b2545; --navy-2: #13315c; --ink: #172033; --muted: #5b6779; --line: #dde3ec;
+    --bg: #f5f7fb; --card: #ffffff; --blue: #1683fb; --blue-dark: #0b5fc4; --blue-bg: #e8f1fe;
+    --green: #0f7a55; --green-bg: #e7f6ee; --amber: #9a5b00; --amber-bg: #fff4e0; --red: #b42318; --red-bg: #fdecea;
+    --radius: 14px; --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 26px rgba(16, 24, 40, .06);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--ink); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   a { color: var(--blue-dark); }
   a:hover { text-decoration-thickness: 2px; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: .86em; background: #eef2f8; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
-  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: #eef2f8; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
   [id] { scroll-margin-top: 78px; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
   .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; color: var(--navy); padding: 10px 14px; z-index: 100; border-radius: 0 0 8px 0; }
   .skip-link:focus { left: 0; }
   :focus-visible { outline: 3px solid rgba(22, 131, 251, .55); outline-offset: 2px; border-radius: 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+  .sub { margin: 0; font-size: .86rem; color: var(--muted); }
+  .foot-note { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+  .mk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; flex: none; }
+  .mk.illus { background: transparent; border: 2px solid #94a3b8; }
 
   /* ---------- Top navigation ---------- */
   .topbar { position: sticky; top: 0; z-index: 40; background: #071a33; color: #fff; box-shadow: 0 2px 10px rgba(7, 26, 51, .25); }
   .topbar-inner { display: flex; align-items: center; gap: 18px; min-height: 58px; }
-  .wordmark { color: #fff; text-decoration: none; font-weight: 760; white-space: nowrap; font-size: .95rem; letter-spacing: -.005em; }
+  .wordmark { color: #fff; text-decoration: none; font-weight: 760; white-space: nowrap; font-size: .95rem; }
   .wordmark span { color: #a9c9f5; font-weight: 600; }
   .topnav { flex: 1; min-width: 0; }
-  .tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; list-style: none; margin: 0; padding: 8px 0; }
-  @media (max-width: 1180px) {
-    .topbar-inner { flex-wrap: wrap; gap: 0; padding-top: 10px; }
-    .topnav { flex-basis: 100%; }
-    .tabs { justify-content: flex-start; }
-  }
-  @media (max-width: 760px) {
-    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-  }
-  .tab {
-    display: block; padding: 7px 12px; border-radius: 8px; color: #d3e2f6; text-decoration: none;
-    font-size: .84rem; font-weight: 650; white-space: nowrap;
-  }
+  .tabs { display: flex; gap: 4px; list-style: none; margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: thin; }
+  .tab { display: block; padding: 7px 12px; border-radius: 8px; color: #d3e2f6; text-decoration: none; font-size: .84rem; font-weight: 650; white-space: nowrap; }
   .tab:hover { background: rgba(255, 255, 255, .1); color: #fff; }
   .tab[aria-current="page"] { background: #fff; color: var(--navy); }
   .tab:focus-visible { outline-color: #9ecbff; }
+  @media (max-width: 1180px) {
+    .wordmark .wm-sub { display: none; }
+    .tab { padding: 6px 9px; font-size: .8rem; }
+    .topbar-inner { gap: 12px; }
+  }
 
-  /* ---------- View hero ---------- */
-  .view { padding-bottom: 20px; }
-  .view + .view { border-top: 1px solid var(--line); }
-  .vhero { background: linear-gradient(135deg, #0b2a52 0%, #124078 100%); color: #fff; padding: 40px 0 34px; }
+  /* ---------- Tab header ---------- */
+  .view { padding-bottom: 28px; }
+  .vhero { background: linear-gradient(135deg, #0b2a52 0%, #124078 100%); color: #fff; padding: 30px 0 26px; }
   .vhero.feature { background: linear-gradient(135deg, #071a33 0%, #0b2a52 55%, #124078 100%); }
-  .eyebrow {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700;
-    letter-spacing: .09em; text-transform: uppercase; color: #a9c9f5; margin: 0 0 12px;
-  }
+  .eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #a9c9f5; margin: 0 0 10px; }
   .eyebrow .dot-sep { width: 4px; height: 4px; border-radius: 50%; background: #6f9bd6; }
-  .vhero h1, .vhero h2 {
-    margin: 0 0 12px; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.14; letter-spacing: -.02em; font-weight: 760; max-width: 940px;
-  }
-  .vhero .lede { margin: 0 0 18px; font-size: 1.02rem; color: #d3e2f6; max-width: 840px; }
-  .bignums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 18px; }
-  .bignum { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 14px 16px; }
-  .bignum .v { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 780; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
-  .bignum .k { font-size: .82rem; color: #cfe0f7; margin-top: 4px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .btn-hero { background: #fff; color: var(--navy); text-decoration: none; font-weight: 700; border-radius: 9px; padding: 10px 16px; display: inline-block; }
+  .vhero h1, .vhero h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 2.8vw, 2.1rem); line-height: 1.16; letter-spacing: -.02em; font-weight: 760; max-width: 900px; }
+  .vhero .lede { margin: 0; font-size: .98rem; color: #d3e2f6; max-width: 820px; }
+  .bignums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 0; }
+  .bignum { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 12px 14px; }
+  .bignum .v { font-size: clamp(1.25rem, 2.3vw, 1.7rem); font-weight: 780; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
+  .bignum .k { font-size: .8rem; color: #cfe0f7; margin-top: 3px; }
+  .bignum .from { display: block; font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #9ecbff; margin-top: 4px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn-hero { background: #fff; color: var(--navy); text-decoration: none; font-weight: 700; border-radius: 9px; padding: 9px 15px; display: inline-block; font-size: .92rem; }
   .btn-hero:hover { background: #e8f1fe; }
   .btn-hero.ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .4); }
-  .btn-hero.ghost:hover { background: rgba(255, 255, 255, .1); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8rem; color: #cfe0f7; margin-top: 16px; }
-  .legend.light { color: var(--muted); margin: 0 0 14px; }
-
-  /* markers: solid = real outcome, hollow = illustrative */
-  .mk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: baseline; margin-right: 6px; flex: none; }
-  .mk.real { background: var(--blue); }
-  .mk.illus { background: transparent; border: 2px solid #94a3b8; }
-  .vhero .mk.real { background: #7fb8ff; }
-  .vhero .mk.illus { border-color: #a9c9f5; }
 
   /* ---------- Sections ---------- */
-  .block { padding: 38px 0 4px; }
-  .section-head { margin-bottom: 18px; }
-  .section-head .kicker { font-size: .72rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--blue-dark); margin: 0 0 6px; }
-  .section-head h2, .section-head h3 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.015em; line-height: 1.2; color: var(--navy); }
-  .section-head p { margin: 0; color: var(--muted); max-width: 880px; font-size: .96rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .prose p { margin: 0 0 10px; font-size: .94rem; }
-  .prose p:last-child { margin-bottom: 0; }
-  .prose h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
-  .ship-list { margin: 0; padding-left: 18px; font-size: .92rem; }
-  .ship-list li { margin-bottom: 6px; }
+  .block { padding: 22px 0 0; }
+  .sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 10px; }
+  .sec-h h3 { margin: 0; font-size: 1.15rem; color: var(--navy); letter-spacing: -.01em; }
+  .sec-h .kicker { font-size: .7rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--blue-dark); }
+  .sec-h .aside { font-size: .84rem; color: var(--muted); }
 
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .metrics.four { grid-template-columns: repeat(4, 1fr); }
-  .metric { padding: 16px 18px; }
-  .metric .num { font-size: 1.6rem; font-weight: 770; letter-spacing: -.025em; color: var(--navy); line-height: 1.15; margin: 0 0 4px; display: flex; align-items: center; }
-  .metric .lbl { font-weight: 650; font-size: .9rem; margin: 0 0 4px; }
-  .metric .note { font-size: .8rem; color: var(--muted); margin: 0; }
+  /* Problem / What I did / Result */
+  .pdr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pdr .card { padding: 14px 16px; }
+  .pdr .lbl { font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 4px; }
+  .pdr .p .lbl { color: var(--red); }
+  .pdr .d .lbl { color: var(--blue-dark); }
+  .pdr .r .lbl { color: var(--green); }
+  .pdr p { margin: 0; font-size: .93rem; }
 
-  .pm-note { background: #0b2545; color: #dbe6f5; border-radius: var(--radius); padding: 20px 22px; }
-  .pm-note .kicker { font-size: .7rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #9ecbff; margin: 0 0 6px; }
-  .pm-note h3 { margin: 0 0 8px; color: #fff; font-size: 1.08rem; }
-  .pm-note p { margin: 0 0 8px; font-size: .9rem; }
-  .pm-note p:last-child { margin-bottom: 0; }
-  .pm-note a { color: #9ecbff; }
+  /* Drawers: closed by default */
+  details.more { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  details.more > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--blue-dark); font-size: .88rem; list-style: none; }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::before { content: "+ "; }
+  details.more[open] > summary::before { content: "− "; }
+  .more-body { padding: 0 16px 14px; font-size: .9rem; }
+  .more-body h4 { margin: 12px 0 6px; font-size: .9rem; color: var(--navy); }
+  .more-body p { margin: 0 0 8px; }
+  .more-body ul { margin: 0 0 10px; padding-left: 18px; }
+  .more-body li { margin-bottom: 4px; }
 
-  /* ---------- Overview ---------- */
-  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .strip .metric .num { font-size: 1.35rem; }
-  .strip .metric .from { font-size: .74rem; font-weight: 700; color: var(--blue-dark); text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 0; }
-  .path { list-style: none; margin: 0; padding: 0; position: relative; }
-  .path::before { content: ""; position: absolute; left: 112px; top: 6px; bottom: 6px; width: 2px; background: #cdd8e7; }
-  .path li { display: grid; grid-template-columns: 100px 1fr; gap: 28px; padding: 10px 0; position: relative; }
-  .path li::before { content: ""; position: absolute; left: 106px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
-  .path li.shift::before { background: var(--blue); }
-  .path .yr { font-size: .82rem; font-weight: 750; color: var(--muted); padding-top: 12px; text-align: right; font-variant-numeric: tabular-nums; }
-  .path .step-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-  .path .step-card h3 { margin: 0; font-size: .98rem; color: var(--navy); }
-  .path .step-card .co { font-weight: 600; color: var(--muted); }
-  .path .step-card p { margin: 4px 0 0; font-size: .87rem; }
-  .path .shift-tag { display: inline-block; font-size: .68rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; background: var(--blue-bg); color: var(--blue-dark); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-  .path .step-card a { font-size: .82rem; font-weight: 650; }
-  .tab-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .tab-card { display: block; text-decoration: none; color: inherit; transition: border-color .15s; }
+  /* Compact lists and grids */
+  .rows { display: grid; gap: 8px; }
+  .row-line { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .92rem; }
+  .row-line .arrow { text-align: center; color: var(--blue); font-weight: 800; }
+  .row-line strong { color: var(--navy); }
+  .row-src { font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
+  .career { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .career li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: baseline; background: #fff; border: 1px solid var(--line); border-left: 4px solid #cdd8e7; border-radius: 10px; padding: 8px 12px; font-size: .9rem; }
+  .career li.now { border-left-color: var(--blue); }
+  .career .yr { font-weight: 750; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .84rem; }
+  .career strong { color: var(--navy); }
+  .career .add { color: var(--muted); }
+  .tab-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tab-card { display: block; text-decoration: none; color: inherit; padding: 12px 14px; }
   .tab-card:hover { border-color: #93a9c4; }
-  .tab-card .kicker { font-size: .7rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); margin: 0 0 4px; }
-  .tab-card h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--navy); }
-  .tab-card p { margin: 0; font-size: .87rem; color: var(--muted); }
+  .tab-card h4 { margin: 0 0 2px; font-size: .95rem; color: var(--navy); }
+  .tab-card p { margin: 0; font-size: .84rem; color: var(--muted); }
   .tab-card.featured { border: 2px solid var(--blue); }
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tool { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .92rem; }
+  .tool strong { color: var(--navy); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair .card { padding: 14px 16px; }
+  .pair .tag { display: inline-block; font-size: .7rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .pair p { margin: 0; font-size: .92rem; }
+  .pair .bad { background: var(--red-bg); border-color: #f2c1bb; }
+  .pair .bad .tag { background: #fff; color: var(--red); }
+  .pair .good { background: var(--green-bg); border-color: #b9e2cf; }
+  .pair .good .tag { background: #fff; color: var(--green); }
+  .pair .neutral .tag { background: var(--blue-bg); color: var(--blue-dark); }
+  .flow-line { font-size: .92rem; }
+  .flow-line .arr { color: var(--blue); font-weight: 800; padding: 0 4px; }
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; counter-reset: pr; }
+  .principles > div { counter-increment: pr; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .84rem; color: var(--muted); }
+  .principles > div::before { content: counter(pr); display: block; font-size: .72rem; font-weight: 800; color: var(--blue-dark); }
+  .principles strong { display: block; color: var(--navy); font-size: .92rem; }
+  .anatomy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .anat { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .86rem; }
+  .anat:not(:last-child)::after { content: "→"; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--blue); }
+  .anat strong { display: block; color: var(--navy); font-size: .92rem; }
+  .anat span { color: var(--muted); }
+  .anat.a3 { background: var(--amber-bg); border-color: #f0d2a0; }
+  .anat.a4 { background: var(--green-bg); border-color: #b9e2cf; }
+  .one-liner { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+  .counts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .count { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .count:hover { border-color: #93a9c4; }
+  .count .n { font-size: 1.4rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .count .l { font-size: .8rem; font-weight: 600; color: var(--ink); }
+  .count .s { font-size: .72rem; color: var(--blue-dark); font-weight: 650; margin-top: auto; }
+  .count .s::after { content: " ↗"; }
+  .role-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .role-cards.two { grid-template-columns: repeat(2, 1fr); }
+  .role-mini { padding: 14px 16px; }
+  .role-mini h4 { margin: 0; font-size: .98rem; color: var(--navy); }
+  .role-mini .meta { margin: 2px 0 6px; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .role-mini p { margin: 0; font-size: .9rem; }
 
   /* ---------- Simulator ---------- */
-  .sim-label {
-    display: flex; gap: 10px; align-items: flex-start; background: #f3f5f9; border: 1px dashed #b6c2d3; border-radius: 12px;
-    padding: 12px 14px; font-size: .86rem; color: #3d4a60; margin-bottom: 16px;
-  }
-  .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
-  .step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 13px 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
-  .step .n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .72rem; font-weight: 750; margin-bottom: 8px; }
-  .step h3 { margin: 0 0 4px; font-size: .9rem; color: var(--navy); }
-  .step p { margin: 0; font-size: .79rem; color: var(--muted); }
-  .step.is-review .n { background: var(--amber); }
-
-  .scenarios { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-  .scenarios .lbl { font-size: .72rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .sim-label { display: flex; gap: 10px; align-items: flex-start; background: #f3f5f9; border: 1px dashed #b6c2d3; border-radius: 12px; padding: 8px 12px; font-size: .84rem; color: #3d4a60; margin-bottom: 10px; }
+  .scenarios { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .btn { font: inherit; font-weight: 650; border-radius: 9px; padding: 9px 14px; border: 1px solid transparent; cursor: pointer; line-height: 1.2; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+  .btn-primary:disabled { background: #c4d2e4; cursor: not-allowed; color: #f4f7fb; }
+  .btn-ghost { background: #fff; border-color: #c7d3e2; color: var(--navy); }
+  .btn-ghost:hover { border-color: #93a9c4; }
+  .btn-small { padding: 7px 10px; font-size: .8rem; white-space: nowrap; }
+  .btn-confirmed { background: var(--green-bg); border: 1px solid #9ed3ba; color: var(--green); }
   .btn-fail { background: var(--red-bg); color: var(--red); border: 1px solid #f2c1bb; }
-  .btn-fail:hover { border-color: #d98b82; }
   .btn-fix { background: var(--green-bg); color: var(--green); border: 1px solid #9ed3ba; }
-  .btn-fix:hover { border-color: #5fb08c; }
-  .scenario-result { border-radius: 10px; padding: 10px 14px; font-size: .9rem; margin-bottom: 12px; background: #f3f6fb; border: 1px solid var(--line); }
+  .scenario-result { border-radius: 10px; padding: 9px 13px; font-size: .9rem; margin-bottom: 10px; background: #f3f6fb; border: 1px solid var(--line); }
   .scenario-result.bad { background: var(--red-bg); border-color: #f2c1bb; color: #7a1a12; }
   .scenario-result.good { background: var(--green-bg); border-color: #b9e2cf; color: #0b4f38; }
-  .scenario-result strong { font-variant-numeric: tabular-nums; }
-
-  .sim-controls {
-    display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; padding: 14px 16px; background: #fff;
-    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); margin-bottom: 12px;
-  }
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
   .ctrl { display: flex; flex-direction: column; gap: 4px; }
   .ctrl > label, .ctrl > .ctrl-label { font-size: .7rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
   .seg { display: inline-flex; flex-wrap: wrap; background: #eef2f8; border-radius: 10px; padding: 3px; gap: 3px; }
@@ -197,33 +183,20 @@
   .threshold-wrap { display: flex; align-items: center; gap: 10px; }
   input[type="range"] { accent-color: var(--blue); width: 150px; }
   .threshold-val { font-weight: 750; color: var(--navy); font-variant-numeric: tabular-nums; min-width: 42px; }
-  .btn { font: inherit; font-weight: 650; border-radius: 9px; padding: 9px 14px; border: 1px solid transparent; cursor: pointer; line-height: 1.2; }
-  .btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
-  .btn-primary:disabled { background: #c4d2e4; cursor: not-allowed; color: #f4f7fb; }
-  .btn-ghost { background: #fff; border-color: #c7d3e2; color: var(--navy); }
-  .btn-ghost:hover { border-color: #93a9c4; }
-  .btn-small { padding: 7px 10px; font-size: .8rem; white-space: nowrap; }
-  .btn-confirmed { background: var(--green-bg); border: 1px solid #9ed3ba; color: var(--green); }
-
-  .mode-banner { border-radius: 10px; padding: 10px 14px; font-size: .86rem; margin-bottom: 12px; border: 1px solid transparent; }
+  .mode-banner { border-radius: 10px; padding: 9px 13px; font-size: .86rem; margin-bottom: 10px; border: 1px solid transparent; }
   .mode-banner.second { background: var(--green-bg); border-color: #b9e2cf; color: #0b4f38; }
   .mode-banner.first { background: var(--red-bg); border-color: #f2c1bb; color: #7a1a12; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
-  .stat .v { font-size: 1.42rem; font-weight: 770; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 13px; }
+  .stat .v { font-size: 1.35rem; font-weight: 770; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; }
   .stat .k { font-size: .76rem; color: var(--muted); }
   .stat.danger .v { color: var(--red); }
-
-  .sim-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .inv-panel { padding: 14px; }
-  .detail-panel { padding: 18px 18px 20px; min-width: 0; }
+  .sim-grid { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .inv-panel { padding: 12px; }
+  .detail-panel { padding: 16px; min-width: 0; }
   .panel-title { font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
-  .inv-list { display: flex; flex-direction: column; gap: 7px; }
-  .inv-row {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-align: left; width: 100%;
-    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; cursor: pointer; font: inherit; color: inherit;
-  }
+  .inv-list { display: flex; flex-direction: column; gap: 6px; }
+  .inv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-align: left; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; color: inherit; }
   .inv-row:hover { border-color: #a9bfdb; }
   .inv-row.is-selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(22, 131, 251, .18); }
   .inv-row.is-wrong { border-left: 4px solid var(--red); }
@@ -238,105 +211,24 @@
   .pill-red { background: var(--red-bg); color: var(--red); }
   .pill-blue { background: var(--blue-bg); color: var(--blue-dark); }
   .detail-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-  .detail-head h3 { margin: 0; font-size: 1.12rem; color: var(--navy); }
+  .detail-head h3 { margin: 0; font-size: 1.08rem; color: var(--navy); }
   .detail-head h3 .sub { font-weight: 550; color: var(--muted); font-size: .86rem; }
-  .detail-total { font-size: .84rem; color: var(--muted); margin: 0 0 12px; }
+  .detail-total { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
   .detail-total strong { color: var(--navy); }
-  .table-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
-  table.fields { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 760px; }
+  .field-tools { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+  .table-scroll { overflow: auto; max-height: 520px; margin: 0 -4px; padding: 0 4px; }
+  table.fields { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 760px; }
   table.fields th { text-align: left; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 750; }
-  table.fields td { padding: 9px 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+  table.fields td { padding: 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
   table.fields tr.is-low td { background: #fff9ef; }
-  table.fields tr.grp th { text-align: left; background: #eef3fa; color: var(--navy); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; padding: 8px; border-bottom: 1px solid var(--line); }
+  table.fields tr.is-anomaly td, table.fields tr.is-wrong td { background: #fef2f1; }
+  table.fields tr.grp th { background: #eef3fa; color: var(--navy); font-size: .74rem; padding: 8px; }
   table.fields tr.grp .grp-meta { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 6px; }
   table.fields tr.grp .grp-flag { color: var(--red); }
-  .field-tools { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
-  .detail-panel .table-scroll { max-height: 640px; overflow-y: auto; }
-
-  /* ---------- Audit variables ---------- */
-  .audit-every { font-size: .88rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
-  .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .audit-card h4 { margin: 0 0 4px; font-size: .98rem; color: var(--navy); }
-  .audit-card .sub { margin: 0 0 10px; }
-  .audit-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .audit-card li { font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #eef3fa; color: var(--navy-2); }
-  .audit-card.checks li { background: var(--blue-bg); color: var(--blue-dark); }
-  .audit-card.exceptions li { background: var(--green-bg); color: var(--green); }
-  .audit-fit { margin-top: 14px; }
-
-  /* ---------- How I build with AI ---------- */
-  .bignums.five { grid-template-columns: repeat(5, 1fr); }
-  .src-tag { font-size: .78rem; color: #cfe0f7; margin: 0 0 16px; }
-  .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .tool-card h4 { margin: 0 0 4px; font-size: 1.04rem; color: var(--navy); }
-  .tool-card .who { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--blue-dark); }
-  .tool-card p { margin: 0 0 8px; font-size: .9rem; }
-  .tool-card ul { margin: 0; padding-left: 18px; font-size: .88rem; }
-  .tool-card li { margin-bottom: 4px; }
-  .adopt { background: #0b2545; color: #dbe6f5; border-radius: var(--radius); padding: 22px; }
-  .adopt h3 { color: #fff; margin: 0 0 6px; font-size: 1.25rem; }
-  .adopt > p { margin: 0 0 16px; font-size: .95rem; max-width: 860px; }
-  .adopt-table { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 1px; background: rgba(255, 255, 255, .15); border-radius: 12px; overflow: hidden; }
-  .adopt-table > div { background: #0f2f57; padding: 11px 14px; font-size: .88rem; }
-  .adopt-table .h { background: #133a6b; font-weight: 750; color: #fff; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
-  .adopt-table .astep { font-weight: 700; color: #9ecbff; }
-  .adopt-table .win { color: #b9f0d4; font-weight: 650; }
-  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .principle { display: flex; flex-direction: column; }
-  .principle .pn { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); margin: 0 0 4px; }
-  .principle h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
-  .principle .one { margin: 0 0 10px; font-size: .92rem; }
-  .principle .applied { background: #f3f6fb; border-radius: 10px; padding: 10px 12px; font-size: .86rem; margin-top: auto; }
-  .principle .applied strong { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .principle .applied ul { margin: 0; padding-left: 18px; }
-  .principle .applied li { margin-bottom: 3px; }
-  .principle.span-2 { grid-column: 1 / -1; }
-  .anatomy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
-  .anat { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
-  .anat:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; font-weight: 800; color: var(--blue); }
-  .anat .lvl { display: inline-block; font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
-  .anat.a1 .lvl { background: var(--blue-bg); color: var(--blue-dark); }
-  .anat.a2 .lvl { background: #eef2f7; color: #51607a; }
-  .anat.a3 .lvl { background: var(--amber-bg); color: var(--amber); }
-  .anat.a4 .lvl { background: var(--green-bg); color: var(--green); }
-  .anat h4 { margin: 0 0 4px; font-size: .95rem; color: var(--navy); }
-  .anat p { margin: 0; font-size: .82rem; color: var(--muted); }
-  .anat code { font-size: .78rem; }
-  .loop-note { margin-top: 12px; font-size: .84rem; color: var(--muted); text-align: center; }
-  @media (max-width: 1000px) { .bignums.five { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 760px) {
-    .tool-grid, .principles { grid-template-columns: 1fr; }
-    .principle.span-2 { grid-column: auto; }
-    .anatomy { grid-template-columns: 1fr; gap: 26px; }
-    .anat:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
-    .adopt-table { grid-template-columns: 1fr; }
-    .adopt-table .h { display: none; }
-    .adopt-table [data-co]::before { content: attr(data-co) ": "; font-weight: 750; color: #9ecbff; }
-    .adopt-table .astep { background: #133a6b; }
-    .bignums.five { grid-template-columns: repeat(2, 1fr); }
-  }
-  .bynum { margin-bottom: 14px; }
-  .bynum h4 { margin: 0 0 2px; font-size: 1rem; color: var(--navy); }
-  .bynum .sub { margin: 0 0 12px; }
-  .bynum-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .bynum-item { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfcfe; }
-  .bynum-item:hover { border-color: #93a9c4; }
-  .bynum-item .n { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--navy); line-height: 1.1; }
-  .bynum-item .l { font-size: .82rem; font-weight: 600; color: var(--ink); }
-  .bynum-item .s { font-size: .74rem; color: var(--blue-dark); font-weight: 650; margin-top: auto; }
-  .bynum-item .s::after { content: " ↗"; }
-  .bynum-foot { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
-  @media (max-width: 1000px) { .bynum-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 760px) { .bynum-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .bynum-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 1000px) { .audit-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 760px) { .audit-grid { grid-template-columns: 1fr; } }
-  table.fields tr.is-anomaly td, table.fields tr.is-wrong td { background: #fef2f1; }
   .f-label { font-weight: 650; color: var(--navy); white-space: nowrap; }
   .f-val { font-variant-numeric: tabular-nums; }
-  .f-exp { color: var(--muted); font-size: .8rem; }
-  .anomaly, .wrong-note { color: var(--red); font-weight: 650; font-size: .78rem; margin-top: 3px; }
-  .truth-note { color: var(--amber); font-weight: 650; font-size: .78rem; margin-top: 3px; }
+  .f-exp { color: var(--muted); font-size: .78rem; }
+  .anomaly, .wrong-note { color: var(--red); font-weight: 650; font-size: .76rem; margin-top: 3px; }
   .conf { display: flex; align-items: center; gap: 7px; min-width: 118px; }
   .conf-track { flex: 1; height: 7px; border-radius: 999px; background: #e6ecf4; overflow: hidden; min-width: 52px; }
   .conf-fill { height: 100%; border-radius: 999px; }
@@ -350,17 +242,17 @@
   .gate-bad { color: var(--red); font-weight: 700; }
   .gate-ok { color: var(--green); font-weight: 700; }
   .gate-neutral { color: var(--muted); }
-  .callout { border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: .88rem; border: 1px solid transparent; }
+  .callout { border-radius: 12px; padding: 11px 13px; margin-top: 12px; font-size: .86rem; border: 1px solid transparent; }
   .callout p { margin: 0; }
   .callout p + p { margin-top: 6px; }
   .callout-green { background: var(--green-bg); border-color: #b9e2cf; color: #0b4f38; }
   .callout-amber { background: var(--amber-bg); border-color: #f0d2a0; color: #5a3c00; }
   .callout-red { background: var(--red-bg); border-color: #f2c1bb; color: #7a1a12; }
   .callout-blue { background: var(--blue-bg); border-color: #bcd7fb; color: #0a3f86; }
-  .review-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfcfe; }
+  .review-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 13px; background: #fbfcfe; }
   .review-box h4 { margin: 0 0 4px; font-size: .92rem; color: var(--navy); }
   .review-box .hint { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
-  .gate-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(120px, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line); }
+  .gate-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(120px, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px dashed var(--line); }
   .gate-info { min-width: 0; }
   .gate-info strong { display: block; font-size: .86rem; color: var(--navy); }
   .gate-info .reason { display: block; font-size: .77rem; color: var(--muted); }
@@ -369,166 +261,97 @@
   .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
   .review-actions .progress { font-size: .8rem; color: var(--muted); }
   .review-done-list { margin: 8px 0 0; padding-left: 18px; font-size: .84rem; }
-  .review-done-list li { margin-bottom: 4px; }
-  .sim-foot { margin: 12px 2px 0; font-size: .78rem; color: var(--muted); }
 
-  /* ---------- Results ---------- */
-  .hero-metric { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
-  .hero-metric .big { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; color: var(--navy); line-height: 1; }
-  .hero-metric .big small { display: block; font-size: .95rem; font-weight: 650; letter-spacing: 0; color: var(--muted); margin-top: 6px; }
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .ba > div { border-radius: 10px; padding: 11px 13px; font-size: .87rem; }
-  .ba .before { background: #f3f5f9; border: 1px solid var(--line); }
-  .ba .after { background: var(--blue-bg); border: 1px solid #bcd7fb; }
-  .ba strong { display: block; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
-  .ba .before strong { color: var(--muted); }
-  .ba .after strong { color: var(--blue-dark); }
-  .card h3.ct { margin: 0 0 4px; font-size: 1.02rem; color: var(--navy); display: flex; align-items: center; }
-  .card .sub { margin: 0; font-size: .84rem; color: var(--muted); }
-  .bars { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  /* ---------- Small visuals ---------- */
+  .visual { padding: 14px 16px; margin-top: 12px; }
+  .visual h4 { margin: 0 0 10px; font-size: .95rem; color: var(--navy); display: flex; align-items: center; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
   .bar-line { display: flex; align-items: center; gap: 10px; }
-  .bar-label { width: 60px; flex: none; font-size: .76rem; font-weight: 750; color: var(--muted); }
+  .bar-label { width: 52px; flex: none; font-size: .78rem; font-weight: 750; color: var(--muted); }
   .bar-track { flex: 1; height: 22px; border-radius: 6px; background: #eef2f8; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 6px; }
   .bar-fill.before { background: #94a3b8; }
   .bar-fill.after { background: var(--blue); }
-  .bar-val { width: 88px; flex: none; font-size: .82rem; font-weight: 750; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .foot-note { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
-  .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 170px; margin: 4px 0 8px; }
-  .dot { aspect-ratio: 1 / 1; border-radius: 50%; background: #dde5ef; display: block; }
-  .dot.on { background: var(--blue); }
-  .dot.on.before { background: #94a3b8; }
-  .dots-big { font-size: 1.5rem; font-weight: 770; color: var(--navy); letter-spacing: -.02em; margin: 8px 0 2px; }
-  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .tl-card { position: relative; padding: 18px 18px 16px; }
-  .tl-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 4px; border-radius: 0 0 4px 4px; }
-  .tl-card.tl-fail::before { background: #d9480f; }
-  .tl-card.tl-learn::before { background: #d99a00; }
-  .tl-card.tl-hold::before { background: #0f8a5f; }
-  .tl-num { font-size: .7rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
-  .tl-card h3 { margin: 8px 0 6px; font-size: 1rem; color: var(--navy); }
-  .tl-card p { margin: 0 0 8px; font-size: .86rem; }
-  .tl-card ul { margin: 0; padding-left: 17px; font-size: .84rem; }
-  .tl-card li { margin-bottom: 4px; }
-  .mini-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-
-  /* ---------- PB fit table ---------- */
-  .fit-table { width: 100%; border-collapse: collapse; font-size: .88rem; background: #fff; }
-  .fit-table th { text-align: left; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 2px solid var(--line); font-weight: 750; }
-  .fit-table td { padding: 12px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
-  .fit-table td:first-child { font-weight: 650; color: var(--navy); width: 34%; }
-  .fit-table .src { display: block; font-size: .76rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
-  .fit-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .fit-wrap table { min-width: 640px; }
-  .gap-note { margin-top: 12px; font-size: .86rem; color: var(--muted); }
-
-  /* ---------- Notes ---------- */
-  .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .note-card .kicker { font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); margin: 0 0 5px; }
-  .note-card h3 { margin: 0 0 7px; font-size: 1.04rem; color: var(--navy); }
-  .note-card p { margin: 0 0 8px; font-size: .9rem; }
-  .note-card p:last-child { margin-bottom: 0; }
-
-  /* ---------- Gallery (collapsible) ---------- */
-  details.context { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  details.context > summary { cursor: pointer; padding: 16px 20px; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-  details.context > summary::-webkit-details-marker { display: none; }
-  details.context > summary::after { content: "Show ▾"; font-size: .8rem; color: var(--blue-dark); font-weight: 650; white-space: nowrap; }
-  details.context[open] > summary::after { content: "Hide ▴"; }
-  details.context > summary .sum-sub { display: block; font-weight: 500; font-size: .84rem; color: var(--muted); }
-  .context-body { padding: 0 20px 20px; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .shot { display: flex; flex-direction: column; overflow: hidden; padding: 0; margin: 0; }
-  .shot-frame { background: #eef3fa; border-bottom: 1px solid var(--line); padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 140px; }
-  .shot-img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 8px; }
-  .shot-fallback { font-size: .82rem; color: #4d3a12; background: #fff8e8; border: 1px dashed #dcb96b; border-radius: 10px; padding: 12px 14px; width: 100%; }
-  .shot-fallback[hidden] { display: none; }
-  .shot-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
-  .shot-title { font-weight: 700; color: var(--navy); font-size: .92rem; margin: 0; }
-  .shot-label { margin: 0; font-size: .74rem; line-height: 1.45; color: #5c470f; background: #fff8e8; border-left: 3px solid #dcb96b; padding: 5px 8px; border-radius: 0 6px 6px 0; }
-  .shot-src { margin: 0; font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
-
-  /* ---------- Small interactives ---------- */
-  .mini-demo { margin-top: 16px; }
-  .mini-demo .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .mini-demo .demo-head h3 { margin: 0; font-size: 1rem; color: var(--navy); display: flex; align-items: center; }
-  .touch-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; max-width: 420px; margin: 8px 0; }
-  .touch { aspect-ratio: 1 / 1; border-radius: 4px; background: #e3e9f2; transition: background .25s; }
+  .bar-val { width: 48px; flex: none; font-size: .88rem; font-weight: 750; color: var(--navy); }
+  .deploy-slots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .slot { width: 40px; height: 30px; border-radius: 7px; border: 2px dashed #c3cfdf; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 750; color: var(--muted); }
+  .slot.on { border: 2px solid var(--blue); background: var(--blue-bg); color: var(--blue-dark); }
+  .slot.before { border: 2px solid #94a3b8; background: #eef2f7; color: #51607a; }
+  .touch-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 360px; }
+  .touch { aspect-ratio: 1 / 1; border-radius: 3px; background: #e3e9f2; transition: background .25s; }
   .touch.on { background: #94a3b8; }
   .touch.on.after { background: var(--blue); }
   .touch-count { font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: -.03em; line-height: 1; }
-  .deploy-slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .slot { width: 46px; height: 34px; border-radius: 8px; border: 2px dashed #c3cfdf; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 750; color: var(--muted); }
-  .slot.on { border: 2px solid var(--blue); background: var(--blue-bg); color: var(--blue-dark); }
-  .slot.before { border: 2px solid #94a3b8; background: #eef2f7; color: #51607a; }
-  .req-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .req-btn { font: inherit; font-size: .82rem; font-weight: 650; text-align: left; border: 1px solid #c7d3e2; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 9px; cursor: pointer; }
+  .req-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .req-btn { font: inherit; font-size: .82rem; font-weight: 650; border: 1px solid #c7d3e2; background: #fff; color: var(--navy); padding: 7px 11px; border-radius: 9px; cursor: pointer; }
   .req-btn[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-bg); color: var(--blue-dark); }
-  .story-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .story { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fbfcfe; font-size: .8rem; }
-  .story .trace { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .72rem; color: var(--blue-dark); font-weight: 700; }
-  .story .seg-name { display: block; font-weight: 700; color: var(--navy); margin: 3px 0 4px; font-size: .82rem; }
+  .story-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .story { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fbfcfe; font-size: .78rem; }
+  .story .trace { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem; color: var(--blue-dark); font-weight: 700; }
+  .story .seg-name { display: block; font-weight: 700; color: var(--navy); margin: 3px 0 4px; font-size: .8rem; }
   .story p { margin: 0 0 4px; }
   .story .ac { color: var(--muted); }
-  .coverage { margin-top: 10px; font-size: .84rem; color: var(--green); font-weight: 650; }
+  .coverage { margin: 10px 0 0; font-size: .84rem; color: var(--green); font-weight: 650; }
 
-  /* ---------- Earlier roles / builds ---------- */
-  .role-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .role-mini h3 { margin: 0; font-size: 1.08rem; color: var(--navy); }
-  .role-mini .meta { margin: 2px 0 10px; font-size: .84rem; color: var(--muted); font-weight: 600; }
-  .role-mini p { margin: 0 0 10px; font-size: .9rem; }
-  .role-mini ul { margin: 0 0 10px; padding-left: 0; list-style: none; font-size: .88rem; }
-  .role-mini li { margin-bottom: 6px; display: flex; align-items: baseline; }
-  .role-mini li .mk { margin-top: 2px; }
-  .role-mini .lesson { font-size: .84rem; color: var(--navy-2); background: #f3f6fb; border-radius: 8px; padding: 8px 10px; margin: 0; }
+  /* ---------- Drawer contents ---------- */
+  .audit-every { font-size: .86rem; margin: 0 0 12px; }
+  .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .audit-card { padding: 12px 14px; box-shadow: none; }
+  .audit-card h4 { margin: 0 0 8px; font-size: .9rem; color: var(--navy); }
+  .audit-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .audit-card li { font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef3fa; color: var(--navy-2); margin: 0; }
+  .audit-card.checks li { background: var(--blue-bg); color: var(--blue-dark); }
+  .audit-card.exceptions li { background: var(--green-bg); color: var(--green); }
+  .fit-wrap { overflow-x: auto; }
+  .fit-table { width: 100%; border-collapse: collapse; font-size: .84rem; background: #fff; min-width: 600px; }
+  .fit-table th { text-align: left; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); font-weight: 750; }
+  .fit-table td { padding: 9px 10px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+  .fit-table td:first-child { font-weight: 650; color: var(--navy); width: 28%; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shot { display: flex; flex-direction: column; overflow: hidden; padding: 0; margin: 0; box-shadow: none; }
+  .shot-frame { background: #eef3fa; border-bottom: 1px solid var(--line); padding: 10px; display: flex; align-items: center; justify-content: center; min-height: 120px; }
+  .shot-img { display: block; width: 100%; height: auto; max-height: 240px; object-fit: contain; border-radius: 8px; }
+  .shot-fallback { font-size: .8rem; color: #4d3a12; background: #fff8e8; border: 1px dashed #dcb96b; border-radius: 10px; padding: 10px 12px; width: 100%; }
+  .shot-fallback[hidden] { display: none; }
+  .shot-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .shot-title { font-weight: 700; color: var(--navy); font-size: .86rem; margin: 0; }
+  .shot-label { margin: 0; font-size: .72rem; line-height: 1.45; color: #5c470f; background: #fff8e8; border-left: 3px solid #dcb96b; padding: 4px 8px; border-radius: 0 6px 6px 0; }
+  .shot-src { margin: 0; font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
 
   /* ---------- Footer ---------- */
-  .foot { padding: 30px 0 46px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); margin-top: 30px; }
-  .foot .disclaimer { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; color: #33415c; }
-  .foot .disclaimer h2 { margin: 0 0 8px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .foot .disclaimer ul { margin: 0; padding-left: 18px; }
-  .foot .disclaimer li { margin-bottom: 4px; }
-  .foot .colophon { margin: 12px 0 0; }
+  .foot { padding: 20px 0 34px; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); }
+  .foot p { margin: 0; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 1060px) {
-    .strip { grid-template-columns: repeat(3, 1fr); }
-    .story-grid { grid-template-columns: repeat(3, 1fr); }
-  }
   @media (max-width: 1000px) {
-    .metrics, .metrics.four { grid-template-columns: repeat(2, 1fr); }
-    .pipeline { grid-template-columns: repeat(3, 1fr); }
+    .bignums, .tab-cards, .principles, .role-cards { grid-template-columns: repeat(2, 1fr); }
+    .counts { grid-template-columns: repeat(3, 1fr); }
+    .anatomy { grid-template-columns: repeat(2, 1fr); }
+    .anat::after { display: none; }
     .sim-grid { grid-template-columns: 1fr; }
     .inv-list { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .bignums { grid-template-columns: repeat(2, 1fr); }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .tab-cards { grid-template-columns: repeat(2, 1fr); }
+    .story-grid { grid-template-columns: repeat(3, 1fr); }
+    .audit-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
     .topbar-inner { flex-wrap: wrap; gap: 0; padding-top: 10px; }
     .topnav { flex-basis: 100%; }
-    .two-col, .notes-grid, .timeline, .role-cards, .mini-metrics, .ba, .gallery-grid, .tab-cards { grid-template-columns: 1fr; }
-    .hero-metric { grid-template-columns: 1fr; }
-    .pipeline { grid-template-columns: 1fr 1fr; }
+    .pdr, .pair, .tools, .split, .role-cards.two { grid-template-columns: 1fr; }
+    .counts { grid-template-columns: repeat(2, 1fr); }
+    .row-line { grid-template-columns: 1fr; }
+    .row-line .arrow { transform: rotate(90deg); justify-self: start; }
+    .career li { grid-template-columns: 1fr; gap: 2px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .gate-row { grid-template-columns: 1fr; }
-    .gate-row .btn { justify-self: start; }
     .inv-list { grid-template-columns: 1fr; }
-    .strip { grid-template-columns: repeat(2, 1fr); }
-    .story-grid { grid-template-columns: 1fr 1fr; }
-    .path::before { left: 8px; }
-    .path li { grid-template-columns: 1fr; gap: 4px; padding-left: 30px; }
-    .path li::before { left: 2px; top: 6px; }
-    .path .yr { text-align: left; padding-top: 0; }
+    .story-grid, .audit-grid, .gallery-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
-    .metrics, .metrics.four, .pipeline, .bignums, .story-grid { grid-template-columns: 1fr; }
+    .bignums, .tab-cards, .principles, .role-cards, .anatomy { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .touch { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .touch { transition: none; } }
 </style>
 </head>
 <body>
@@ -536,7 +359,7 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="wordmark" href="#overview">Dustin Felderhoff · <span>Product &amp; AI work</span></a>
+    <a class="wordmark" href="#overview">Dustin Felderhoff<span class="wm-sub"> · Product &amp; AI work</span></a>
     <nav class="topnav" aria-label="Portfolio sections">
       <ul class="tabs" id="tabs">
         <li><a class="tab" href="#overview" data-view="overview">Overview</a></li>
@@ -562,756 +385,314 @@
     <div class="wrap">
       <p class="eyebrow">Product portfolio <span class="dot-sep"></span> 2012 – present</p>
       <h1 id="overview-h">I turn messy operational workflows into products people actually trust.</h1>
-      <p class="lede">
-        13+ years that started on factory floors, moved through robotics deployments, and landed in SaaS product
-        management and applied AI. I'm a Senior Product Manager at Charter Communications today. Before that, at
-        Intelligent Audit, I replaced manual carrier-invoice retyping with a ChatGPT parser and a human-review gate.
-      </p>
+      <p class="lede">13+ years from factory floors to robotics, SaaS product, and applied AI. Today: Senior PM at Charter.</p>
+      <div class="bignums">
+        <div class="bignum"><div class="v">$16.8B</div><div class="k">annual transactions at 99.95% accuracy</div><span class="from">Intelligent Audit</span></div>
+        <div class="bignum"><div class="v">20K+ hrs</div><div class="k">manual processing removed</div><span class="from">Intelligent Audit</span></div>
+        <div class="bignum"><div class="v">$8.25M / qtr</div><div class="k">traffic value from 15 A/B experiments</div><span class="from">Charter</span></div>
+        <div class="bignum"><div class="v">70% → 85%</div><div class="k">ML sorting accuracy</div><span class="from">AMP Robotics</span></div>
+      </div>
       <div class="hero-actions">
         <a class="btn-hero" href="#ai">How I build with AI →</a>
-        <a class="btn-hero" href="#intelligent-audit">See the featured deep-dive →</a>
-        <a class="btn-hero ghost" href="#career-path">How my role changed</a>
-      </div>
-      <div class="legend" aria-label="Legend">
-        <span><span class="mk real" aria-hidden="true"></span>Solid dot: real outcome from my work</span>
-        <span><span class="mk illus" aria-hidden="true"></span>Hollow dot: illustrative data, invented for demonstration</span>
+        <a class="btn-hero ghost" href="#intelligent-audit">Intelligent Audit deep-dive</a>
       </div>
     </div>
   </div>
-
   <div class="wrap">
-    <div class="block">
-      <div class="section-head">
-        <p class="kicker">Headline numbers</p>
-        <h2>Outcomes across five roles</h2>
-      </div>
-      <div class="strip">
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$16.8B</p><p class="lbl">annual transactions handled at 99.95% accuracy</p><p class="note">Transaction value through the pipeline, not company revenue.</p><p class="from">Intelligent Audit</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>20K+ hrs</p><p class="lbl">of manual processing removed</p><p class="from">Intelligent Audit</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$8.25M / qtr</p><p class="lbl">incremental traffic value from 15 homepage A/B experiments</p><p class="from">Charter</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>42 → 12</p><p class="lbl">onboarding touchpoints (−72%)</p><p class="from">Nymbl Science</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>70% → 85%</p><p class="lbl">ML sorting model accuracy</p><p class="from">AMP Robotics</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$16M / yr</p><p class="lbl">production savings from an ML-identified catalyst recipe</p><p class="from">Mohawk Industries</p></div>
-      </div>
-    </div>
-
     <div class="block" id="career-path">
-      <div class="section-head">
-        <p class="kicker">Career path</p>
-        <h2>Each role change added something the next one needed</h2>
-        <p>Filled markers are the moves where my job itself changed shape: engineer to project lead, operations to software, project management to product ownership.</p>
-      </div>
-      <ol class="path">
-        <li class="shift"><span class="yr">2025 – now</span><div class="step-card"><h3>Senior Product Manager <span class="co">· Charter Communications</span></h3><p><strong>Added:</strong> enterprise scale. Merger integration across 8 teams, a 15-experiment homepage program, and an internal AI toolchain for the PM org.</p><a href="#charter">Open the Charter tab</a></div></li>
-        <li><span class="yr">2025</span><div class="step-card"><h3>Product Owner <span class="co">· Nymbl Science</span></h3><p><strong>Added:</strong> regulated delivery. HIPAA and SOC 2 release governance, plus an AI-assisted onboarding flow.</p><a href="#nymbl">Open the Nymbl tab</a></div></li>
-        <li class="shift"><span class="yr">2022 – 2025</span><div class="step-card"><h3>Product Manager <span class="co">· Intelligent Audit</span><span class="shift-tag">Into product</span></h3><p><strong>Added:</strong> full product ownership. LLM automation, human-in-the-loop design, rollout recovery, and a platform migration in freight audit.</p><a href="#intelligent-audit">Open the featured deep-dive</a></div></li>
-        <li class="shift"><span class="yr">2021 – 2022</span><div class="step-card"><h3>Project Manager <span class="co">· AMP Robotics</span><span class="shift-tag">Into software</span></h3><p><strong>Added:</strong> the bridge to software. Deploying SaaS-enabled AI sorting systems with customer technical teams and improving the model from telemetry.</p><a href="#amp-robotics">Open the AMP Robotics tab</a></div></li>
-        <li><span class="yr">2020 – 2021</span><div class="step-card"><h3>Senior Project Manager <span class="co">· Keystone Tower Systems</span></h3><p><strong>Added:</strong> executive negotiation. $20M in government incentives and a multi-state site selection.</p><a href="#earlier-roles">Open Earlier roles</a></div></li>
-        <li class="shift"><span class="yr">2018 – 2020</span><div class="step-card"><h3>Senior Engineering Manager <span class="co">· MAI Doors</span><span class="shift-tag">Into leadership</span></h3><p><strong>Added:</strong> people leadership (a 7-person team) and my first shop-floor software: a quality app and inventory tracking.</p><a href="#earlier-roles">Open Earlier roles</a></div></li>
-        <li class="shift"><span class="yr">2013 – 2018</span><div class="step-card"><h3>Project Manager <span class="co">· Mohawk Industries</span><span class="shift-tag">Into project leadership</span></h3><p><strong>Added:</strong> large capital programs, an international team, and my first applied machine learning.</p><a href="#earlier-roles">Open Earlier roles</a></div></li>
-        <li><span class="yr">2012 – 2013</span><div class="step-card"><h3>Process Engineer <span class="co">· Cadre Proppants</span></h3><p><strong>Added:</strong> the foundation. Control algorithms and statistical process control on a live plant.</p><a href="#earlier-roles">Open Earlier roles</a></div></li>
+      <div class="sec-h"><span class="kicker">Career path</span><h3>Each role added something the next one needed.</h3></div>
+      <ol class="career">
+        <li class="now"><span class="yr">2025 – now</span><span><strong>Senior Product Manager, Charter Communications</strong> <span class="add">· merger delivery and AI tooling</span></span></li>
+        <li class="now"><span class="yr">2025</span><span><strong>Product Owner, Nymbl Science</strong> <span class="add">· regulated releases</span></span></li>
+        <li class="now"><span class="yr">2022 – 2025</span><span><strong>Product Manager, Intelligent Audit</strong> <span class="add">· LLM automation, human review</span></span></li>
+        <li><span class="yr">2021 – 2022</span><span><strong>Project Manager, AMP Robotics</strong> <span class="add">· AI systems in the field</span></span></li>
+        <li><span class="yr">2020 – 2021</span><span><strong>Senior Project Manager, Keystone Tower Systems</strong> <span class="add">· executive negotiation</span></span></li>
+        <li><span class="yr">2018 – 2020</span><span><strong>Senior Engineering Manager, MAI Doors</strong> <span class="add">· people leadership</span></span></li>
+        <li><span class="yr">2013 – 2018</span><span><strong>Project Manager, Mohawk Industries</strong> <span class="add">· capital programs, first ML</span></span></li>
+        <li><span class="yr">2012 – 2013</span><span><strong>Process Engineer, Cadre Proppants</strong> <span class="add">· control systems</span></span></li>
       </ol>
-      <p class="foot-note">Alongside these roles: <a href="#independent">independent builds</a> (Story Sundays, 2024 – present; Hermes Agent, 2025 – 2026).</p>
     </div>
-
     <div class="block">
-      <div class="section-head">
-        <p class="kicker">Explore</p>
-        <h2>Role by role</h2>
-      </div>
+      <div class="sec-h"><span class="kicker">Explore</span></div>
       <div class="tab-cards">
-        <a class="card tab-card featured" href="#ai"><p class="kicker">Main selling point</p><h3>How I build with AI</h3><p>AI tooling other feature teams use, the seven principles behind it, and how I get teams to trust it.</p></a>
-        <a class="card tab-card featured" href="#intelligent-audit"><p class="kicker">Featured · interactive</p><h3>Intelligent Audit</h3><p>ChatGPT invoice parser, confidence gate, a failed launch and the relaunch that stuck. Includes a simulator.</p></a>
-        <a class="card tab-card" href="#charter"><p class="kicker">Current role</p><h3>Charter Communications</h3><p>Merger integration, experimentation, a design system, and an AI toolchain that turns requirements into stories.</p></a>
-        <a class="card tab-card" href="#nymbl"><p class="kicker">Regulated product</p><h3>Nymbl Science</h3><p>HIPAA / SOC 2 release governance and an onboarding flow cut from 42 touchpoints to 12.</p></a>
-        <a class="card tab-card" href="#amp-robotics"><p class="kicker">AI in the field</p><h3>AMP Robotics</h3><p>AI sorting deployments at recycling centers, model accuracy from 70% to 85%.</p></a>
-        <a class="card tab-card" href="#earlier-roles"><p class="kicker">Operations foundation</p><h3>Earlier roles</h3><p>Keystone Tower Systems, MAI Doors, Mohawk Industries, Cadre Proppants.</p></a>
-        <a class="card tab-card" href="#independent"><p class="kicker">Built solo</p><h3>Independent builds</h3><p>Story Sundays (a family storytelling platform) and Hermes Agent (a multi-agent system).</p></a>
+        <a class="card tab-card featured" href="#ai"><h4>How I build with AI</h4><p>Tooling other teams trust</p></a>
+        <a class="card tab-card featured" href="#intelligent-audit"><h4>Intelligent Audit</h4><p>Parser, confidence gate, simulator</p></a>
+        <a class="card tab-card" href="#charter"><h4>Charter</h4><p>Merger delivery, experiments, AI toolchain</p></a>
+        <a class="card tab-card" href="#nymbl"><h4>Nymbl</h4><p>HIPAA / SOC 2 releases, 42 → 12 onboarding</p></a>
+        <a class="card tab-card" href="#amp-robotics"><h4>AMP Robotics</h4><p>AI sorting deployments</p></a>
+        <a class="card tab-card" href="#earlier-roles"><h4>Earlier roles</h4><p>Operations and manufacturing</p></a>
+        <a class="card tab-card" href="#independent"><h4>Independent builds</h4><p>Story Sundays, Hermes Agent</p></a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================================================================ -->
-<!-- INTELLIGENT AUDIT (featured)                                      -->
+<!-- HOW I BUILD WITH AI                                               -->
 <!-- ================================================================ -->
-<!-- HOW I BUILD WITH AI (#ai) -->
 <section class="view" id="ai" aria-labelledby="ai-h">
   <div class="vhero feature">
     <div class="wrap">
-      <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Tools for feature teams <span class="dot-sep"></span> Designed to be trusted</p>
-      <h2 id="ai-h">I build AI tooling that other feature teams use, and I design it so they trust it.</h2>
-      <p class="lede">Reusable skills, guardrails, and confirmation gates that turn requirements into delivery work, with a human confirming every decision that matters.</p>
-      <div class="bignums five">
+      <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Charter Communications</p>
+      <h2 id="ai-h">I build AI tooling other feature teams use, and design it so they trust it.</h2>
+      <div class="bignums">
         <div class="bignum"><div class="v">18</div><div class="k">skills on a Jira MCP</div></div>
-        <div class="bignum"><div class="v">20</div><div class="k">steering rules enforced on every interaction</div></div>
-        <div class="bignum"><div class="v">9-doc</div><div class="k">domain knowledge base</div></div>
-        <div class="bignum"><div class="v">240 / 120</div><div class="k">tickets / days behind the epic routing map</div></div>
-        <div class="bignum"><div class="v">5</div><div class="k">customer segments covered per requirement</div></div>
-      </div>
-      <p class="src-tag">Source: my work as Senior Product Manager at Charter Communications, Jul 2025 – present.</p>
-      <div class="hero-actions">
-        <a class="btn-hero" href="#ai-principles">My seven principles ↓</a>
-        <a class="btn-hero ghost" href="#ai-adoption">How I got teams to adopt it</a>
+        <div class="bignum"><div class="v">20</div><div class="k">steering rules</div></div>
+        <div class="bignum"><div class="v">240 / 120</div><div class="k">tickets / days behind the epic router</div></div>
+        <div class="bignum"><div class="v">5</div><div class="k">segments per requirement</div></div>
       </div>
     </div>
   </div>
-
   <div class="wrap">
-    <!-- Tools for other teams -->
+    <div class="block">
+      <div class="pdr">
+        <div class="card p"><p class="lbl">Problem</p><p>PMs hand-wrote stories with no shared standard; correct AI output went unused.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Built shared tools on a Jira MCP, then pulled back, trained, and made the PM the confirmer.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>The second adoption wave stuck.</p></div>
+      </div>
+    </div>
+
     <div class="block" id="ai-tools">
-      <div class="section-head">
-        <p class="kicker">Charter Communications</p>
-        <h3>Tools I built for other teams</h3>
-        <p>PMs across the org hand-wrote stories, test plans, and defect reports with no shared standard, so acceptance criteria and edge-case coverage varied by author. I built shared tooling instead of another template.</p>
+      <div class="sec-h"><span class="kicker">Four tools for other teams</span></div>
+      <div class="tools">
+        <div class="tool"><strong>Story toolchain</strong>: BRDs into stories, test plans, defect reports</div>
+        <div class="tool"><strong>Epic router</strong>: learned from 240 tickets; PM confirms each link</div>
+        <div class="tool"><strong>Segment orchestrator</strong>: 5 segment variants per requirement, traceable</div>
+        <div class="tool"><strong>AI-DLC pilot with AWS</strong>: AI at every gate, PM reviews</div>
       </div>
-      <div class="tool-grid">
-        <div class="card tool-card">
-          <p class="who">Requirements → Jira</p>
-          <h4>BRD-to-story toolchain</h4>
-          <p>Turns product requirements into stories, test plans, and defect reports.</p>
-          <ul>
-            <li><strong>18 skills</strong> on a Jira MCP with a cache-first architecture</li>
-            <li><strong>20 steering rules</strong> that enforce formatting, epic naming, and hierarchy on every interaction</li>
-            <li>Backed by a <strong>9-document</strong> domain knowledge base</li>
-          </ul>
-        </div>
-        <div class="card tool-card">
-          <p class="who">AI recommends, PM confirms</p>
-          <h4>Epic router</h4>
-          <p>Unlinked tickets piled up because epic assignment depended on tribal knowledge.</p>
-          <ul>
-            <li>JQL surfaces the unlinked tickets</li>
-            <li>A routing map learned from <strong>240 real tickets over 120 days</strong>, with confidence levels</li>
-            <li>A confirmation gate before any link is written; accuracy improved with each confirmation</li>
-          </ul>
-        </div>
-        <div class="card tool-card">
-          <p class="who">Coverage you can audit</p>
-          <h4>Segment-variant orchestrator</h4>
-          <p>One story per requirement left customer-segment differences unaddressed and untraceable.</p>
-          <ul>
-            <li>Maps each requirement to <strong>5 customer segments</strong> and generates variant stories</li>
-            <li>Emits a coverage matrix: a traceability grid back to the source requirement</li>
-            <li><a href="#charter">Try the traceability demo on the Charter tab</a> (invented sample content)</li>
-          </ul>
-        </div>
-        <div class="card tool-card">
-          <p class="who">Co-developed with AWS</p>
-          <h4>AI-driven development lifecycle</h4>
-          <p>Delivery ran as a sequential SDLC (BRD refinement, enablement, story creation, spec authoring) that lost context at every handoff.</p>
-          <ul>
-            <li>AI participates at each gate, with a defined handoff contract</li>
-            <li>The PM reviews at every gate instead of transcribing</li>
-            <li>Documented and run as a pilot</li>
-          </ul>
-        </div>
-      </div>
+      <details class="more"><summary>Tool details</summary><div class="more-body">
+        <ul>
+          <li><strong>Story toolchain:</strong> 18 skills on a Jira MCP with a cache-first architecture; 20 steering rules enforce formatting, epic naming, and hierarchy; backed by a 9-document domain knowledge base.</li>
+          <li><strong>Epic router:</strong> JQL surfaces unlinked tickets; a routing map learned from 240 real tickets over 120 days, with confidence levels and a confirmation gate. Accuracy improved with each confirmation.</li>
+          <li><strong>Segment orchestrator:</strong> maps each requirement to 5 customer segments, generates variant stories, and emits a coverage matrix. <a href="#charter-demo">Try the traceability demo</a> (invented content).</li>
+          <li><strong>AI-DLC with AWS:</strong> replaced a sequential SDLC that lost context at every handoff. AI participates at each gate with a defined handoff contract; the PM reviews. Run as a pilot.</li>
+        </ul>
+      </div></details>
     </div>
 
-    <!-- Adoption pattern -->
     <div class="block" id="ai-adoption">
-      <div class="adopt">
-        <p class="kicker" style="color:#9ecbff;font-size:.72rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px">The differentiator</p>
-        <h3>How I got teams to adopt it: the same play, twice</h3>
-        <p>Shipping AI that works is the easy half. Twice, at two companies, the team didn't trust what the AI produced. Both times I made the same moves, and both times the second wave stuck.</p>
-        <div class="adopt-table" role="group" aria-label="Adoption pattern at Intelligent Audit and Charter">
-          <div class="h">Step</div>
-          <div class="h">Intelligent Audit · invoice parser</div>
-          <div class="h">Charter · Jira toolchain</div>
-
-          <div class="astep">1 · Trust broke</div>
-          <div data-co="Intelligent Audit">Low-confidence extractions were auto-accepted; the offshore ops team began re-checking everything by hand.</div>
-          <div data-co="Charter">Technically correct output sat unused because PMs didn't trust the epic recommendations.</div>
-
-          <div class="astep">2 · Pulled back</div>
-          <div data-co="Intelligent Audit">I pulled the automation back.</div>
-          <div data-co="Charter">I pulled the automation back.</div>
-
-          <div class="astep">3 · Trained</div>
-          <div data-co="Intelligent Audit">Three hands-on training sessions with the ops team.</div>
-          <div data-co="Charter">A workshop with a curriculum, prompt cheat sheets, and 3 guided exercises.</div>
-
-          <div class="astep">4 · Human confirms</div>
-          <div data-co="Intelligent Audit">A confidence threshold routes low-confidence results to human review; ops own the must-match rules.</div>
-          <div data-co="Charter">Approval redesigned so the AI recommends and the PM confirms.</div>
-
-          <div class="astep">5 · Result</div>
-          <div class="win" data-co="Intelligent Audit">The relaunch stuck.</div>
-          <div class="win" data-co="Charter">The second adoption wave stuck.</div>
-        </div>
+      <div class="sec-h"><span class="kicker">The differentiator</span><h3>Adoption, twice: same play, both stuck.</h3></div>
+      <div class="pair">
+        <div class="card neutral"><span class="tag">Intelligent Audit</span><p class="flow-line">Ops re-checked everything by hand <span class="arr">→</span> pulled back, three training sessions <span class="arr">→</span> confidence gate; relaunch stuck</p></div>
+        <div class="card neutral"><span class="tag">Charter</span><p class="flow-line">Correct output sat unused <span class="arr">→</span> pulled back, workshop with 3 exercises <span class="arr">→</span> AI recommends, PM confirms; second wave stuck</p></div>
       </div>
     </div>
 
-    <!-- Seven principles -->
     <div class="block" id="ai-principles">
-      <div class="section-head">
-        <p class="kicker">Operating principles</p>
-        <h3>My seven principles for reliable AI tools</h3>
-        <p>They draw on spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC, adapted from building agent systems of my own.</p>
-      </div>
+      <div class="sec-h"><span class="kicker">Seven principles</span></div>
       <div class="principles">
-        <div class="card principle">
-          <p class="pn">Principle 1</p>
-          <h4>Progressive disclosure</h4>
-          <p class="one">Load only the minimum context each step needs, instead of dumping every instruction and the full chat history into one prompt.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>Charter: 20 always-on steering rules, 18 skills loaded on demand, and a 9-document knowledge base behind a cache-first design.</li>
-            <li>Hermes Agent: context retention classes (critical, durable, session, ephemeral) that auto-compress at 85% capacity.</li>
-            <li>My agent projects: a lean global steering file, with domain rules isolated in on-demand skill files and compact artifacts passed between stages.</li>
-          </ul></div>
-        </div>
-        <div class="card principle">
-          <p class="pn">Principle 2</p>
-          <h4>Artifact-gated state machines</h4>
-          <p class="one">Files on disk, not the context window, are the source of truth between decisions.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>Charter AI-DLC: AI participates at each gate with a defined handoff contract, and the PM reviews.</li>
-            <li>My pipelines: every stage writes one concrete artifact and updates a state file, so runs survive crashes and smaller models don't suffer context rot.</li>
-          </ul></div>
-        </div>
-        <div class="card principle">
-          <p class="pn">Principle 3</p>
-          <h4>Separation of concerns &amp; least privilege</h4>
-          <p class="one">Separate read-only planning from write-capable execution, and give each agent the narrowest scope and toolset.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>Hermes Agent: 4 personas, each with a tool whitelist, iteration cap, and blocked actions. A handoff contract makes the parent verify every side effect. 65 tools audited across 26 toolsets, and zero unverified-artifact incidents since shipping.</li>
-            <li>Separate planning, building, and auditing agents, so no agent grades its own work or overwrites protected source files.</li>
-          </ul></div>
-        </div>
-        <div class="card principle">
-          <p class="pn">Principle 4</p>
-          <h4>Heterogeneous model routing</h4>
-          <p class="one">Match model capability and cost to the complexity of the task.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>High-synthesis strategy and writing go to stronger paid models.</li>
-            <li>Atomic research, verification, and simulation go to cheaper or free tiers, with automatic fallback on rate limits.</li>
-          </ul></div>
-        </div>
-        <div class="card principle">
-          <p class="pn">Principle 5</p>
-          <h4>Adaptive granularity</h4>
-          <p class="one">Decompose a task only until atomic workers succeed, and no further, so the output keeps its narrative cohesion.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>A decomposer agent picks single-pass (coarse) or sub-task (fine) execution based on the task's complexity.</li>
-          </ul></div>
-        </div>
-        <div class="card principle">
-          <p class="pn">Principle 6</p>
-          <h4>Closed-loop reflexion &amp; skill evolution</h4>
-          <p class="one">Improve by turning post-run evaluations into updated rules, rubrics, and skills on disk, not by retraining.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>Charter epic router: accuracy improved with each PM confirmation.</li>
-            <li>A reflector step runs after critic scoring, distills winning patterns and recurring flags into memory, and patches the skill files.</li>
-          </ul></div>
-        </div>
-        <div class="card principle span-2">
-          <p class="pn">Principle 7</p>
-          <h4>Evals over intuition</h4>
-          <p class="one">Measure every structural change to a prompt, skill, or decomposition against repeatable rubrics.</p>
-          <div class="applied"><strong>Where I've applied it</strong><ul>
-            <li>Intelligent Audit: a confidence threshold with human review, so uncertainty becomes an explicit queue instead of a silent error.</li>
-            <li>Story Sundays: a four-layer test gate (unit, hooks, integration on real Postgres, end-to-end), plus a dual-track A/B test compared weekly.</li>
-            <li>My agent projects: a logged granularity benchmark and periodic coarse-vs-fine A/B trials scored by independent critic agents, keeping the splits that help and pruning the ones that hurt.</li>
-          </ul></div>
-        </div>
+        <div><strong>Progressive disclosure</strong>Load only the context each step needs.</div>
+        <div><strong>Artifact-gated state</strong>Files on disk, not chat, hold state.</div>
+        <div><strong>Least privilege</strong>Narrowest tools; no agent grades itself.</div>
+        <div><strong>Model routing</strong>Match model cost to task complexity.</div>
+        <div><strong>Adaptive granularity</strong>Split tasks only until workers succeed.</div>
+        <div><strong>Closed-loop reflexion</strong>Turn evaluations into updated skills.</div>
+        <div><strong>Evals over intuition</strong>Measure changes against repeatable rubrics.</div>
       </div>
-    </div>
-
-    <!-- Anatomy of a reusable skill -->
-    <div class="block" id="ai-anatomy">
-      <div class="section-head">
-        <p class="kicker">How the pieces fit</p>
-        <h3>Anatomy of a reusable skill</h3>
-        <p>What a feature team actually picks up when it uses one of my tools.</p>
-      </div>
-      <div class="anatomy" role="list" aria-label="Skill architecture, in order">
-        <div class="anat a1" role="listitem"><span class="lvl">Always loaded</span><h4>Global steering file</h4><p>Lean, always-on rules: formatting, naming, hierarchy, and what never to do.</p></div>
-        <div class="anat a2" role="listitem"><span class="lvl">Loaded on match</span><h4>Skill files</h4><p>Domain instructions that load only when the task matches the skill's trigger.</p></div>
-        <div class="anat a3" role="listitem"><span class="lvl">On disk</span><h4>Stage artifacts + state file</h4><p>One artifact per stage and a state file record progress, so work resumes after a crash.</p></div>
-        <div class="anat a4" role="listitem"><span class="lvl">Independent</span><h4>Checker</h4><p>A separate agent or human verifies the output. The builder never grades its own work.</p></div>
-      </div>
-      <p class="loop-note">↺ The checker's findings flow back into the steering file and skill files: closed-loop reflexion (principle 6).</p>
-    </div>
-
-    <!-- Portfolio note -->
-    <div class="block" id="ai-portfolio">
-      <div class="pm-note">
-        <p class="kicker">Built the same way</p>
-        <h3>This portfolio</h3>
-        <p>I produced this site with the workflow above: separate research, building, and independent fact-check agents, each with write access scoped to its own files. Every number was traced to an evidence record before publishing.</p>
-      </div>
-    </div>
-
-    <!-- Quick reference -->
-    <div class="block" id="ai-reference">
-      <div class="section-head">
-        <p class="kicker">Quick reference</p>
-        <h3>Principle → what it prevents → where I applied it</h3>
-      </div>
-      <div class="fit-wrap">
-        <table class="fit-table">
+      <details class="more"><summary>Where I've applied each principle</summary><div class="more-body">
+        <p>The approach draws on spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC, adapted from building agent systems of my own.</p>
+        <ul>
+          <li><strong>Progressive disclosure:</strong> Charter's 20 always-on steering rules, 18 on-demand skills, and 9-document knowledge base behind a cache-first design; Hermes Agent's retention classes (critical, durable, session, ephemeral) auto-compressing at 85% capacity; a lean global steering file with domain rules in on-demand skill files.</li>
+          <li><strong>Artifact-gated state machines:</strong> Charter AI-DLC gates with defined handoff contracts and PM review; my pipelines write one artifact per stage and update a state file, so runs survive crashes.</li>
+          <li><strong>Least privilege:</strong> Hermes Agent's 4 personas with tool whitelists, iteration caps, and blocked actions; the parent verifies every side effect; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping. Separate planning, building, and auditing agents.</li>
+          <li><strong>Model routing:</strong> stronger paid models for high-synthesis strategy and writing; cheaper or free tiers for atomic research, verification, and simulation, with automatic fallback on rate limits.</li>
+          <li><strong>Adaptive granularity:</strong> a decomposer agent picks single-pass (coarse) or sub-task (fine) execution by complexity.</li>
+          <li><strong>Closed-loop reflexion:</strong> Charter's epic router improved with each PM confirmation; a reflector step distills critic findings into memory and patches skill files.</li>
+          <li><strong>Evals over intuition:</strong> Intelligent Audit's confidence threshold with human review; Story Sundays' four-layer test gate and weekly dual-track A/B; coarse-vs-fine A/B trials scored by independent critic agents.</li>
+        </ul>
+      </div></details>
+      <details class="more" id="ai-reference"><summary>Quick reference: what each principle prevents</summary><div class="more-body">
+        <div class="fit-wrap"><table class="fit-table">
           <thead><tr><th scope="col">Principle</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
           <tbody>
-            <tr><td>1 · Progressive disclosure</td><td>Bloated prompts where instructions get diluted or ignored</td><td>Charter steering rules + on-demand skills; Hermes 85% auto-compression</td></tr>
-            <tr><td>2 · Artifact-gated state machines</td><td>Context rot, lost handoffs, and lost work after a crash</td><td>Charter AI-DLC gates; one artifact per stage plus a state file</td></tr>
-            <tr><td>3 · Least privilege</td><td>Agents overwriting source files or grading their own work</td><td>Hermes personas with tool whitelists; separate plan / build / audit agents</td></tr>
-            <tr><td>4 · Model routing</td><td>Overspending on simple tasks and stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for atomic work, automatic fallback</td></tr>
-            <tr><td>5 · Adaptive granularity</td><td>Over-splitting that loses cohesion, or under-splitting that overwhelms a worker</td><td>Decomposer choosing coarse vs. fine execution</td></tr>
-            <tr><td>6 · Closed-loop reflexion</td><td>Repeating the same mistakes run after run</td><td>Charter epic router learning from confirmations; reflector patching skills</td></tr>
-            <tr><td>7 · Evals over intuition</td><td>Structural changes judged by gut feel</td><td>Intelligent Audit confidence gate; Story Sundays test gate and A/B; critic-scored A/B trials</td></tr>
+            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter rules + on-demand skills; Hermes 85% auto-compression</td></tr>
+            <tr><td>Artifact-gated state machines</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Charter AI-DLC gates; artifact per stage plus a state file</td></tr>
+            <tr><td>Least privilege</td><td>Agents overwriting sources or grading their own work</td><td>Hermes personas; separate plan / build / audit agents</td></tr>
+            <tr><td>Model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for atomic work</td></tr>
+            <tr><td>Adaptive granularity</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>Decomposer choosing coarse vs. fine</td></tr>
+            <tr><td>Closed-loop reflexion</td><td>Repeating the same mistakes</td><td>Epic router confirmations; reflector patching skills</td></tr>
+            <tr><td>Evals over intuition</td><td>Changes judged by gut feel</td><td>IA confidence gate; Story Sundays test gate and A/B; critic-scored trials</td></tr>
           </tbody>
-        </table>
+        </table></div>
+      </div></details>
+    </div>
+
+    <div class="block" id="ai-anatomy">
+      <div class="sec-h"><span class="kicker">Anatomy of a reusable skill</span></div>
+      <div class="anatomy" role="list" aria-label="Skill architecture, in order">
+        <div class="anat" role="listitem"><strong>Global steering file</strong><span>always loaded</span></div>
+        <div class="anat" role="listitem"><strong>Skill files</strong><span>loaded on match</span></div>
+        <div class="anat a3" role="listitem"><strong>Artifacts + state file</strong><span>on disk</span></div>
+        <div class="anat a4" role="listitem"><strong>Independent checker</strong><span>verifies output</span></div>
       </div>
+      <p class="one-liner" id="ai-portfolio">This site was built the same way: scoped research, build, and fact-check agents.</p>
     </div>
   </div>
 </section>
 
-<!-- INTELLIGENT AUDIT (featured) -->
+<!-- ================================================================ -->
+<!-- INTELLIGENT AUDIT                                                 -->
+<!-- ================================================================ -->
 <section class="view" id="intelligent-audit" aria-labelledby="ia-h">
   <div class="vhero feature">
     <div class="wrap">
-      <p class="eyebrow">Featured deep-dive <span class="dot-sep"></span> Product Manager <span class="dot-sep"></span> Intelligent Audit <span class="dot-sep"></span> Aug 2022 – Jan 2025</p>
-      <h2 id="ia-h">I replaced manual invoice retyping with a ChatGPT parser and a human-review gate: 20K+ hours removed at 99.95% accuracy.</h2>
-      <p class="lede">Freight audit &amp; payment platform · parcel and LTL carrier invoices · shipper clients.</p>
+      <p class="eyebrow">Product Manager <span class="dot-sep"></span> Intelligent Audit <span class="dot-sep"></span> Aug 2022 – Jan 2025</p>
+      <h2 id="ia-h">I replaced manual invoice retyping with a ChatGPT parser and human review.</h2>
       <div class="bignums">
-        <div class="bignum"><div class="v">$16.8B</div><div class="k">annual transactions handled (pipeline value, not company revenue)</div></div>
-        <div class="bignum"><div class="v">99.95%</div><div class="k">accuracy on those transactions</div></div>
-        <div class="bignum"><div class="v">6 days → 14 hrs</div><div class="k">invoice troubleshooting and resolution time</div></div>
-        <div class="bignum"><div class="v">5% → 35%</div><div class="k">customer self-service resolution</div></div>
-      </div>
-      <div class="hero-actions">
-        <a class="btn-hero" href="#ia-simulator">Try the confidence-gate simulator ↓</a>
-        <a class="btn-hero ghost" href="#ia-audit">What goes into a carrier invoice audit</a>
-        <a class="btn-hero ghost" href="#ia-fit">Why this matters for Pitney Bowes</a>
+        <div class="bignum"><div class="v">20K+ hrs</div><div class="k">manual processing removed</div></div>
+        <div class="bignum"><div class="v">99.95%</div><div class="k">accuracy on $16.8B annual transactions (not revenue)</div></div>
+        <div class="bignum"><div class="v">6 days → 14 hrs</div><div class="k">troubleshooting</div></div>
+        <div class="bignum"><div class="v">5% → 35%</div><div class="k">self-service resolution</div></div>
       </div>
     </div>
   </div>
-
   <div class="wrap">
-    <!-- Problem -->
     <div class="block" id="ia-problem">
-      <div class="section-head">
-        <p class="kicker">The problem I owned</p>
-        <h3>Invoices were retyped by hand, and every discrepancy took days</h3>
+      <div class="pdr">
+        <div class="card p"><p class="lbl">Problem</p><p>Parcel and LTL invoices were retyped offshore; every discrepancy took days.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Built a ChatGPT parser with a confidence gate and refined the audit checks.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>20K+ hours removed; troubleshooting fell from 6 days to 14 hours.</p></div>
       </div>
-      <div class="two-col">
-        <div class="card prose">
-          <h3>The problem</h3>
-          <p>Parcel and LTL carrier invoices were shipped offshore and retyped into spreadsheets. That produced constant data-entry errors and a multi-day feedback loop.</p>
-          <p>The legacy audit systems also couldn't reconcile against banking data in real time, so every discrepancy turned into a multi-day investigation. Customers had no way to resolve common invoice issues without an auditor.</p>
-        </div>
-        <div class="card prose">
-          <h3>What I shipped</h3>
-          <ul class="ship-list">
-            <li>A <strong>ChatGPT-based parser</strong> with expected value ranges per invoice field, anomaly flagging, a portal, a new login method, and automated prompt engineering (backed by an automated 4,000-prompt repository).</li>
-            <li><strong>Refinements to the audit itself</strong>: the checks run against every parcel and LTL carrier invoice, worked on alongside the parser so clean extracted fields flowed straight into the audit.</li>
-            <li>A <strong>confidence-score threshold</strong> that routes low-confidence extractions to human review, with the ops team choosing which fields are must-match and which are best-effort.</li>
-            <li>Modernized audit systems with <strong>real-time banking integrations</strong> and secure file-drop workflows.</li>
-            <li><strong>In-app auditor chat</strong> and automated common resolutions through the parser, which retired 2 legacy tools.</li>
-            <li>The organization's move to a <strong>GraphQL</strong> architecture.</li>
-          </ul>
-        </div>
-      </div>
+      <details class="more" id="ia-results"><summary>What I shipped and more results</summary><div class="more-body">
+        <ul>
+          <li>A ChatGPT-based parser with expected value ranges per invoice field, anomaly flagging, a portal, a new login method, and automated prompt engineering (backed by an automated 4,000-prompt repository).</li>
+          <li>Refinements to the audit itself: the checks run against every parcel and LTL carrier invoice, worked on alongside the parser.</li>
+          <li>A confidence-score threshold that routes low-confidence extractions to human review, with the ops team choosing must-match vs. best-effort fields.</li>
+          <li>Modernized audit systems with real-time banking integrations and secure file-drop workflows (behind the 6 days → 14 hours).</li>
+          <li>In-app auditor chat and automated common resolutions through the parser, which retired 2 legacy tools (behind the 5% → 35%).</li>
+          <li>The organization's move to GraphQL: 90% user adoption within 2 weeks.</li>
+          <li>A/B tests on invoice inquiry layouts and call-to-action placement: engagement +12%, onboarding friction −25%.</li>
+          <li>$16.8B is transaction value through the pipeline, not company revenue.</li>
+        </ul>
+      </div></details>
     </div>
 
-    <!-- Simulator -->
     <div class="block" id="ia-simulator">
-      <div class="section-head">
-        <p class="kicker">Interactive walkthrough</p>
-        <h3>Invoice intake → parser → confidence gate → human review</h3>
-        <p>Replay both launches. The workflow is modeled on the one I shipped; the invoices are invented.</p>
-      </div>
-
-      <div class="sim-label">
-        <span class="mk illus" aria-hidden="true" style="margin-top:4px"></span>
-        <div><strong>Illustrative data.</strong> Every invoice, carrier, field value, amount, confidence score, and the 85% default threshold are invented. This is not the real system's code, UI, or settings.</div>
-      </div>
-
-      <div class="pipeline" aria-label="Workflow steps">
-        <div class="step"><span class="n">1</span><h3>Invoice intake</h3><p>Parcel and LTL carrier invoices arrive. Before: shipped offshore and retyped into spreadsheets.</p></div>
-        <div class="step"><span class="n">2</span><h3>ChatGPT-based parser</h3><p>PDF extraction through the OpenAI API, with expected value ranges per field and anomaly flagging.</p></div>
-        <div class="step"><span class="n">3</span><h3>Confidence threshold</h3><p>Each field carries a confidence score. Must-match fields below the threshold are held.</p></div>
-        <div class="step is-review"><span class="n">4</span><h3>Human review queue</h3><p>Held fields and anomaly flags go to an operator, who confirms or corrects them before release.</p></div>
-        <div class="step is-review"><span class="n">5</span><h3>Ops-owned rules</h3><p>The ops team decides which fields are must-match and which are best-effort.</p></div>
-      </div>
-
-      <div class="card" style="padding:16px">
+      <div class="sec-h"><span class="kicker">Interactive simulator</span><h3>Replay both launches.</h3></div>
+      <div class="card" style="padding:14px">
+        <div class="sim-label"><span class="mk illus" aria-hidden="true" style="margin-top:4px"></span><div><strong>Illustrative:</strong> every invoice, value, and score is invented.</div></div>
         <div class="scenarios" role="group" aria-label="One-click scenarios">
-          <span class="lbl">One-click replay</span>
           <button type="button" class="btn btn-fail" id="replayFail">▶ Replay the failed launch</button>
           <button type="button" class="btn btn-fix" id="replayFix">▶ Replay the fix</button>
         </div>
         <div class="scenario-result" id="scenarioResult" role="status" aria-live="polite"></div>
-
         <div class="sim-controls" role="group" aria-label="Simulator controls">
           <div class="ctrl">
             <span class="ctrl-label" id="modeLabel">Rollout mode</span>
             <div class="seg" role="group" aria-labelledby="modeLabel">
-              <button type="button" data-mode="second" aria-pressed="true">Relaunch: confidence gate + review</button>
+              <button type="button" data-mode="second" aria-pressed="true">Relaunch: gate + review</button>
               <button type="button" data-mode="first" aria-pressed="false">First launch: no gate</button>
             </div>
           </div>
           <div class="ctrl">
             <label for="threshold">Confidence threshold <span class="threshold-val" id="thresholdVal">85%</span></label>
-            <div class="threshold-wrap">
-              <input type="range" id="threshold" min="60" max="99" step="1" value="85">
-              <span style="font-size:.76rem;color:var(--muted)">60–99%</span>
-            </div>
+            <div class="threshold-wrap"><input type="range" id="threshold" min="60" max="99" step="1" value="85"><span style="font-size:.76rem;color:var(--muted)">60–99%</span></div>
           </div>
-          <div class="ctrl">
-            <span class="ctrl-label">&nbsp;</span>
-            <button type="button" class="btn btn-ghost btn-small" id="resetBtn">Reset</button>
-          </div>
+          <div class="ctrl"><span class="ctrl-label">&nbsp;</span><button type="button" class="btn btn-ghost btn-small" id="resetBtn">Reset</button></div>
         </div>
-
         <div class="mode-banner second" id="modeBanner"></div>
-
         <div class="stats">
           <div class="stat"><div class="v" id="statAuto">0</div><div class="k" id="statAutoLabel">Auto-released</div></div>
-          <div class="stat"><div class="v" id="statReview">0</div><div class="k">Waiting in review queue</div></div>
+          <div class="stat"><div class="v" id="statReview">0</div><div class="k">In review</div></div>
           <div class="stat"><div class="v" id="statApproved">0</div><div class="k">Released after review</div></div>
-          <div class="stat danger"><div class="v" id="statWrong">0</div><div class="k">Released with a wrong value</div></div>
+          <div class="stat danger"><div class="v" id="statWrong">0</div><div class="k">Wrong value released</div></div>
         </div>
-
         <div class="sim-grid">
           <div class="card inv-panel">
             <p class="panel-title">Invoice queue (8)</p>
             <div class="inv-list" id="invoiceList" role="group" aria-label="Invoice queue"></div>
-            <p class="list-note">Click a row to inspect what the parser extracted. A red edge means a wrong value went out.</p>
+            <p class="list-note">Click a row to inspect it.</p>
           </div>
           <div class="card detail-panel" id="detailPanel" aria-live="polite"></div>
         </div>
-
-        <p class="sim-foot">
-          <strong>Routing rule:</strong> a must-match field below the threshold, or any anomaly-flagged field, holds the invoice
-          for review. A low-confidence best-effort field doesn't hold it. Changing the threshold or mode clears review progress.
-        </p>
       </div>
+      <details class="more"><summary>How routing works</summary><div class="more-body">
+        <p><strong>Pipeline:</strong> invoice intake → ChatGPT-based parser (PDF extraction through the OpenAI API, expected ranges per field, anomaly flagging) → confidence threshold → human review queue → ops-owned rules.</p>
+        <p><strong>Routing rule:</strong> a must-match field below the threshold, or any anomaly-flagged field, holds the invoice for review. A low-confidence best-effort field doesn't hold it. Changing the threshold or mode clears review progress.</p>
+        <p>Each invoice carries a full parcel or LTL field set grouped as header, shipment, and charges. Every invoice, carrier, field value, amount, confidence score, and the 85% default threshold are invented; this is not the real system's code, UI, or settings.</p>
+      </div></details>
     </div>
 
-    <!-- What goes into a carrier invoice audit -->
+    <div class="block" id="ia-recovery">
+      <div class="sec-h"><span class="kicker">Rollout recovery</span><h3>Trust lost, trust rebuilt.</h3></div>
+      <div class="pair">
+        <div class="card bad"><span class="tag">First launch</span><p>Low-confidence results auto-accepted; ops re-checked everything.</p></div>
+        <div class="card good"><span class="tag">Relaunch · stuck</span><p>Three training sessions, a confidence gate, ops-owned rules.</p></div>
+      </div>
+      <p class="one-liner">The same play worked again at Charter: <a href="#ai-adoption">adoption, twice</a>.</p>
+      <details class="more" id="ia-lessons"><summary>PM lessons</summary><div class="more-body">
+        <p><strong>Trust is the product.</strong> The first launch didn't fail because the parser couldn't read invoices. It failed because low-confidence output was auto-accepted before the ops team was trained on the exception path.</p>
+        <p><strong>Set an accuracy floor, then route around uncertainty.</strong> With $16.8B a year flowing through, "probably right" can't be the release gate.</p>
+        <p><strong>Human review is a workflow, not a disclaimer.</strong> The ops team chose the must-match fields, so they enforced rules they had set.</p>
+        <p><strong>Adoption is an operating-model problem.</strong> The training sessions were part of the product fix, not a communications add-on.</p>
+      </div></details>
+    </div>
+
     <div class="block" id="ia-audit">
-      <div class="section-head">
-        <p class="kicker">The audit I worked on</p>
-        <h3>What goes into a carrier invoice audit</h3>
-        <p>
-          I worked on both ends of this: refining the audit itself, meaning the checks run against every carrier invoice,
-          and building the parser that gets every field off the invoice accurately and flags out-of-range values before those
-          checks run. An audit compares each line against contracts, rate tables, fuel tables, and shipment records. Below
-          is everything that can change a carrier bill, with public references.
-        </p>
+      <div class="sec-h"><span class="kicker">The audit I worked on</span><h3>I refined the audit checks and built the parser feeding them.</h3></div>
+      <div class="counts">
+        <a class="count" href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer"><span class="n">150+</span><span class="l">audit points, any mode</span><span class="s">Intelligent Audit</span></a>
+        <a class="count" href="https://www.freightwaves.com/news/dodging-accessorial-charges-key-to-effective-parcel-spending-strategy" target="_blank" rel="noopener noreferrer"><span class="n">~100</span><span class="l">accessorials each, FedEx and UPS</span><span class="s">FreightWaves, 2021</span></a>
+        <a class="count" href="https://parcelaccessorials.com/ups-surcharges" target="_blank" rel="noopener noreferrer"><span class="n">37</span><span class="l">UPS accessorial line items, 2026–2027</span><span class="s">parcelaccessorials.com</span></a>
+        <a class="count" href="https://www.darrigoconsulting.com/blog/fedex-surcharges-2026-complete-guide" target="_blank" rel="noopener noreferrer"><span class="n">30+</span><span class="l">FedEx surcharge types</span><span class="s">D'Arrigo Consulting</span></a>
+        <a class="count" href="https://getltlrates.com/ltl-accessorial-charges" target="_blank" rel="noopener noreferrer"><span class="n">18</span><span class="l">LTL accessorials, incl. storage</span><span class="s">GetLTLRates</span></a>
       </div>
-
-      <div class="card bynum" aria-labelledby="bynum-h">
-        <h4 id="bynum-h">By the numbers: what can change a carrier bill</h4>
-        <p class="sub">Third-party and public counts, quoted as each source states them.</p>
-        <div class="bynum-grid">
-          <a class="bynum-item" href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer"><span class="n">150+</span><span class="l">audit points for any transport mode</span><span class="s">Intelligent Audit, FARBI page</span></a>
-          <a class="bynum-item" href="https://www.freightwaves.com/news/dodging-accessorial-charges-key-to-effective-parcel-spending-strategy" target="_blank" rel="noopener noreferrer"><span class="n">~100</span><span class="l">accessorials listed by each of FedEx and UPS</span><span class="s">FreightWaves, May 2021</span></a>
-          <a class="bynum-item" href="https://parcelaccessorials.com/ups-surcharges" target="_blank" rel="noopener noreferrer"><span class="n">37</span><span class="l">published UPS accessorial line items, 2026–2027</span><span class="s">parcelaccessorials.com</span></a>
-          <a class="bynum-item" href="https://www.darrigoconsulting.com/blog/fedex-surcharges-2026-complete-guide" target="_blank" rel="noopener noreferrer"><span class="n">30+</span><span class="l">distinct FedEx surcharge types</span><span class="s">D'Arrigo Consulting, 2026 guide</span></a>
-          <a class="bynum-item" href="https://getltlrates.com/ltl-accessorial-charges" target="_blank" rel="noopener noreferrer"><span class="n">18</span><span class="l">common LTL accessorials: 13 declared at booking + 5 after the fact, including storage</span><span class="s">GetLTLRates</span></a>
+      <p class="foot-note">Public counts of what can change a carrier bill.</p>
+      <details class="more"><summary>Everything an audit checks</summary><div class="more-body">
+        <p class="audit-every"><strong>On every invoice:</strong> invoice #, invoice date, carrier, carrier account #, bill-to / payer (shipper, consignee, or third party), PO / reference, GL code / cost center.</p>
+        <div class="audit-grid">
+          <div class="card audit-card"><h4>Parcel shipment data</h4><ul>
+            <li>Tracking #</li><li>Ship date</li><li>Delivery date / time</li><li>Service level</li><li>Origin ZIP</li><li>Destination ZIP</li><li>Zone</li><li>Residential vs. commercial</li><li>Package count</li><li>Actual weight</li><li>L × W × H</li><li>Dimensional weight</li><li>Billed weight</li><li>Declared value</li>
+          </ul></div>
+          <div class="card audit-card"><h4>Parcel charges &amp; surcharges</h4><ul>
+            <li>Base / published rate</li><li>Contract discount %</li><li>Net freight</li><li>Fuel surcharge</li><li>Dimensional weight</li><li>Residential delivery</li><li>Delivery area (DAS / extended DAS)</li><li>Remote area (48 states, AK, HI)</li><li>Additional handling (weight, dimensions, packaging)</li><li>Large package / oversize</li><li>Over maximum / unauthorized</li><li>Address correction</li><li>Delivery intercept</li><li>Signature (direct, indirect, adult)</li><li>Declared value</li><li>Saturday delivery / pickup</li><li>Demand / peak surcharges</li><li>Payer rebill / invalid account</li><li>Return / second delivery</li><li>Total</li>
+          </ul></div>
+          <div class="card audit-card"><h4>LTL shipment data</h4><ul>
+            <li>PRO #</li><li>BOL #</li><li>Pickup date</li><li>Delivery date</li><li>Shipper / consignee</li><li>Origin / destination ZIP</li><li>Freight class</li><li>NMFC item #</li><li>Handling units / pallets</li><li>Weight</li><li>Density / cube</li><li>Tariff / base rate</li><li>Discount %</li><li>Absolute minimum charge</li><li>FAK class</li>
+          </ul></div>
+          <div class="card audit-card"><h4>LTL charges &amp; accessorials</h4><ul>
+            <li>Linehaul</li><li>Fuel surcharge</li><li>Liftgate (pickup / delivery)</li><li>Residential</li><li>Limited access</li><li>Inside delivery</li><li>Appointment / notification</li><li>Hazmat</li><li>Overlength / extreme length</li><li>Protect from freeze</li><li>Guaranteed / time-definite</li><li>Sort and segregate</li><li>Trade show</li><li>Blind shipment</li><li>Single shipment</li><li>Reweigh / reclass (W&amp;I)</li><li>Detention (with / without power)</li><li>Redelivery</li><li>Reconsignment / address correction</li><li>Storage</li><li>Lumper</li><li>Layover</li><li>Stop-off</li><li>Total</li>
+          </ul></div>
+          <div class="card audit-card checks"><h4>Audit checks</h4><ul>
+            <li>Contract rate vs. billed</li><li>Discount and minimum charge</li><li>Fuel vs. published table</li><li>Dim-weight logic</li><li>Zone vs. ZIP pair</li><li>Duplicate billing</li><li>Service guarantee / late delivery</li><li>Accessorial supported by BOL / proof of delivery</li><li>Surcharge vs. address type</li><li>Reweigh / reclass supported by inspection</li><li>Total vs. line items</li><li>GL coding</li>
+          </ul></div>
+          <div class="card audit-card exceptions"><h4>Exceptions &amp; recoveries</h4><ul>
+            <li>Dispute or short-pay the charge</li><li>Guaranteed-service refund</li><li>Duplicate-billing credit</li><li>Reclass / reweigh reversal</li><li>Accessorial removed</li><li>GL coding to the right cost center</li><li>Approve to pay once cleared</li>
+          </ul></div>
         </div>
-        <p class="bynum-foot">
-          Intelligent Audit also describes checking "more than 150 audit controls" against contracted rates, fuel tables, and accessorial charges
-          (<a href="https://www.intelligentaudit.com/blog/stop-overpaying-for-shipping-freight-audit-recovery-for-todays-market" target="_blank" rel="noopener noreferrer">blog</a>).
-          Carrier primary references:
-          <a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/surcharge_and_fee_changes_2026.pdf" target="_blank" rel="noopener noreferrer">FedEx 2026 surcharges &amp; fees (PDF)</a> ·
-          <a href="https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates" target="_blank" rel="noopener noreferrer">UPS zones &amp; rates</a>.
-        </p>
-      </div>
-
-      <p class="audit-every"><strong>On every invoice:</strong> invoice #, invoice date, carrier, carrier account #, bill-to / payer (shipper, consignee, or third party), PO / reference, GL code / cost center.</p>
-
-      <div class="audit-grid">
-        <div class="card audit-card">
-          <h4>Parcel shipment data</h4>
-          <p class="sub">What was shipped, how, and where.</p>
-          <ul>
-            <li>Tracking #</li><li>Ship date</li><li>Delivery date / time</li><li>Service level (ground, 2-day, overnight)</li>
-            <li>Origin ZIP</li><li>Destination ZIP</li><li>Zone</li><li>Residential vs. commercial</li><li>Package count</li>
-            <li>Actual weight</li><li>L × W × H</li><li>Dimensional weight (L×W×H ÷ divisor)</li><li>Billed weight (greater of actual and dim)</li><li>Declared value</li>
-          </ul>
-        </div>
-        <div class="card audit-card">
-          <h4>Parcel charges &amp; surcharges</h4>
-          <p class="sub">Every line the carrier can bill.</p>
-          <ul>
-            <li>Base / published rate</li><li>Contract discount %</li><li>Net freight</li><li>Fuel surcharge</li><li>Dimensional weight</li>
-            <li>Residential delivery</li><li>Delivery area (DAS / extended DAS)</li><li>Remote area (48 states, AK, HI)</li>
-            <li>Additional handling (weight, dimensions, packaging)</li><li>Large package / oversize</li><li>Over maximum / unauthorized</li>
-            <li>Address correction</li><li>Delivery intercept</li><li>Signature (direct, indirect, adult)</li><li>Declared value</li>
-            <li>Saturday delivery / pickup</li><li>Demand / peak surcharges</li><li>Payer rebill / invalid account</li>
-            <li>Return / second delivery</li><li>Total</li>
-          </ul>
-        </div>
-        <div class="card audit-card">
-          <h4>LTL shipment data</h4>
-          <p class="sub">What the BOL says moved, and how it was rated.</p>
-          <ul>
-            <li>PRO #</li><li>BOL #</li><li>Pickup date</li><li>Delivery date</li><li>Shipper / consignee</li>
-            <li>Origin / destination ZIP</li><li>Freight class</li><li>NMFC item #</li><li>Handling units / pallets</li><li>Weight</li>
-            <li>Density / cube</li><li>Tariff / base rate</li><li>Discount %</li><li>Absolute minimum charge</li><li>FAK class</li>
-          </ul>
-        </div>
-        <div class="card audit-card">
-          <h4>LTL charges &amp; accessorials</h4>
-          <p class="sub">Linehaul plus everything added at pickup, in transit, or at delivery.</p>
-          <ul>
-            <li>Linehaul</li><li>Fuel surcharge</li><li>Liftgate (pickup / delivery)</li><li>Residential</li><li>Limited access</li>
-            <li>Inside delivery</li><li>Appointment / notification</li><li>Hazmat</li><li>Overlength / extreme length</li>
-            <li>Protect from freeze</li><li>Guaranteed / time-definite</li><li>Sort and segregate</li><li>Trade show</li>
-            <li>Blind shipment</li><li>Single shipment</li><li>Reweigh / reclass (W&amp;I)</li><li>Detention (with / without power)</li>
-            <li>Redelivery</li><li>Reconsignment / address correction</li><li>Storage</li><li>Lumper</li><li>Layover</li>
-            <li>Stop-off</li><li>Total</li>
-          </ul>
-        </div>
-        <div class="card audit-card checks">
-          <h4>Audit checks run against them</h4>
-          <p class="sub">The kinds of checks a parcel and LTL audit runs.</p>
-          <ul>
-            <li>Contract rate vs. billed</li><li>Discount and minimum charge</li><li>Fuel vs. published table</li>
-            <li>Dim-weight logic (billed = greater of actual and dim)</li><li>Zone vs. ZIP pair</li><li>Duplicate billing</li>
-            <li>Service guarantee / late delivery</li><li>Accessorial supported by BOL / proof of delivery</li>
-            <li>Surcharge vs. address type</li><li>Reweigh / reclass supported by inspection</li><li>Total vs. line items</li><li>GL coding</li>
-          </ul>
-        </div>
-        <div class="card audit-card exceptions">
-          <h4>Exceptions &amp; recoveries</h4>
-          <p class="sub">What happens when a check fails.</p>
-          <ul>
-            <li>Dispute or short-pay the charge</li><li>Guaranteed-service refund</li><li>Duplicate-billing credit</li>
-            <li>Reclass / reweigh reversal</li><li>Accessorial removed</li><li>GL coding to the right cost center</li><li>Approve to pay once cleared</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="foot-note audit-fit"><span class="mk illus" aria-hidden="true"></span>The simulator invoices above carry the core fields and charges from these lists, and several of these checks fail on purpose there. Open INV-2042, INV-2043, INV-2045, INV-2046, or INV-2048, or press <em>Show only flagged fields</em>.</p>
+        <p class="foot-note">Intelligent Audit also describes checking "more than 150 audit controls" against contracted rates, fuel tables, and accessorial charges (<a href="https://www.intelligentaudit.com/blog/stop-overpaying-for-shipping-freight-audit-recovery-for-todays-market" target="_blank" rel="noopener noreferrer">blog</a>). Carrier primary references: <a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/surcharge_and_fee_changes_2026.pdf" target="_blank" rel="noopener noreferrer">FedEx 2026 surcharges &amp; fees (PDF)</a> · <a href="https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates" target="_blank" rel="noopener noreferrer">UPS zones &amp; rates</a>. The simulator invoices carry the core fields from these lists.</p>
+      </div></details>
     </div>
 
-    <!-- Results & rollout recovery -->
-    <div class="block" id="ia-results">
-      <div class="section-head">
-        <p class="kicker">Results &amp; rollout recovery</p>
-        <h3>What changed</h3>
-      </div>
-
-      <div class="card hero-metric">
-        <div class="big"><span class="mk real" aria-hidden="true" style="width:14px;height:14px;vertical-align:middle"></span>20K+<small>hours of manual processing removed</small></div>
-        <div class="ba">
-          <div class="before"><strong>Before</strong>Carrier invoices were shipped offshore and retyped into spreadsheets: constant data-entry errors and a multi-day feedback loop.</div>
-          <div class="after"><strong>After</strong>The parser extracts each field against expected ranges. Low-confidence results route to human review, anomalies get flagged, and the rest flows through. $16.8B in annual transactions handled at 99.95% accuracy.</div>
-        </div>
-      </div>
-
-      <div class="two-col" style="margin-top:16px">
-        <div class="card">
-          <h3 class="ct"><span class="mk real" aria-hidden="true"></span>Invoice troubleshooting: 6 days → 14 hours</h3>
-          <p class="sub">Reconciliation latency was the constraint, so I modernized the audit systems for real-time banking integrations and secure file-drop workflows.</p>
-          <div class="bars" role="img" aria-label="Before: 6 days. After: 14 hours.">
-            <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" style="width:100%"></div></div><span class="bar-val">6 days</span></div>
-            <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" style="width:9.7%"></div></div><span class="bar-val">14 hours</span></div>
-          </div>
-          <p class="foot-note">Bar length is proportional to elapsed time (6 days = 144 hours).</p>
-        </div>
-        <div class="card">
-          <h3 class="ct"><span class="mk real" aria-hidden="true"></span>Self-service resolution: 5% → 35%</h3>
-          <p class="sub">Customers had no path to fix common invoice issues without an auditor. I added in-app auditor chat and automated common resolutions through the parser.</p>
-          <div style="display:flex;gap:26px;flex-wrap:wrap">
-            <div><p class="dots-big">5%</p><div class="dots" id="dotsBefore" aria-hidden="true"></div></div>
-            <div><p class="dots-big">35%</p><div class="dots" id="dotsAfter" aria-hidden="true"></div></div>
-          </div>
-          <p class="foot-note">Each dot = 1 percentage point of resolutions.</p>
-        </div>
-      </div>
-
-      <div class="mini-metrics">
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>90% in 2 weeks</p><p class="lbl">user adoption of the GraphQL architecture</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>+12% / −25%</p><p class="lbl">engagement up, onboarding friction down</p><p class="note">From A/B tests on invoice inquiry layouts and call-to-action placement.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>2</p><p class="lbl">legacy tools retired</p><p class="note">Replaced by in-app auditor chat and automated resolutions.</p></div>
-      </div>
-
-      <div class="section-head" style="margin-top:30px">
-        <p class="kicker">Rollout recovery</p>
-        <h3>The first launch failed. The relaunch stuck.</h3>
-        <p>Use the replay buttons above to see both versions side by side.</p>
-      </div>
-      <div class="timeline">
-        <div class="card tl-card tl-fail">
-          <p class="tl-num">Step 1 · First launch</p>
-          <span class="pill pill-red">Trust lost</span>
-          <h3>The parser launched before the ops team was trained on exceptions</h3>
-          <p>The offshore ops team hadn't been trained on the exception workflow yet.</p>
-          <ul><li>Low-confidence extractions were auto-accepted.</li><li>The team started re-checking everything by hand.</li></ul>
-        </div>
-        <div class="card tl-card tl-learn">
-          <p class="tl-num">Step 2 · Pull back and rebuild</p>
-          <span class="pill pill-amber">Operating-model fix</span>
-          <h3>Training, a threshold, and operator ownership</h3>
-          <ul><li>I pulled the automation back.</li><li>I ran three hands-on training sessions with the ops team.</li><li>I added a confidence-score threshold that routes low-confidence results to human review.</li><li>The ops team chose which fields were must-match and which were best-effort.</li></ul>
-        </div>
-        <div class="card tl-card tl-hold">
-          <p class="tl-num">Step 3 · Relaunch</p>
-          <span class="pill pill-green">Stuck</span>
-          <h3>Uncertain work goes to a person, by design</h3>
-          <ul><li>Low-confidence extractions route to human review.</li><li>The ops team owns the must-match rules.</li><li>The relaunch stuck.</li></ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- PB fit -->
     <div class="block" id="ia-fit">
-      <div class="section-head">
-        <p class="kicker">Why this matters for Pitney Bowes</p>
-        <h3>How this work maps to Production Shipping</h3>
-        <p>Left: what I did. Right: what Pitney Bowes publicly describes for Production Shipping and Shipping 360, or what the Sr Product Manager (Production Shipping) role description asks for.</p>
+      <div class="sec-h"><span class="kicker">Why it matters for Pitney Bowes</span></div>
+      <div class="rows">
+        <div class="row-line"><span><strong>Confidence gate</strong>, ops-owned rules</span><span class="arrow" aria-hidden="true">→</span><span>No-code rules picking carrier, service, origin</span></div>
+        <div class="row-line"><span><strong>Rollout recovery</strong> by retraining ops</span><span class="arrow" aria-hidden="true">→</span><span>Launch and adoption across strategic accounts</span></div>
+        <div class="row-line"><span><strong>Banking integrations</strong> and GraphQL move</span><span class="arrow" aria-hidden="true">→</span><span>Legacy-to-modern platform migration</span></div>
       </div>
-      <div class="fit-wrap">
-        <table class="fit-table">
-          <thead><tr><th scope="col">My Intelligent Audit work</th><th scope="col">Production Shipping need</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Confidence gate with must-match rules owned by the ops team</td>
-              <td>Production Shipping is described as automatically picking "the right carrier, service and origin for every order," driven by no-code business rules. My lesson: automated decisions earn trust when operators own the rules and uncertain cases are routed rather than guessed.
-                <span class="src">Source: <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com, Production Shipping</a></span></td>
-            </tr>
-            <tr>
-              <td>Recovering a failed rollout by retraining and handing rule ownership to ops</td>
-              <td>The role description puts launch and adoption in scope, with activation and adoption as outcomes and strategic accounts as the audience. A rollout that loses operator trust can lose the account. I've recovered one.
-                <span class="src">Source: Sr Product Manager (Production Shipping) role description</span></td>
-            </tr>
-            <tr>
-              <td>Real-time banking integrations and an org-wide GraphQL move (90% adoption in 2 weeks)</td>
-              <td>The role description lists large-scale legacy-to-modern platform migration and asks the PM to close legacy gaps while advancing the modern shipping platform.
-                <span class="src">Source: Sr Product Manager (Production Shipping) role description</span></td>
-            </tr>
-            <tr>
-              <td>Parcel and LTL carrier-invoice audit, discrepancy resolution, self-service resolution</td>
-              <td>Shipping 360 markets consolidated carrier bills in a single invoice, cost-optimization insights, and audit trails. Production Shipping markets analytics on spend, cost per shipment, carrier performance, and savings opportunities. I know what that data looks like when it reaches the invoice and has to reconcile.
-                <span class="src">Sources: <a href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com, Shipping 360 enterprise shipping</a> · <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">Production Shipping</a></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="gap-note"><strong>Where I'd ramp fastest:</strong> my Intelligent Audit work sat on the post-shipment side — parcel and LTL invoices, reconciliation, and carrier billing data. Pre-shipment carrier selection is the other end of the same data, and I've worked hands-on inside an ERP migration and NetSuite workflows on the operations side.</p>
-    </div>
-
-    <!-- PM lessons -->
-    <div class="block" id="ia-lessons">
-      <div class="section-head">
-        <p class="kicker">PM lessons</p>
-        <h3>What this proves</h3>
-      </div>
-      <div class="notes-grid">
-        <div class="card note-card">
-          <p class="kicker">Trust</p>
-          <h3>Trust is the product, not a launch metric</h3>
-          <p>The first launch didn't fail because the parser couldn't read invoices. It failed because low-confidence output was auto-accepted and I hadn't trained the ops team on the exception path, so they stopped trusting it and re-checked everything.</p>
-          <p>The recovery started by pulling automation back, not by pushing adoption harder.</p>
+      <p class="row-src">Sources: <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com, Production Shipping</a> · role description.</p>
+      <details class="more"><summary>More fit detail</summary><div class="more-body">
+        <ul>
+          <li><strong>Confidence gate ↔ carrier selection:</strong> Production Shipping is described as automatically picking "the right carrier, service and origin for every order," driven by no-code business rules. Automated decisions earn trust when operators own the rules and uncertain cases are routed rather than guessed.</li>
+          <li><strong>Rollout recovery ↔ adoption:</strong> the role description puts launch and adoption in scope, with strategic accounts as the audience. A rollout that loses operator trust can lose the account. I've recovered one.</li>
+          <li><strong>Migration:</strong> real-time banking integrations and an org-wide GraphQL move (90% adoption in 2 weeks), against a role that lists large-scale legacy-to-modern migration and asks the PM to close legacy gaps while advancing the modern shipping platform.</li>
+          <li><strong>Carrier-invoice audit ↔ billing and analytics:</strong> Shipping 360 markets consolidated carrier bills, cost-optimization insights, and audit trails (<a href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">source</a>). I know what that data looks like when it reaches the invoice and has to reconcile.</li>
+          <li><strong>Where I'd ramp fastest:</strong> my Intelligent Audit work sat on the post-shipment side: parcel and LTL invoices, reconciliation, and carrier billing data. Pre-shipment carrier selection is the other end of the same data, and I've worked hands-on inside an ERP migration and NetSuite workflows on the operations side.</li>
+        </ul>
+      </div></details>
+      <details class="more" id="ia-gallery"><summary>Platform context: public product images (intelligentaudit.com)</summary><div class="more-body">
+        <p>6 public marketing images. They show the current product, not my work or the system as it was during my tenure.</p>
+        <div class="gallery-grid">
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration: an invoice with callouts for Approved to Pay, Confirmed Charge, and Unrecognized Accessorial, beside an invoice and report search panel." data-local="assets/farbi-hero-2.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b59605ebedd914d232e1b9_farbi-hero-2.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Freight Audit, Recovery &amp; Spend Intelligence: hero illustration</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration for: Automate issue identification, claims submission, and recovery." data-local="assets/automate-issue-identification-4x.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5b8f8a7ac6dad45b50a36_automate-issue-identification-4x.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Automate issue identification, claims submission, and recovery</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration for: Instant discrepancy detection." data-local="assets/instant-discrepancy.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b6afe33b1fb552723723cd_instant-discrepancy.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Instant discrepancy detection</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration for: Automated claims and disputes." data-local="assets/automated-disputes.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5e1c7aa25896cc0f807c1_automated-disputes.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Automated claims &amp; disputes</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration for: Accurate carrier payment tracking." data-local="assets/accurate-carrier-4x-2.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b6bfa255028f05ee1c538e_accurate-carrier-4x-2.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Accurate carrier payment tracking</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
+          <figure class="card shot"><div class="shot-frame"><img class="shot-img" alt="Public marketing illustration for: Sustainable shipping insights." data-local="assets/sustainable-shipping.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5e26e7dee6e1ed91b3cc0_sustainable-shipping.png" loading="lazy" referrerpolicy="no-referrer"><div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div></div><figcaption class="shot-body"><p class="shot-title">Sustainable shipping insights</p><p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p><p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p></figcaption></figure>
         </div>
-        <div class="card note-card">
-          <p class="kicker">Accuracy floor</p>
-          <h3>Set a floor, then route around uncertainty</h3>
-          <p>With $16.8B a year flowing through, "probably right" can't be the release gate. A confidence threshold turns uncertainty into an explicit queue instead of a silent error.</p>
-          <p>Where automation stops and a person starts is a product decision, not an implementation detail.</p>
-        </div>
-        <div class="card note-card">
-          <p class="kicker">Human-in-the-loop</p>
-          <h3>Human review is a workflow, not a disclaimer</h3>
-          <p>The ops team chose which fields were must-match. That made the review queue legitimate: they weren't cleaning up after the model, they were enforcing rules they had set.</p>
-        </div>
-        <div class="card note-card">
-          <p class="kicker">Adoption</p>
-          <h3>Adoption is an operating-model problem</h3>
-          <p>The three training sessions were part of the product fix, not a communications add-on. The relaunch stuck because the people running exceptions knew what the tool would do and what they now owned.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Platform context (gallery) -->
-    <div class="block" id="ia-context">
-      <details class="context" id="ia-gallery">
-        <summary><span>Platform context: Intelligent Audit's public product page today<span class="sum-sub">6 public marketing images from intelligentaudit.com. These show the current product, not my work or the system as it was during my tenure.</span></span></summary>
-        <div class="context-body">
-          <div class="gallery-grid">
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration: an invoice with callouts for Approved to Pay, Confirmed Charge, and Unrecognized Accessorial, beside an invoice and report search panel." data-local="assets/farbi-hero-2.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b59605ebedd914d232e1b9_farbi-hero-2.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Freight Audit, Recovery &amp; Spend Intelligence: hero illustration</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration for: Automate issue identification, claims submission, and recovery." data-local="assets/automate-issue-identification-4x.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5b8f8a7ac6dad45b50a36_automate-issue-identification-4x.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Automate issue identification, claims submission, and recovery</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration for: Instant discrepancy detection." data-local="assets/instant-discrepancy.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b6afe33b1fb552723723cd_instant-discrepancy.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Instant discrepancy detection</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration for: Automated claims and disputes." data-local="assets/automated-disputes.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5e1c7aa25896cc0f807c1_automated-disputes.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Automated claims &amp; disputes</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration for: Accurate carrier payment tracking." data-local="assets/accurate-carrier-4x-2.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b6bfa255028f05ee1c538e_accurate-carrier-4x-2.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Accurate carrier payment tracking</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-            <figure class="card shot">
-              <div class="shot-frame">
-                <img class="shot-img" alt="Public marketing illustration for: Sustainable shipping insights." data-local="assets/sustainable-shipping.png" data-remote="https://cdn.prod.website-files.com/673f0871249c9f8f089c9aa9/67b5e26e7dee6e1ed91b3cc0_sustainable-shipping.png" loading="lazy" referrerpolicy="no-referrer">
-                <div class="shot-fallback" hidden>Image unavailable. View it on the <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source page</a>.</div>
-              </div>
-              <figcaption class="shot-body">
-                <p class="shot-title">Sustainable shipping insights</p>
-                <p class="shot-label">Publicly available marketing material from intelligentaudit.com (current product; not a screenshot from behind the login)</p>
-                <p class="shot-src">Source: <a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">https://www.intelligentaudit.com/products/farbi</a></p>
-              </figcaption>
-            </figure>
-
-          </div>
-          <p class="foot-note">Images remain the property of Intelligent Audit and are shown unmodified, with attribution.</p>
-        </div>
-      </details>
+        <p class="foot-note">Images remain the property of Intelligent Audit and are shown unmodified, with attribution.</p>
+      </div></details>
     </div>
   </div>
 </section>
@@ -1323,62 +704,40 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Senior Product Manager <span class="dot-sep"></span> Charter Communications <span class="dot-sep"></span> Jul 2025 – Present</p>
-      <h2 id="charter-h">Enterprise platform delivery through a merger, plus an AI toolchain the PM org actually uses.</h2>
-      <p class="lede">Platform, authentication, privacy, and AI initiatives across the digital footprint.</p>
+      <h2 id="charter-h">Enterprise delivery through a merger, plus an AI toolchain PMs use.</h2>
+      <div class="bignums">
+        <div class="bignum"><div class="v">$8.25M / qtr</div><div class="k">traffic value, 15 A/B experiments</div></div>
+        <div class="bignum"><div class="v">4 yrs → 4 mo</div><div class="k">backlog age, in 6 months</div></div>
+        <div class="bignum"><div class="v">15 in 7 mo</div><div class="k">projects delivered</div></div>
+        <div class="bignum"><div class="v">8 teams</div><div class="k">through merger integration</div></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
-      <div class="two-col">
-        <div class="card prose">
-          <h3>The problem I owned</h3>
-          <p>Two customer bases had to land on one platform during a corporate merger, while the platform team carried a backlog averaging four years old and UI patterns that drifted surface by surface.</p>
-          <p>Delivery itself ran on a sequential process where context was lost at every handoff, and PMs hand-wrote stories with no shared standard.</p>
-        </div>
-        <div class="card prose">
-          <h3>What I shipped</h3>
-          <ul class="ship-list">
-            <li>Directed accounts, support, and onboarding integration for the merger across <strong>8 onshore and offshore teams</strong>, and carried the highest-risk cutovers myself on nights and weekends.</li>
-            <li>A <strong>design system</strong> built from scratch on Storybook covering design patterns, performance, and WCAG accessibility.</li>
-            <li>An <strong>internal AI toolchain</strong>: 18 skills and 20 steering rules on a Jira MCP that turn requirements into stories, test plans, and defect reports.</li>
-            <li>Co-led an <strong>AI-driven development lifecycle</strong> pilot with AWS, with the PM reviewing at every gate instead of transcribing.</li>
-            <li>A route-guard refactor with 6 teams: one schema-driven authorization model with a failsafe URL tree.</li>
-          </ul>
-        </div>
+      <div class="pdr">
+        <div class="card p"><p class="lbl">Problem</p><p>Two customer bases had to land on one platform during a merger.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Ran integration across 8 teams; built a design system and an AI toolchain.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>Timeline held with no drop in release quality.</p></div>
       </div>
+      <details class="more"><summary>More detail</summary><div class="more-body">
+        <ul>
+          <li>Directed accounts, support, and onboarding integration across 8 onshore and offshore teams, and carried the highest-risk cutovers myself on nights and weekends.</li>
+          <li>Built a design system from scratch on Storybook covering design patterns, performance, and WCAG accessibility; backlog age fell from 4 years to 4 months in 6 months.</li>
+          <li>The $8.25M per quarter was measured across 15 homepage A/B experiments on quicklinks and new deep links into revenue-driving products.</li>
+          <li>15 projects in 7 months, spanning authentication, partner streaming integrations, and privacy self-service tooling; 20+ production features across ~30 epics and 265+ stories in under a year.</li>
+          <li>A route-guard refactor with 6 teams: one schema-driven authorization model with a failsafe URL tree.</li>
+          <li>Authentication failures −3% after modernizing the mobile biometric login flow.</li>
+          <li>The AI toolchain and its adoption story are on the <a href="#ai">How I build with AI</a> tab.</li>
+        </ul>
+      </div></details>
     </div>
-
-    <div class="block">
-      <div class="section-head"><p class="kicker">Impact</p><h3>Results</h3></div>
-      <div class="metrics">
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$8.25M / qtr</p><p class="lbl">incremental traffic value</p><p class="note">Measured across 15 homepage A/B experiments on quicklinks and new deep links into revenue-driving products.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>4 yrs → 4 mo</p><p class="lbl">average backlog age, within 6 months</p><p class="note">After building the design system and driving adoption across teams.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>8 teams</p><p class="lbl">coordinated through merger integration</p><p class="note">The migration timeline held without a drop in release quality.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>15 in 7 mo</p><p class="lbl">projects delivered</p><p class="note">Authentication, partner streaming integrations, and privacy self-service tooling.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>240 tickets</p><p class="lbl">over 120 days trained an epic router</p><p class="note">AI recommends an epic with a confidence level; the PM confirms before anything is linked.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>−3%</p><p class="lbl">authentication failures</p><p class="note">After modernizing the mobile biometric login flow.</p></div>
-      </div>
-      <p class="foot-note">Also: 20+ production features across ~30 epics and 265+ stories in under a year; a workshop with 3 guided exercises that got the second adoption wave of the toolchain to stick.</p>
-    </div>
-
-    <div class="block">
-      <div class="card mini-demo">
-        <div class="demo-head">
-          <h3><span class="mk illus" aria-hidden="true"></span>How the toolchain traces one requirement to five segment stories</h3>
-        </div>
-        <p class="sub" style="margin-bottom:12px">The real orchestrator maps each requirement to 5 customer segments and emits a coverage grid. The requirements, personas, and stories below are invented examples.</p>
+    <div class="block" id="charter-demo">
+      <div class="card visual">
+        <h4><span class="mk illus" aria-hidden="true"></span>Traceability demo: one requirement, five segment stories (invented content)</h4>
         <div class="req-list" id="reqList" role="group" aria-label="Sample requirements"></div>
         <div class="story-grid" id="storyGrid"></div>
         <p class="coverage" id="coverage"></p>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="pm-note">
-        <p class="kicker">What this proves</p>
-        <h3>AI recommends, the PM confirms</h3>
-        <p>The toolchain only got used after I pulled the automation back, ran a workshop, and redesigned approval so the AI recommends and the PM confirms. It's the same lesson as Intelligent Audit's confidence gate, applied to my own team.</p>
-        <p>For Production Shipping, the merger work is the relevant part: moving live customers onto one platform across many teams without dropping release quality is what a legacy-to-modern migration feels like from the inside.</p>
       </div>
     </div>
   </div>
@@ -1391,57 +750,46 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Product Owner <span class="dot-sep"></span> Nymbl Science <span class="dot-sep"></span> Jan – Jun 2025</p>
-      <h2 id="nymbl-h">Audit-ready releases in a regulated health product, and an onboarding flow cut from 42 touchpoints to 12.</h2>
-      <p class="lede">Digital health and fall-prevention mobile platform.</p>
+      <h2 id="nymbl-h">Audit-ready releases, and onboarding cut from 42 touchpoints to 12.</h2>
+      <div class="bignums">
+        <div class="bignum"><div class="v">−72%</div><div class="k">touchpoints (42 → 12)</div></div>
+        <div class="bignum"><div class="v">+19%</div><div class="k">engagement</div></div>
+        <div class="bignum"><div class="v">HIPAA · SOC 2</div><div class="k">re-established</div></div>
+        <div class="bignum"><div class="v">On time</div><div class="k">Xamarin → Flutter migration</div></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
-      <div class="two-col">
-        <div class="card prose">
-          <h3>The problem I owned</h3>
-          <p>Compliance evidence was assembled ad hoc, which left the release process hard to audit. Mobile onboarding asked for too many steps before a user reached any value. And a Xamarin-to-Flutter migration was already mid-stream when it came to me.</p>
-        </div>
-        <div class="card prose">
-          <h3>What I shipped</h3>
-          <ul class="ship-list">
-            <li>A formal <strong>release governance system</strong> in Jira as the single source of truth, standardized PII processing protocols, and automated release documentation.</li>
-            <li>An <strong>AI-assisted onboarding flow</strong> with built-in feedback capture, prototyped quickly in v0.dev.</li>
-            <li>Guided the <strong>Xamarin → Flutter migration</strong> without resetting its timeline or budget.</li>
-          </ul>
-        </div>
+      <div class="pdr">
+        <div class="card p"><p class="lbl">Problem</p><p>Compliance evidence was ad hoc; onboarding took too many steps.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Jira release governance, PII protocols, and an AI-assisted onboarding flow in v0.dev.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>HIPAA and SOC 2 re-established; 72% fewer touchpoints.</p></div>
       </div>
-    </div>
-    <div class="block">
-      <div class="section-head"><p class="kicker">Impact</p><h3>Results</h3></div>
-      <div class="metrics four">
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>−72%</p><p class="lbl">onboarding touchpoints (42 → 12)</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>+19%</p><p class="lbl">engagement</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>HIPAA · SOC 2</p><p class="lbl">compliance posture re-established</p><p class="note">Every release now carries generated documentation.</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>On time</p><p class="lbl">and on budget: mid-stream framework migration</p></div>
-      </div>
-      <div class="card mini-demo">
-        <div class="demo-head">
-          <h3>Onboarding touchpoints, before and after</h3>
-          <div class="seg" role="group" aria-label="Before or after">
-            <button type="button" data-touch="before" aria-pressed="true">Before</button>
-            <button type="button" data-touch="after" aria-pressed="false">After</button>
+      <div class="card visual">
+        <div class="split">
+          <div>
+            <h4>Onboarding touchpoints</h4>
+            <div class="seg" role="group" aria-label="Before or after">
+              <button type="button" data-touch="before" aria-pressed="true">Before</button>
+              <button type="button" data-touch="after" aria-pressed="false">After</button>
+            </div>
+            <p class="foot-note">Real counts; each square is one touchpoint.</p>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center">
+            <div class="touch-count" id="touchCount" aria-live="polite">42</div>
+            <div class="touch-grid" id="touchGrid" aria-hidden="true" style="flex:1"></div>
           </div>
         </div>
-        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-          <div><div class="touch-count" id="touchCount" aria-live="polite">42</div><p class="sub">touchpoints before value</p></div>
-          <div class="touch-grid" id="touchGrid" aria-hidden="true"></div>
-        </div>
-        <p class="foot-note">The counts (42 and 12) are real. Each square stands for one touchpoint; the steps themselves aren't shown.</p>
       </div>
-    </div>
-    <div class="block">
-      <div class="pm-note">
-        <p class="kicker">What this proves</p>
-        <h3>Governance and speed aren't opposites</h3>
-        <p>I made releases auditable by turning compliance evidence into a by-product of the release pipeline instead of a scramble before an audit. That's what made it safe to move fast on onboarding.</p>
-        <p>The Production Shipping role description lists pharma compliance (21 CFR Part 11) as preferred. I haven't worked under Part 11, but I have rebuilt audit-ready release governance under HIPAA and SOC 2.</p>
-      </div>
+      <details class="more"><summary>More detail</summary><div class="more-body">
+        <ul>
+          <li>Formal release governance in Jira as the single source of truth, standardized PII processing protocols, and automated release documentation on every release.</li>
+          <li>The AI-assisted onboarding flow had built-in feedback capture and was prototyped quickly in v0.dev.</li>
+          <li>Guided a mid-stream Xamarin → Flutter migration without resetting its timeline or budget.</li>
+          <li>The Production Shipping role description lists pharma compliance (21 CFR Part 11) as preferred. I haven't worked under Part 11, but I have rebuilt audit-ready release governance under HIPAA and SOC 2.</li>
+        </ul>
+      </div></details>
     </div>
   </div>
 </section>
@@ -1453,67 +801,44 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Project Manager <span class="dot-sep"></span> AMP Robotics <span class="dot-sep"></span> 2021 – 2022</p>
-      <h2 id="amp-h">AI sorting systems deployed at customer sites, and a model that got better from field telemetry.</h2>
-      <p class="lede">SaaS-enabled AI robotics sorting platforms for recycling operators.</p>
+      <h2 id="amp-h">AI sorting systems at customer sites, improved from field telemetry.</h2>
+      <div class="bignums">
+        <div class="bignum"><div class="v">$2.6M</div><div class="k">incremental sales</div></div>
+        <div class="bignum"><div class="v">70% → 85%</div><div class="k">ML sorting accuracy</div></div>
+        <div class="bignum"><div class="v">2 → 6</div><div class="k">concurrent deployments, 85% on time</div></div>
+        <div class="bignum"><div class="v">½</div><div class="k">installation time</div></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
-      <div class="two-col">
-        <div class="card prose">
-          <h3>The problem I owned</h3>
-          <p>Recycling operators needed AI sorting systems integrated with their existing analytics. Installs took multiple passes and drove labor cost per site. Deployments ran on ad hoc coordination with no pre-install validation, and the sorting model misclassified material often enough to force manual re-sorts.</p>
-        </div>
-        <div class="card prose">
-          <h3>What I shipped</h3>
-          <ul class="ship-list">
-            <li>Deployed AI sorting platforms at <strong>4 recycling centers</strong> with client technical teams: secure device-to-cloud APIs, VPN telemetry, and Power BI dashboards.</li>
-            <li>A <strong>telescopic leg system</strong> and new work instructions, so the robot installs in a single pass down to the base plate.</li>
-            <li>Standardized Jira, Smartsheet, and NetSuite PMO workflows with <strong>pre-install validation</strong>.</li>
-            <li>Platform improvements driven by customer feedback and telemetry.</li>
-          </ul>
-        </div>
+      <div class="pdr">
+        <div class="card p"><p class="lbl">Problem</p><p>Installs took multiple passes; the model forced manual re-sorts.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Deployed at 4 recycling centers, redesigned the legs, standardized pre-install validation.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>$2.6M in sales, installs halved, $100K a year saved.</p></div>
       </div>
-    </div>
-    <div class="block">
-      <div class="section-head"><p class="kicker">Impact</p><h3>Results</h3></div>
-      <div class="metrics">
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$2.6M</p><p class="lbl">incremental sales across 4 deployments</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>70% → 85%</p><p class="lbl">ML sorting model accuracy</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>2 → 6</p><p class="lbl">concurrent deployments, at an 85% on-time rate</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>½</p><p class="lbl">installation time (halved)</p></div>
-        <div class="card metric"><p class="num"><span class="mk real" aria-hidden="true"></span>$100K / yr</p><p class="lbl">operating cost saved</p><p class="note">From the leg redesign.</p></div>
-      </div>
-      <div class="card mini-demo">
-        <div class="demo-head"><h3>Accuracy and capacity, side by side</h3></div>
-        <div class="two-col">
-          <div>
-            <div class="bars" role="img" aria-label="Model accuracy rose from 70% to 85%.">
-              <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" style="width:70%"></div></div><span class="bar-val">70%</span></div>
-              <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" style="width:85%"></div></div><span class="bar-val">85%</span></div>
-            </div>
-            <p class="foot-note">Sorting model accuracy (bar = percent).</p>
+      <div class="card visual">
+        <div class="split">
+          <div class="bars" role="img" aria-label="Model accuracy rose from 70% to 85%.">
+            <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" style="width:70%"></div></div><span class="bar-val">70%</span></div>
+            <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" style="width:85%"></div></div><span class="bar-val">85%</span></div>
           </div>
           <div>
-            <p class="sub"><strong>Concurrent installs</strong></p>
-            <div class="deploy-slots" aria-label="Before: 2 concurrent deployments">
-              <span class="slot before">1</span><span class="slot before">2</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span>
-            </div>
-            <div class="deploy-slots" aria-label="After: 6 concurrent deployments">
-              <span class="slot on">1</span><span class="slot on">2</span><span class="slot on">3</span><span class="slot on">4</span><span class="slot on">5</span><span class="slot on">6</span>
-            </div>
-            <p class="foot-note">Grey row: before (2). Blue row: after (6), at an 85% on-time rate.</p>
+            <div class="deploy-slots" aria-label="Before: 2 concurrent deployments"><span class="slot before">1</span><span class="slot before">2</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span></div>
+            <div class="deploy-slots" aria-label="After: 6 concurrent deployments"><span class="slot on">1</span><span class="slot on">2</span><span class="slot on">3</span><span class="slot on">4</span><span class="slot on">5</span><span class="slot on">6</span></div>
+            <p class="foot-note">Grey: before (2). Blue: after (6).</p>
           </div>
         </div>
       </div>
-    </div>
-    <div class="block">
-      <div class="pm-note">
-        <p class="kicker">What this proves</p>
-        <h3>Standardize the rollout before you scale it</h3>
-        <p>Tripling concurrent installs came from validation and repeatable workflows, not heroics. The model got better because I closed the loop from field telemetry back into the platform.</p>
-        <p>Production Shipping is pitched as working across "stores, DCs, warehouses and ecommerce channels." Rolling a system out across many physical sites, each with its own constraints, is work I've done (<a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">source</a>).</p>
-      </div>
+      <details class="more"><summary>More detail</summary><div class="more-body">
+        <ul>
+          <li>Deployed SaaS-enabled AI sorting platforms with client technical teams: secure device-to-cloud APIs, VPN telemetry, and Power BI dashboards.</li>
+          <li>A telescopic leg system and new work instructions, so the robot installs in a single pass down to the base plate: installation time halved, $100K per year in operating cost saved.</li>
+          <li>Standardized Jira, Smartsheet, and NetSuite PMO workflows with pre-install validation; concurrent installs went from 2 to 6 at an 85% on-time rate.</li>
+          <li>Model accuracy rose from 70% to 85% through platform improvements driven by customer feedback and telemetry.</li>
+          <li>Production Shipping is pitched as working across "stores, DCs, warehouses and ecommerce channels"; rolling a system out across many physical sites is work I've done (<a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">source</a>).</li>
+        </ul>
+      </div></details>
     </div>
   </div>
 </section>
@@ -1525,67 +850,33 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Earlier roles <span class="dot-sep"></span> 2012 – 2021</p>
-      <h2 id="earlier-h">Operations and manufacturing: where I learned that every process has a bottleneck worth finding.</h2>
-      <p class="lede">Process engineering, capital projects, factory leadership, and site selection, before I moved into software.</p>
+      <h2 id="earlier-h">Operations and manufacturing: finding the bottleneck worth fixing.</h2>
+      <div class="bignums">
+        <div class="bignum"><div class="v">$20M</div><div class="k">government incentives</div><span class="from">Keystone</span></div>
+        <div class="bignum"><div class="v">+12%</div><div class="k">operational capacity</div><span class="from">MAI Doors</span></div>
+        <div class="bignum"><div class="v">$16M / yr</div><div class="k">saved via ML catalyst recipe</div><span class="from">Mohawk</span></div>
+        <div class="bignum"><div class="v">+31%</div><div class="k">plant output</div><span class="from">Cadre Proppants</span></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
       <div class="role-cards">
-        <div class="card role-mini">
-          <h3>Senior Project Manager · Keystone Tower Systems</h3>
-          <p class="meta">2020 – 2021 · wind tower manufacturing</p>
-          <p>Facility expansion depended on public incentive packages, a site, and a supply chain that carried avoidable cost.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>$20M</strong> in government incentives secured, including 3 multi-million-dollar tax easement contracts</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Site selection across <strong>3 states and 6 sites</strong>; a <strong>$24M</strong> build-to-suit investor partnership</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>$1.5M to $5M</strong> in facility construction and supply-chain savings; a 25+ vendor network</span></li>
-          </ul>
-          <p class="lesson">Lesson: executive negotiation is product work. You're selling a future state to people who carry the risk.</p>
-        </div>
-        <div class="card role-mini">
-          <h3>Senior Engineering Manager · MAI Doors</h3>
-          <p class="meta">2018 – 2020 · commercial door manufacturing</p>
-          <p>Production capacity constrained growth, CNC machines ran at capacity, and recalls traced back to inconsistent quality enforcement.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span>Operational capacity <strong>+12%</strong> leading a <strong>7-person</strong> technical team</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>CNC load <strong>−70%</strong>; parametric CNC programs raised output <strong>18%</strong></span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Recalls <strong>−8%</strong> with an Android shop-floor quality app</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Annual production cost down <strong>$200K to $300K</strong>; inventory tracking saved <strong>$40K/yr</strong> and moved material 15% faster</span></li>
-          </ul>
-          <p class="lesson">Lesson: my first software was a quality app for the shop floor. Adoption came from making the operator's job easier, not from mandates.</p>
-        </div>
-        <div class="card role-mini">
-          <h3>Project Manager · Mohawk Industries</h3>
-          <p class="meta">2013 – 2018 · flooring and building materials</p>
-          <p>Laminate output was capped by line design, raw material was the largest controllable cost, and press time limited throughput.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>$32M</strong> in cost savings; output from <strong>200 to 500 sq ft per day</strong></span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Applied machine learning to find a catalyst recipe: <strong>$16M/yr</strong> saved, press time <strong>60s → 18s</strong></span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>$4M</strong> raw-material savings from an MDF redesign; budgets up to <strong>$35M</strong></span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Led a <strong>46-person</strong> US, German, Belgian, and Russian engineering team during <strong>9 months</strong> in Germany</span></li>
-          </ul>
-          <p class="lesson">Lesson: my first ML project was about a recipe, not a model. Start from the constraint and find the data that explains it.</p>
-        </div>
-        <div class="card role-mini">
-          <h3>Process Engineer · Cadre Proppants</h3>
-          <p class="meta">2012 – 2013 · dry-plant process engineering</p>
-          <p>Dry-plant startup wasn't standardized, and output swung with feed moisture.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span>Plant output <strong>+31%</strong> and misfires <strong>−70%</strong> with moisture-sensor feed-forward control algorithms</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>$330K/yr</strong> in operating cost saved</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>Integrated automated particle analyzers and statistical process control</span></li>
-          </ul>
-          <p class="lesson">Lesson: a feed-forward signal beats a faster reaction. That's the same idea as flagging an invoice anomaly before it's paid.</p>
-        </div>
+        <div class="card role-mini"><h4>Senior Project Manager</h4><p class="meta">Keystone Tower Systems · 2020 – 2021</p><p>Incentives, site selection, and a $24M build-to-suit partnership.</p></div>
+        <div class="card role-mini"><h4>Senior Engineering Manager</h4><p class="meta">MAI Doors · 2018 – 2020</p><p>Led 7 people; CNC load −70%, recalls −8%.</p></div>
+        <div class="card role-mini"><h4>Project Manager</h4><p class="meta">Mohawk Industries · 2013 – 2018</p><p>$32M in savings from new production lines.</p></div>
+        <div class="card role-mini"><h4>Process Engineer</h4><p class="meta">Cadre Proppants · 2012 – 2013</p><p>Feed-forward control; misfires −70%.</p></div>
       </div>
-    </div>
-    <div class="block">
-      <div class="pm-note">
-        <p class="kicker">What this proves</p>
-        <h3>I know the physical side of operations</h3>
-        <p>Production lines, plants, and site moves taught me that operators judge a system by whether it holds up on a bad day. That's the lens I bring to software used by operations teams.</p>
-      </div>
+      <details class="more"><summary>Full results and lessons</summary><div class="more-body">
+        <h4>Keystone Tower Systems · wind tower manufacturing</h4>
+        <ul><li>$20M in government incentives, including 3 multi-million-dollar tax easement contracts.</li><li>Site selection across 3 states and 6 sites; a $24M build-to-suit investor partnership.</li><li>$1.5M to $5M in facility construction and supply-chain savings; a 25+ vendor network.</li><li>Lesson: executive negotiation is product work.</li></ul>
+        <h4>MAI Doors · commercial door manufacturing</h4>
+        <ul><li>Operational capacity +12% leading a 7-person technical team.</li><li>CNC load −70%; parametric CNC programs raised output 18%.</li><li>Recalls −8% with an Android shop-floor quality app.</li><li>Annual production cost down $200K to $300K; inventory tracking saved $40K/yr and moved material 15% faster.</li><li>Lesson: adoption came from making the operator's job easier.</li></ul>
+        <h4>Mohawk Industries · flooring and building materials</h4>
+        <ul><li>$32M in cost savings; output from 200 to 500 sq ft per day.</li><li>Machine learning found a catalyst recipe: $16M/yr saved, press time 60s → 18s.</li><li>$4M raw-material savings from an MDF redesign; budgets up to $35M.</li><li>Led a 46-person US, German, Belgian, and Russian engineering team during 9 months in Germany.</li></ul>
+        <h4>Cadre Proppants · dry-plant process engineering</h4>
+        <ul><li>Plant output +31% and misfires −70% with moisture-sensor feed-forward control algorithms.</li><li>$330K/yr in operating cost saved.</li><li>Integrated automated particle analyzers and statistical process control.</li></ul>
+      </div></details>
     </div>
   </div>
 </section>
@@ -1597,45 +888,27 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Independent builds <span class="dot-sep"></span> 2024 – present</p>
-      <h2 id="indep-h">Products I designed and built myself, end to end.</h2>
-      <p class="lede">Where I stay hands-on with AI tooling, testing discipline, and agent design.</p>
+      <h2 id="indep-h">Products I designed and built myself.</h2>
+      <div class="bignums">
+        <div class="bignum"><div class="v">165</div><div class="k">releases in 13 weeks</div><span class="from">Story Sundays</span></div>
+        <div class="bignum"><div class="v">0</div><div class="k">data leakage</div><span class="from">Story Sundays</span></div>
+        <div class="bignum"><div class="v">65 / 26</div><div class="k">tools / toolsets audited</div><span class="from">Hermes Agent</span></div>
+        <div class="bignum"><div class="v">0</div><div class="k">unverified-artifact incidents</div><span class="from">Hermes Agent</span></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
-      <div class="role-cards">
-        <div class="card role-mini">
-          <h3>Story Sundays</h3>
-          <p class="meta">Founder &amp; sole product/engineer · 2024 – present</p>
-          <p>Grandparents in two states had no private way to record and pass on family stories; social platforms meant data leakage and no ownership. I built a privacy-first family storytelling platform alone.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>165</strong> versioned releases in <strong>13 weeks</strong> across <strong>8</strong> feature areas</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>Zero</strong> data leakage, on Postgres row-level security</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>A prompt recommendation engine with <strong>zero ongoing LLM spend</strong>, compared weekly in a dual-track A/B test</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span>A four-layer test gate (unit, hooks, integration on real Postgres, end-to-end) added after a green mocked suite still shipped bugs</span></li>
-          </ul>
-          <p class="lesson">Lesson: a green test suite isn't proof. I added the gate after mocks hid real bugs.</p>
-        </div>
-        <div class="card role-mini">
-          <h3>Hermes Agent</h3>
-          <p class="meta">Architect &amp; builder · 2025 – 2026</p>
-          <p>Agents with unrestricted toolsets failed unpredictably. I designed a multi-agent system with enforced boundaries and a handoff contract that makes the parent verify every side effect.</p>
-          <ul>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>4</strong> personas, each with a tool whitelist, iteration cap, and blocked actions</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>65</strong> tools audited across <strong>26</strong> toolsets</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>Zero</strong> unverified-artifact incidents since shipping</span></li>
-            <li><span class="mk real" aria-hidden="true"></span><span><strong>4</strong> guardrail checks before every tool call; context auto-compresses at <strong>85%</strong> capacity</span></li>
-          </ul>
-          <p class="lesson">Lesson: an agent is only as safe as the boundary around it. Least privilege beats clever prompting.</p>
-        </div>
+      <div class="role-cards two">
+        <div class="card role-mini"><h4>Story Sundays</h4><p class="meta">Founder &amp; sole product/engineer · 2024 – present</p><p>Privacy-first family storytelling platform, built alone on a gated test pipeline.</p></div>
+        <div class="card role-mini"><h4>Hermes Agent</h4><p class="meta">Architect &amp; builder · 2025 – 2026</p><p>Multi-agent system with scoped personas and parent-verified handoffs.</p></div>
       </div>
-    </div>
-    <div class="block">
-      <div class="pm-note">
-        <p class="kicker">What this proves</p>
-        <h3>I build what I specify</h3>
-        <p>Building solo keeps my judgment calibrated on what AI tooling can and can't do in production, which makes my requirements and trade-off calls with engineering more concrete.</p>
-      </div>
+      <details class="more"><summary>More detail</summary><div class="more-body">
+        <h4>Story Sundays</h4>
+        <ul><li>Built alone across 8 feature areas on Postgres row-level security, for grandparents who had no private way to pass on family stories.</li><li>A prompt recommendation engine with zero ongoing LLM spend, compared weekly in a dual-track A/B test.</li><li>A four-layer test gate (unit, hooks, integration on real Postgres, end-to-end), added after a green mocked suite still shipped bugs.</li></ul>
+        <h4>Hermes Agent</h4>
+        <ul><li>4 personas, each with a tool whitelist, iteration cap, and blocked actions; a handoff contract makes the parent verify every side effect.</li><li>4 guardrail checks before every tool call; context auto-compresses at 85% capacity.</li></ul>
+      </div></details>
     </div>
   </div>
 </section>
@@ -1644,7 +917,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="colophon">Dustin Felderhoff · Product &amp; AI work. A single self-contained HTML file: no tracking, no external scripts.</p>
+    <p>Dustin Felderhoff · Product &amp; AI work. A single self-contained HTML file: no tracking, no external scripts.</p>
   </div>
 </footer>
 
@@ -1652,11 +925,20 @@
 (function () {
   'use strict';
 
+  function toArray(list) { return Array.prototype.slice.call(list); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   /* ==================================================================
      Router: hash -> one visible view. Without JS, all views stack.
+     A hash naming an element inside a view opens that view, opens any
+     enclosing drawer, and scrolls to the element.
      ================================================================== */
-  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = toArray(document.querySelectorAll('.view'));
+  var tabs = toArray(document.querySelectorAll('.tab'));
   var baseTitle = 'Dustin Felderhoff · Product & AI work';
 
   function viewIdFor(hash) {
@@ -1685,16 +967,13 @@
 
     var target = hash ? document.getElementById(hash) : null;
     if (target && !target.classList.contains('view')) {
-      var det = target.closest ? target.closest('details') : null;
+      var det = target.tagName === 'DETAILS' ? target : (target.closest ? target.closest('details') : null);
       if (det) { det.open = true; }
-      if (target.tagName === 'DETAILS') { target.open = true; }
       setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 0);
     } else {
       window.scrollTo(0, 0);
     }
   }
-  window.addEventListener('hashchange', route);
-  route();
 
   /* Arrow-key movement across the top tabs. */
   tabs.forEach(function (t, i) {
@@ -1711,7 +990,7 @@
   /* ==================================================================
      Gallery loader: local asset first, then public CDN, then fallback.
      ================================================================== */
-  Array.prototype.forEach.call(document.querySelectorAll('.shot-img'), function (img) {
+  toArray(document.querySelectorAll('.shot-img')).forEach(function (img) {
     var stage = 0;
     img.addEventListener('error', function () {
       if (stage === 0) {
@@ -1727,27 +1006,6 @@
     });
     img.src = img.getAttribute('data-local');
   });
-
-  /* ==================================================================
-     Self-service dot grids (5 vs 35 of 100).
-     ================================================================== */
-  function buildDots(id, filled, before) {
-    var el = document.getElementById(id);
-    if (!el) { return; }
-    for (var i = 1; i <= 100; i++) {
-      var d = document.createElement('span');
-      d.className = 'dot' + (i <= filled ? ' on' : '') + (before ? ' before' : '');
-      el.appendChild(d);
-    }
-  }
-  buildDots('dotsBefore', 5, true);
-  buildDots('dotsAfter', 35, false);
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
 
   /* ==================================================================
      Nymbl touchpoints toggle (42 -> 12).
@@ -1797,7 +1055,6 @@
     var cov = document.getElementById('coverage');
     if (!list) { return; }
     var selected = REQS[0].id;
-
     function render() {
       list.innerHTML = '';
       REQS.forEach(function (r) {
@@ -1825,8 +1082,6 @@
 
   /* ==================================================================
      Intelligent Audit simulator. All data below is invented.
-     truth = what the source document actually says (only where the
-     extraction is wrong).
      ================================================================== */
   /* Field templates per group: [key, label, ops rule, expected / checked against]. */
   var T_HEADER = [
@@ -1996,7 +1251,7 @@
   ];
 
   var DEFAULT_THRESHOLD = 85;
-  var state = { mode: 'second', threshold: DEFAULT_THRESHOLD, selectedId: INVOICES[0].id, reviews: {}, scenario: null, flaggedOnly: false };
+  var state = { mode: 'second', threshold: DEFAULT_THRESHOLD, selectedId: INVOICES[0].id, reviews: {}, flaggedOnly: false };
 
   function findInvoice(id) {
     for (var i = 0; i < INVOICES.length; i++) { if (INVOICES[i].id === id) { return INVOICES[i]; } }
@@ -2024,8 +1279,7 @@
     return f.value;
   }
   function wrongReleasedFields(inv) {
-    var st = statusOf(inv);
-    if (st === 'review') { return []; }
+    if (statusOf(inv) === 'review') { return []; }
     return inv.fields.filter(function (f) {
       return f.rule === 'must' && f.truth != null && norm(releasedValue(inv, f)) !== norm(f.truth);
     });
@@ -2052,7 +1306,7 @@
   }
 
   function renderControls() {
-    Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-mode]'), function (b) {
+    toArray(document.querySelectorAll('.seg button[data-mode]')).forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false');
     });
     document.getElementById('threshold').value = String(state.threshold);
@@ -2185,7 +1439,6 @@
         (lowBest.length ? '<p>Below threshold but best-effort (doesn\'t hold): ' + lowBest.map(function (f) { return esc(f.label) + ' (' + f.conf + '%)'; }).join(', ') + '.</p>' : '') +
         '</div>';
     } else if (st === 'approved') {
-      var rvDone = state.reviews[inv.id];
       var anyWrong = Object.keys(wrongKeys).length > 0;
       var doneList = gating.map(function (f) {
         var entered = releasedValue(inv, f);
@@ -2195,7 +1448,6 @@
       extra = '<div class="callout ' + (anyWrong ? 'callout-red' : 'callout-blue') + '"><p><strong>Released after review.</strong> ' +
         (anyWrong ? 'The reviewer confirmed a value that doesn\'t match the source document. The gate only helps if the review is real.' : 'The operator cleared every held field.') + '</p>' +
         '<ul class="review-done-list">' + doneList + '</ul></div>';
-      if (!rvDone) { extra = ''; }
     } else {
       var rv = ensureReview(inv);
       var confirmedCount = gating.filter(function (f) { return rv.confirmed[f.key]; }).length;
@@ -2232,10 +1484,10 @@
 
     if (!isFirst && st === 'review') {
       var rvLive = ensureReview(inv);
-      Array.prototype.forEach.call(detailEl.querySelectorAll('.gate-input'), function (inp) {
+      toArray(detailEl.querySelectorAll('.gate-input')).forEach(function (inp) {
         inp.addEventListener('input', function () { rvLive.values[inp.getAttribute('data-key')] = inp.value; });
       });
-      Array.prototype.forEach.call(detailEl.querySelectorAll('[data-confirm]'), function (b) {
+      toArray(detailEl.querySelectorAll('[data-confirm]')).forEach(function (b) {
         b.addEventListener('click', function () {
           var k = b.getAttribute('data-confirm');
           var inp = detailEl.querySelector('.gate-input[data-key="' + k + '"]');
@@ -2270,22 +1522,18 @@
     for (var i = 0; i < INVOICES.length; i++) { if (statusOf(INVOICES[i]) === 'review') { return INVOICES[i].id; } }
     return INVOICES[0].id;
   }
-  function scrollToSim() {
-    var el = document.getElementById('scenarioResult');
-    if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center' }); }
-  }
 
   document.getElementById('replayFail').addEventListener('click', function () {
     state.mode = 'first'; state.threshold = DEFAULT_THRESHOLD; state.reviews = {};
     state.selectedId = firstWrongId();
-    renderAll(); scrollToSim();
+    renderAll();
   });
   document.getElementById('replayFix').addEventListener('click', function () {
     state.mode = 'second'; state.threshold = DEFAULT_THRESHOLD; state.reviews = {};
     state.selectedId = firstReviewId();
-    renderAll(); scrollToSim();
+    renderAll();
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-mode]'), function (b) {
+  toArray(document.querySelectorAll('.seg button[data-mode]')).forEach(function (b) {
     b.addEventListener('click', function () {
       var m = b.getAttribute('data-mode');
       if (m === state.mode) { return; }
@@ -2307,6 +1555,10 @@
   });
 
   renderAll();
+
+  /* Route last, so every widget exists before we scroll to a target. */
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
