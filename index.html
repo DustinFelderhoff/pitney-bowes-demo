@@ -247,6 +247,24 @@
   table.fields th { text-align: left; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 750; }
   table.fields td { padding: 9px 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
   table.fields tr.is-low td { background: #fff9ef; }
+  table.fields tr.grp th { text-align: left; background: #eef3fa; color: var(--navy); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; padding: 8px; border-bottom: 1px solid var(--line); }
+  table.fields tr.grp .grp-meta { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 6px; }
+  table.fields tr.grp .grp-flag { color: var(--red); }
+  .field-tools { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+  .detail-panel .table-scroll { max-height: 640px; overflow-y: auto; }
+
+  /* ---------- Audit variables ---------- */
+  .audit-every { font-size: .88rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .audit-card h4 { margin: 0 0 4px; font-size: .98rem; color: var(--navy); }
+  .audit-card .sub { margin: 0 0 10px; }
+  .audit-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .audit-card li { font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #eef3fa; color: var(--navy-2); }
+  .audit-card.checks li { background: var(--blue-bg); color: var(--blue-dark); }
+  .audit-card.exceptions li { background: var(--green-bg); color: var(--green); }
+  .audit-fit { margin-top: 14px; }
+  @media (max-width: 1000px) { .audit-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .audit-grid { grid-template-columns: 1fr; } }
   table.fields tr.is-anomaly td, table.fields tr.is-wrong td { background: #fef2f1; }
   .f-label { font-weight: 650; color: var(--navy); white-space: nowrap; }
   .f-val { font-variant-numeric: tabular-nums; }
@@ -562,6 +580,7 @@
       </div>
       <div class="hero-actions">
         <a class="btn-hero" href="#ia-simulator">Try the confidence-gate simulator ↓</a>
+        <a class="btn-hero ghost" href="#ia-audit">What goes into a carrier invoice audit</a>
         <a class="btn-hero ghost" href="#ia-fit">Why this matters for Pitney Bowes</a>
       </div>
     </div>
@@ -603,7 +622,7 @@
 
       <div class="sim-label">
         <span class="mk illus" aria-hidden="true" style="margin-top:4px"></span>
-        <div><strong>Illustrative data.</strong> Every invoice, carrier, amount, confidence score, and the 85% default threshold are invented. This is not the real system's code, UI, or settings.</div>
+        <div><strong>Illustrative data.</strong> Every invoice, carrier, field value, amount, confidence score, and the 85% default threshold are invented. This is not the real system's code, UI, or settings.</div>
       </div>
 
       <div class="pipeline" aria-label="Workflow steps">
@@ -666,6 +685,80 @@
           for review. A low-confidence best-effort field doesn't hold it. Changing the threshold or mode clears review progress.
         </p>
       </div>
+    </div>
+
+    <!-- What goes into a carrier invoice audit -->
+    <div class="block" id="ia-audit">
+      <div class="section-head">
+        <p class="kicker">Domain context</p>
+        <h3>What goes into a carrier invoice audit</h3>
+        <p>
+          My parser's job was to get every one of these fields off the carrier invoice accurately and flag out-of-range
+          values before the audit ran. The audit then checks them against contracts, rate tables, and shipment data.
+          Intelligent Audit publicly cites 150+ audit points
+          (<a href="https://www.intelligentaudit.com/products/farbi" target="_blank" rel="noopener noreferrer">source</a>).
+        </p>
+      </div>
+
+      <p class="audit-every"><strong>On every invoice:</strong> invoice #, invoice date, carrier, carrier account #, bill-to / payer (shipper, consignee, or third party), PO / reference, GL code / cost center.</p>
+
+      <div class="audit-grid">
+        <div class="card audit-card">
+          <h4>Parcel shipment data</h4>
+          <p class="sub">What was shipped, how, and where.</p>
+          <ul>
+            <li>Tracking #</li><li>Ship date</li><li>Delivery date / time</li><li>Service level (ground, 2-day, overnight)</li>
+            <li>Origin ZIP</li><li>Destination ZIP</li><li>Zone</li><li>Residential vs. commercial</li><li>Package count</li>
+            <li>Actual weight</li><li>L × W × H</li><li>Dimensional weight (L×W×H ÷ divisor)</li><li>Billed weight (greater of actual and dim)</li><li>Declared value</li>
+          </ul>
+        </div>
+        <div class="card audit-card">
+          <h4>Parcel charges &amp; surcharges</h4>
+          <p class="sub">Every line the carrier can bill.</p>
+          <ul>
+            <li>Base / published rate</li><li>Contract discount %</li><li>Net freight</li><li>Fuel surcharge %</li>
+            <li>Residential delivery</li><li>Delivery area / extended area</li><li>Address correction</li><li>Additional handling</li>
+            <li>Large / oversize package</li><li>Signature required</li><li>Saturday delivery</li><li>Peak / demand surcharge</li><li>Total</li>
+          </ul>
+        </div>
+        <div class="card audit-card">
+          <h4>LTL shipment data</h4>
+          <p class="sub">What the BOL says moved, and how it was rated.</p>
+          <ul>
+            <li>PRO #</li><li>BOL #</li><li>Pickup date</li><li>Delivery date</li><li>Shipper / consignee</li>
+            <li>Origin / destination ZIP</li><li>Freight class</li><li>NMFC item #</li><li>Handling units / pallets</li><li>Weight</li>
+            <li>Density / cube</li><li>Tariff / base rate</li><li>Discount %</li><li>Absolute minimum charge</li><li>FAK class</li>
+          </ul>
+        </div>
+        <div class="card audit-card">
+          <h4>LTL charges &amp; accessorials</h4>
+          <p class="sub">Linehaul plus everything added at pickup or delivery.</p>
+          <ul>
+            <li>Linehaul</li><li>Fuel surcharge</li><li>Liftgate</li><li>Residential</li><li>Limited access</li>
+            <li>Inside delivery</li><li>Appointment / notify</li><li>Detention</li><li>Reweigh adjustment</li><li>Reclass adjustment</li><li>Total</li>
+          </ul>
+        </div>
+        <div class="card audit-card checks">
+          <h4>Audit checks run against them</h4>
+          <p class="sub">Typical parcel and LTL checks.</p>
+          <ul>
+            <li>Rate and discount vs. contract</li><li>Zone vs. ZIP-pair chart</li><li>Dim weight recomputed from dimensions</li>
+            <li>Billed weight = greater of actual and dim</li><li>Fuel % vs. published table</li><li>Surcharges vs. address type</li>
+            <li>Accessorials vs. the BOL</li><li>Duplicate tracking / PRO</li><li>Delivery vs. service guarantee</li>
+            <li>Reclass / reweigh vs. inspection support</li><li>Minimum charge applied correctly</li><li>Lines sum to total</li>
+          </ul>
+        </div>
+        <div class="card audit-card exceptions">
+          <h4>Exceptions &amp; recoveries</h4>
+          <p class="sub">What happens when a check fails.</p>
+          <ul>
+            <li>Dispute or short-pay the charge</li><li>Guaranteed-service refund</li><li>Duplicate-billing credit</li>
+            <li>Reclass / reweigh reversal</li><li>Accessorial removed</li><li>GL coding to the right cost center</li><li>Approve to pay once cleared</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="foot-note audit-fit"><span class="mk illus" aria-hidden="true"></span>Every one of these fields appears in the simulator invoices above, and several of these checks fail on purpose there. Open INV-2042, INV-2043, INV-2045, INV-2046, or INV-2048, or press <em>Show only flagged fields</em>.</p>
     </div>
 
     <!-- Results & rollout recovery -->
@@ -1406,91 +1499,175 @@
      truth = what the source document actually says (only where the
      extraction is wrong).
      ================================================================== */
+  /* Field templates per group: [key, label, ops rule, expected / checked against]. */
+  var T_HEADER = [
+    ['inv_no', 'Invoice #', 'must', 'Carrier invoice number format'],
+    ['inv_date', 'Invoice date', 'must', 'Valid date within 30 days of receipt'],
+    ['carrier', 'Carrier', 'must', 'Carrier on the client account'],
+    ['acct', 'Carrier account #', 'must', 'Account # on file for this carrier'],
+    ['billto', 'Bill-to / payer', 'must', 'Shipper, consignee, or third party per terms'],
+    ['po', 'PO / reference', 'best', 'Client PO format; optional'],
+    ['gl', 'GL code / cost center', 'best', 'Client GL and cost-center list']
+  ];
+  var T_PS = [
+    ['tracking', 'Tracking #', 'must', 'Carrier tracking format; not billed before'],
+    ['ship_date', 'Ship date', 'must', 'On or before the invoice date'],
+    ['deliv', 'Delivery date / time', 'best', 'Carrier delivery scan'],
+    ['service', 'Service level', 'must', 'Ground, 2-day, or overnight'],
+    ['orig_zip', 'Origin ZIP', 'must', '5-digit ZIP'],
+    ['dest_zip', 'Destination ZIP', 'must', '5-digit ZIP'],
+    ['zone', 'Zone', 'must', 'Carrier zone chart for the ZIP pair'],
+    ['resi', 'Residential / commercial', 'must', 'Address type on file'],
+    ['pkgs', 'Package count', 'must', '1–50'],
+    ['act_wt', 'Actual weight', 'must', '0.1–150 lb'],
+    ['dims', 'Dimensions (L×W×H)', 'must', 'Inches, per package'],
+    ['dim_wt', 'Dimensional weight', 'must', 'L×W×H ÷ 139, rounded up'],
+    ['bill_wt', 'Billed weight', 'must', 'Greater of actual and dim weight'],
+    ['decl', 'Declared value', 'best', 'Optional']
+  ];
+  var T_PC = [
+    ['base', 'Base / published rate', 'must', 'Published rate for service, zone, billed weight'],
+    ['disc', 'Contract discount', 'must', 'Contract discount for this service'],
+    ['net', 'Net freight', 'must', 'Base × (1 − discount)'],
+    ['fuel_pct', 'Fuel surcharge %', 'must', 'Published weekly fuel table'],
+    ['fuel', 'Fuel surcharge', 'must', 'Fuel % × net freight'],
+    ['resi_chg', 'Residential delivery surcharge', 'must', '$0 on commercial addresses'],
+    ['das', 'Delivery area surcharge (DAS / extended)', 'must', 'Only for DAS or extended-area ZIPs'],
+    ['addr', 'Address correction', 'must', 'Only when the address was corrected'],
+    ['addh', 'Additional handling', 'must', '$0–$500; only past handling limits'],
+    ['oversize', 'Large / oversize package', 'must', 'Only above size limits'],
+    ['sig', 'Signature required', 'must', 'Only when a signature was requested'],
+    ['sat', 'Saturday delivery', 'must', 'Only for Saturday delivery'],
+    ['peak', 'Peak / demand surcharge', 'must', 'Carrier peak table, in season'],
+    ['total', 'Total due', 'must', 'Sum of all charge lines']
+  ];
+  var T_LS = [
+    ['pro', 'PRO #', 'must', 'Carrier PRO format; not billed before'],
+    ['bol', 'BOL #', 'must', 'Matches the shipper BOL'],
+    ['pickup', 'Pickup date', 'must', 'On or before the invoice date'],
+    ['deliv', 'Delivery date', 'best', 'Carrier proof of delivery'],
+    ['shipper', 'Shipper', 'best', 'Name on the BOL'],
+    ['consignee', 'Consignee', 'best', 'Name on the BOL'],
+    ['orig_zip', 'Origin ZIP', 'must', '5-digit ZIP'],
+    ['dest_zip', 'Destination ZIP', 'must', '5-digit ZIP'],
+    ['fclass', 'Freight class', 'must', 'Matches the BOL and NMFC item'],
+    ['nmfc', 'NMFC item #', 'best', 'Optional; supports the class'],
+    ['hu', 'Handling units / pallets', 'must', '1–26'],
+    ['weight', 'Weight', 'must', 'Matches the BOL'],
+    ['density', 'Density / cube', 'best', 'lb per cubic foot; supports the class'],
+    ['tariff', 'Tariff / base rate', 'must', 'Carrier tariff per cwt for lane and class'],
+    ['disc', 'Contract discount', 'must', 'Contract discount for this lane'],
+    ['amc', 'Absolute minimum charge', 'best', 'Contract minimum'],
+    ['fak', 'FAK class', 'best', 'Contract freight-all-kinds class, if any']
+  ];
+  var T_LC = [
+    ['linehaul', 'Linehaul', 'must', 'Tariff × cwt × (1 − discount), not below the minimum'],
+    ['fuel_pct', 'Fuel surcharge %', 'must', 'Published weekly fuel table'],
+    ['fuel', 'Fuel surcharge', 'must', 'Fuel % × linehaul'],
+    ['liftgate', 'Liftgate', 'must', 'Only if requested on the BOL'],
+    ['resi_chg', 'Residential delivery', 'must', 'Only for residential delivery'],
+    ['limited', 'Limited access', 'must', 'Only for limited-access sites'],
+    ['inside', 'Inside delivery', 'must', 'Only if requested on the BOL'],
+    ['appt', 'Appointment / notify', 'must', 'Only if requested'],
+    ['detention', 'Detention', 'must', 'Only with timed support'],
+    ['reweigh', 'Reweigh adjustment', 'must', 'Only with a reweigh certificate'],
+    ['reclass', 'Reclass adjustment', 'must', 'Only with an inspection report'],
+    ['total', 'Total due', 'must', 'Sum of all charge lines']
+  ];
+
+  /* Deterministic default confidence (90–99) so clean fields vary a little. */
+  function defConf(id, key) {
+    var s = id + key, h = 0;
+    for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 997; }
+    return 90 + (h % 10);
+  }
+  /* spec.v = values, spec.c = confidence overrides, spec.t = source-document truth (wrong extractions), spec.a = anomaly flags. */
+  function build(id, carrier, mode, spec) {
+    var groups = mode === 'Parcel'
+      ? [['Invoice header', T_HEADER], ['Parcel shipment', T_PS], ['Parcel charges', T_PC]]
+      : [['Invoice header', T_HEADER], ['LTL shipment', T_LS], ['LTL charges', T_LC]];
+    var fields = [];
+    groups.forEach(function (g) {
+      g[1].forEach(function (t) {
+        var k = t[0];
+        var f = {
+          group: g[0], key: k, label: t[1], rule: t[2], expected: t[3],
+          value: spec.v[k] != null ? spec.v[k] : '—',
+          conf: (spec.c && spec.c[k] != null) ? spec.c[k] : defConf(id, k)
+        };
+        if (spec.t && spec.t[k] != null) { f.truth = spec.t[k]; }
+        if (spec.a && spec.a[k] != null) { f.anomaly = spec.a[k]; }
+        fields.push(f);
+      });
+    });
+    return { id: id, carrier: carrier, mode: mode, total: spec.v.total, fields: fields };
+  }
+
+  var Z = '$0.00';
   var INVOICES = [
-    { id: 'INV-2041', carrier: 'Example Parcel Co.', mode: 'Parcel', total: '$184.20', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: '8821304471', conf: 98, rule: 'must', expected: '10–14 digits or carrier format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-04', conf: 97, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Example Parcel Co.', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$142.50', conf: 97, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$32.70', conf: 83, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$9.00', conf: 96, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$184.20', conf: 98, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4417', conf: 88, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2042', carrier: 'Sample LTL Freight', mode: 'LTL', total: '$2,410.00', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'SMLT-0044812-01', conf: 61, rule: 'must', expected: 'Carrier PRO format', truth: 'SMLT-0044812' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-05', conf: 94, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Sample LTL Freight', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$1,780.00', conf: 93, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$482.00', conf: 90, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$148.00', conf: 88, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$2,410.00', conf: 95, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4418', conf: 79, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2043', carrier: 'Northwind Parcel', mode: 'Parcel', total: '$328.40', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'NWP99300112', conf: 96, rule: 'must', expected: '10–14 digits or carrier format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-06', conf: 98, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Northwind Parcel', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$262.00', conf: 94, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$57.90', conf: 89, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$8.50', conf: 71, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$328.40', conf: 97, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4419', conf: 82, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2044', carrier: 'Example Parcel Co.', mode: 'Parcel', total: '$96.45', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: '8821309987', conf: 97, rule: 'must', expected: '10–14 digits or carrier format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-06', conf: 96, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Example Parcel Co.', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$74.00', conf: 96, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$17.00', conf: 92, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$5.45', conf: 95, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$96.45', conf: 98, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-REF-?', conf: 64, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2045', carrier: 'Harborline Express', mode: 'Parcel', total: '$2,165.00', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'HLE-7720194', conf: 95, rule: 'must', expected: '10–14 digits or carrier format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-07', conf: 97, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Harborline Express', conf: 98, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$295.00', conf: 94, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$20.00', conf: 90, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$1,850.00', conf: 93, rule: 'must', expected: '$0–$500', anomaly: 'Accessorial is outside the expected $0–$500 range', truth: '$185.00' },
-      { key: 'total', label: 'Total due', value: '$2,165.00', conf: 96, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4421', conf: 86, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2046', carrier: 'Sample LTL Freight', mode: 'LTL', total: '$1,180.50', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'SMLT-0044930', conf: 97, rule: 'must', expected: 'Carrier PRO format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-08', conf: 96, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Sample LTL Freight', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$920.00', conf: 95, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$212.50', conf: 91, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$48.00', conf: 96, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$1,180.50', conf: 97, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4422', conf: 90, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2047', carrier: 'Bluepeak LTL', mode: 'LTL', total: '$3,764.00', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'BPL-2204519', conf: 94, rule: 'must', expected: 'Carrier PRO format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-05', conf: 66, rule: 'must', expected: 'Valid date within 30 days of receipt', truth: '2024-11-15' },
-      { key: 'carrier', label: 'Carrier', value: 'Bluepeak LTL', conf: 98, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$2,880.00', conf: 92, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$684.00', conf: 88, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$200.00', conf: 81, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$3,764.00', conf: 91, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4423', conf: 77, rule: 'best', expected: 'Client PO format; optional' }
-    ] },
-    { id: 'INV-2048', carrier: 'Northwind Parcel', mode: 'Parcel', total: '$121.75', fields: [
-      { key: 'pro', label: 'PRO / tracking #', value: 'NWP99300488', conf: 98, rule: 'must', expected: '10–14 digits or carrier format' },
-      { key: 'date', label: 'Invoice date', value: '2024-11-08', conf: 97, rule: 'must', expected: 'Valid date within 30 days of receipt' },
-      { key: 'carrier', label: 'Carrier', value: 'Northwind Parcel', conf: 99, rule: 'must', expected: 'Carrier on the client account' },
-      { key: 'base', label: 'Base charge', value: '$95.00', conf: 97, rule: 'must', expected: '$8–$2,500' },
-      { key: 'fuel', label: 'Fuel surcharge', value: '$21.75', conf: 93, rule: 'best', expected: '0–35% of base charge' },
-      { key: 'acc', label: 'Accessorial', value: '$5.00', conf: 96, rule: 'must', expected: '$0–$500' },
-      { key: 'total', label: 'Total due', value: '$121.75', conf: 98, rule: 'must', expected: 'Base + fuel + accessorial' },
-      { key: 'po', label: 'PO reference', value: 'PO-4424', conf: 94, rule: 'best', expected: 'Client PO format; optional' }
-    ] }
+    build('INV-2041', 'Example Parcel Co.', 'Parcel', {
+      v: { inv_no: 'EPC-7741-1104', inv_date: '2024-11-04', carrier: 'Example Parcel Co.', acct: 'EPC-0098812', billto: 'Shipper (prepaid)', po: 'PO-4417', gl: 'CC-310 Fulfillment',
+        tracking: '1EP8821304471', ship_date: '2024-10-28', deliv: '2024-11-01 14:12', service: 'Ground', orig_zip: '75201', dest_zip: '30303', zone: '5', resi: 'Commercial', pkgs: '1', act_wt: '18 lb', dims: '16×12×10 in', dim_wt: '14 lb', bill_wt: '18 lb', decl: '$0.00',
+        base: '$24.40', disc: '25.0%', net: '$18.30', fuel_pct: '14.25%', fuel: '$2.61', resi_chg: Z, das: Z, addr: Z, addh: Z, oversize: Z, sig: '$6.75', sat: Z, peak: Z, total: '$27.66' },
+      c: { po: 88 }
+    }),
+    build('INV-2042', 'Sample LTL Freight', 'LTL', {
+      v: { inv_no: 'SMLT-INV-88120', inv_date: '2024-11-05', carrier: 'Sample LTL Freight', acct: 'SMLT-20931', billto: 'Shipper (prepaid)', po: 'PO-4418', gl: 'CC-310 Fulfillment',
+        pro: 'SMLT-0044812-01', bol: 'BOL-7781203', pickup: '2024-10-30', deliv: '2024-11-01', shipper: 'Client DC (Dallas)', consignee: 'Retail store #12 (Atlanta)', orig_zip: '75201', dest_zip: '30303', fclass: '70', nmfc: '000412-2', hu: '2 pallets', weight: '1,850 lb', density: '11.6 lb/ft³', tariff: '$112.40 / cwt', disc: '68.0%', amc: '$145.00', fak: 'Class 70',
+        linehaul: '$665.41', fuel_pct: '31.0%', fuel: '$206.28', liftgate: '$95.00', resi_chg: Z, limited: Z, inside: Z, appt: Z, detention: Z, reweigh: Z, reclass: '$148.00', total: '$1,114.69' },
+      c: { pro: 61, po: 79 },
+      t: { pro: 'SMLT-0044812' },
+      a: { liftgate: 'Accessorial not on the BOL: liftgate billed, but the BOL shows no liftgate request',
+           reclass: 'Reclass without support: class 70 → 85 billed with no inspection report' }
+    }),
+    build('INV-2043', 'Northwind Parcel', 'Parcel', {
+      v: { inv_no: 'NWP-55102-06', inv_date: '2024-11-06', carrier: 'Northwind Parcel', acct: 'NWP-441207', billto: 'Third party (client)', po: 'PO-4419', gl: 'CC-220 Retail',
+        tracking: 'NWP99300112', ship_date: '2024-11-01', deliv: '2024-11-04 10:40', service: '2-day', orig_zip: '60607', dest_zip: '98101', zone: '8', resi: 'Commercial', pkgs: '1', act_wt: '12 lb', dims: '20×16×12 in', dim_wt: '41 lb', bill_wt: '41 lb', decl: '$250.00',
+        base: '$96.50', disc: '18.0%', net: '$79.13', fuel_pct: '15.5%', fuel: '$12.27', resi_chg: '$5.95', das: Z, addr: Z, addh: Z, oversize: Z, sig: Z, sat: Z, peak: Z, total: '$97.35' },
+      c: { resi_chg: 71, po: 82 },
+      a: { dim_wt: 'Dim-weight mismatch: 20×16×12 ÷ 139 = 28 lb, but 41 lb was billed',
+           resi_chg: 'Residential surcharge on a commercial address' }
+    }),
+    build('INV-2044', 'Example Parcel Co.', 'Parcel', {
+      v: { inv_no: 'EPC-7741-1106', inv_date: '2024-11-06', carrier: 'Example Parcel Co.', acct: 'EPC-0098812', billto: 'Shipper (prepaid)', po: 'PO-REF-?', gl: 'CC-310 Fulfillment',
+        tracking: '1EP8821309987', ship_date: '2024-11-02', deliv: '2024-11-05 16:03', service: 'Ground', orig_zip: '75201', dest_zip: '85004', zone: '6', resi: 'Residential', pkgs: '1', act_wt: '9 lb', dims: '14×10×8 in', dim_wt: '9 lb', bill_wt: '9 lb', decl: '$0.00',
+        base: '$19.80', disc: '25.0%', net: '$14.85', fuel_pct: '14.25%', fuel: '$2.12', resi_chg: '$5.95', das: '$3.95', addr: Z, addh: Z, oversize: Z, sig: Z, sat: Z, peak: Z, total: '$26.87' },
+      c: { po: 64, gl: 79 }
+    }),
+    build('INV-2045', 'Harborline Express', 'Parcel', {
+      v: { inv_no: 'HLE-30219-07', inv_date: '2024-11-07', carrier: 'Harborline Express', acct: 'HLE-77310', billto: 'Shipper (prepaid)', po: 'PO-4421', gl: 'CC-140 Service parts',
+        tracking: 'HLE-7720194', ship_date: '2024-11-04', deliv: '2024-11-06 15:48', service: 'Overnight (10:30 guarantee)', orig_zip: '30303', dest_zip: '10001', zone: '7', resi: 'Commercial', pkgs: '1', act_wt: '64 lb', dims: '30×20×18 in', dim_wt: '78 lb', bill_wt: '78 lb', decl: '$1,500.00',
+        base: '$312.50', disc: '12.0%', net: '$275.00', fuel_pct: '16.0%', fuel: '$44.00', resi_chg: Z, das: Z, addr: Z, addh: '$1,850.00', oversize: Z, sig: '$7.50', sat: Z, peak: Z, total: '$511.50' },
+      t: { addh: '$185.00' },
+      a: { addh: 'Outside the $0–$500 range, and the charge lines add to $2,176.50 against a printed total of $511.50 (total ≠ sum of lines)',
+           deliv: 'Late delivery on a guaranteed service: guaranteed by 2024-11-05 10:30, delivered 2024-11-06 15:48',
+           zone: 'Zone mismatch: 30303 → 10001 is zone 5 on the example zone chart, billed as zone 7' }
+    }),
+    build('INV-2046', 'Sample LTL Freight', 'LTL', {
+      v: { inv_no: 'SMLT-INV-88233', inv_date: '2024-11-08', carrier: 'Sample LTL Freight', acct: 'SMLT-20931', billto: 'Consignee (collect)', po: 'PO-4422', gl: 'CC-410 Inbound',
+        pro: 'SMLT-0044930', bol: 'BOL-7781377', pickup: '2024-11-04', deliv: '2024-11-07', shipper: 'Supplier plant (Memphis)', consignee: 'Client DC (Dallas)', orig_zip: '38118', dest_zip: '75201', fclass: '85', nmfc: '000518-3', hu: '3 pallets', weight: '2,400 lb', density: '9.8 lb/ft³', tariff: '$98.60 / cwt', disc: '62.0%', amc: '$145.00', fak: 'None',
+        linehaul: '$899.23', fuel_pct: '32.5%', fuel: '$292.25', liftgate: Z, resi_chg: Z, limited: Z, inside: Z, appt: '$35.00', detention: Z, reweigh: '$64.00', reclass: Z, total: '$1,290.48' },
+      a: { disc: 'Discount below contract rate: this lane\'s contract discount is 68.0%',
+           fuel_pct: 'Fuel % off the published table: the example table for this week is 29.0%',
+           reweigh: 'Reweigh without support: adjustment billed with no reweigh certificate' }
+    }),
+    build('INV-2047', 'Bluepeak LTL', 'LTL', {
+      v: { inv_no: 'BPL-INV-40517', inv_date: '2024-11-05', carrier: 'Bluepeak LTL', acct: 'BPL-6650', billto: 'Third party (client)', po: 'PO-4423', gl: 'CC-220 Retail',
+        pro: 'BPL-2204519', bol: 'BOL-7781410', pickup: '2024-11-01', deliv: '2024-11-04', shipper: 'Client DC (Dallas)', consignee: 'Residential customer (Phoenix)', orig_zip: '75201', dest_zip: '85004', fclass: '100', nmfc: '000733-1', hu: '1 pallet', weight: '640 lb', density: '7.4 lb/ft³', tariff: '$186.20 / cwt', disc: '66.0%', amc: '$145.00', fak: 'None',
+        linehaul: '$405.17', fuel_pct: '30.0%', fuel: '$121.55', liftgate: '$95.00', resi_chg: '$110.00', limited: Z, inside: Z, appt: Z, detention: Z, reweigh: Z, reclass: Z, total: '$731.72' },
+      c: { inv_date: 66, liftgate: 81, po: 77 },
+      t: { inv_date: '2024-11-15' }
+    }),
+    build('INV-2048', 'Northwind Parcel', 'Parcel', {
+      v: { inv_no: 'NWP-55102-08', inv_date: '2024-11-08', carrier: 'Northwind Parcel', acct: 'NWP-441207', billto: 'Third party (client)', po: 'PO-4424', gl: 'CC-220 Retail',
+        tracking: 'NWP99300112', ship_date: '2024-11-01', deliv: '2024-11-04 10:40', service: '2-day', orig_zip: '60607', dest_zip: '98101', zone: '8', resi: 'Commercial', pkgs: '1', act_wt: '12 lb', dims: '20×16×12 in', dim_wt: '28 lb', bill_wt: '28 lb', decl: '$250.00',
+        base: '$72.20', disc: '18.0%', net: '$59.20', fuel_pct: '15.5%', fuel: '$9.18', resi_chg: Z, das: Z, addr: Z, addh: Z, oversize: Z, sig: Z, sat: Z, peak: Z, total: '$68.38' },
+      a: { tracking: 'Duplicate tracking #: this shipment was already billed on INV-2043' }
+    })
   ];
 
   var DEFAULT_THRESHOLD = 85;
-  var state = { mode: 'second', threshold: DEFAULT_THRESHOLD, selectedId: INVOICES[0].id, reviews: {}, scenario: null };
+  var state = { mode: 'second', threshold: DEFAULT_THRESHOLD, selectedId: INVOICES[0].id, reviews: {}, scenario: null, flaggedOnly: false };
 
   function findInvoice(id) {
     for (var i = 0; i < INVOICES.length; i++) { if (INVOICES[i].id === id) { return INVOICES[i]; } }
@@ -1618,7 +1795,10 @@
     var wrongKeys = {};
     wrongReleasedFields(inv).forEach(function (f) { wrongKeys[f.key] = true; });
 
-    var rows = inv.fields.map(function (f) {
+    function isFlagged(f) { return !!f.anomaly || f.conf < threshold || !!wrongKeys[f.key]; }
+    var flaggedTotal = inv.fields.filter(isFlagged).length;
+
+    function rowFor(f) {
       var isLow = f.conf < threshold;
       var band = f.conf >= 95 ? 'strong' : (f.conf >= threshold ? 'ok' : 'low');
       var rowCls = wrongKeys[f.key] ? 'is-wrong' : (f.anomaly ? 'is-anomaly' : (isLow ? 'is-low' : ''));
@@ -1641,7 +1821,25 @@
         '<td>' + ruleBadge + '</td>' +
         '<td class="' + gateCls + '">' + esc(gateText) + '</td>' +
       '</tr>';
+    }
+
+    /* Group rows under heading rows, in template order. */
+    var groupOrder = [];
+    var byGroup = {};
+    inv.fields.forEach(function (f) {
+      if (!byGroup[f.group]) { byGroup[f.group] = []; groupOrder.push(f.group); }
+      byGroup[f.group].push(f);
+    });
+    var rows = groupOrder.map(function (g) {
+      var all = byGroup[g];
+      var shown = state.flaggedOnly ? all.filter(isFlagged) : all;
+      if (!shown.length) { return ''; }
+      var nFlag = all.filter(isFlagged).length;
+      return '<tr class="grp"><th colspan="6" scope="colgroup">' + esc(g) +
+        ' <span class="grp-meta">' + all.length + ' fields' + (nFlag ? ' · <span class="grp-flag">' + nFlag + ' flagged</span>' : '') + '</span></th></tr>' +
+        shown.map(rowFor).join('');
     }).join('');
+    if (!rows) { rows = '<tr><td colspan="6" class="gate-neutral">Nothing flagged on this invoice at a ' + threshold + '% threshold.</td></tr>'; }
 
     var extra = '';
     if (isFirst) {
@@ -1676,7 +1874,8 @@
       var gateRows = gating.map(function (f) {
         var val = (rv.values[f.key] != null) ? rv.values[f.key] : f.value;
         var isConf = !!rv.confirmed[f.key];
-        var src = f.truth != null ? 'Source document reads: ' + f.truth : 'Source document matches the extracted value';
+        var src = f.truth != null ? 'Source document reads: ' + f.truth
+          : (f.anomaly ? 'Extraction matches the source document; the charge itself goes to audit' : 'Source document matches the extracted value');
         return '<div class="gate-row">' +
           '<div class="gate-info"><strong>' + esc(f.label) + '</strong><span class="reason">' + esc(reasonFor(f)) + '</span><span class="source">' + esc(src) + '</span></div>' +
           '<input type="text" class="gate-input" data-key="' + esc(f.key) + '" value="' + esc(val) + '" aria-label="Operator value for ' + esc(f.label) + '"' + (isConf ? ' readonly' : '') + '>' +
@@ -1692,9 +1891,15 @@
     var detailEl = document.getElementById('detailPanel');
     detailEl.innerHTML =
       '<div class="detail-head"><h3>' + esc(inv.id) + ' <span class="sub">· ' + esc(inv.carrier) + ' · ' + esc(inv.mode) + '</span></h3><span class="pill ' + meta.cls + '">' + esc(meta.label) + '</span></div>' +
-      '<p class="detail-total">Total due: <strong>' + esc(inv.total) + '</strong> · Threshold: <strong>' + threshold + '%</strong> · Mode: <strong>' + (isFirst ? 'First launch' : 'Relaunch') + '</strong></p>' +
-      '<div class="table-scroll"><table class="fields"><thead><tr><th scope="col">Field</th><th scope="col">Extracted value</th><th scope="col">Confidence</th><th scope="col">Expected range</th><th scope="col">Ops rule</th><th scope="col">Routing</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="detail-total">Total due: <strong>' + esc(inv.total) + '</strong> · Threshold: <strong>' + threshold + '%</strong> · Mode: <strong>' + (isFirst ? 'First launch' : 'Relaunch') + '</strong> · ' + inv.fields.length + ' fields extracted, ' + flaggedTotal + ' flagged</p>' +
+      '<div class="field-tools"><button type="button" class="btn btn-ghost btn-small" id="flagToggle" aria-pressed="' + (state.flaggedOnly ? 'true' : 'false') + '">' + (state.flaggedOnly ? 'Show all ' + inv.fields.length + ' fields' : 'Show only flagged fields') + '</button></div>' +
+      '<div class="table-scroll"><table class="fields"><thead><tr><th scope="col">Field</th><th scope="col">Extracted value</th><th scope="col">Confidence</th><th scope="col">Expected / checked against</th><th scope="col">Ops rule</th><th scope="col">Routing</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       extra;
+
+    var flagToggle = document.getElementById('flagToggle');
+    if (flagToggle) {
+      flagToggle.addEventListener('click', function () { state.flaggedOnly = !state.flaggedOnly; renderAll(); });
+    }
 
     if (!isFirst && st === 'review') {
       var rvLive = ensureReview(inv);
