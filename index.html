@@ -434,40 +434,63 @@
   <div class="vhero feature">
     <div class="wrap">
       <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Charter Communications</p>
-      <h2 id="ai-h">I build AI tooling other feature teams use, and design it so they trust it.</h2>
+      <h2 id="ai-h">I build AI tools the product team shares, and I test them against real work.</h2>
       <div class="bignums">
-        <div class="bignum"><div class="v">18</div><div class="k">skills on a Jira MCP</div></div>
-        <div class="bignum"><div class="v">20</div><div class="k">steering rules</div></div>
-        <div class="bignum"><div class="v">240 / 120</div><div class="k">tickets / days behind the epic router</div></div>
-        <div class="bignum"><div class="v">5</div><div class="k">segments per requirement</div></div>
+        <div class="bignum"><div class="v">73</div><div class="k">skills published to a shared product-team repository</div></div>
+        <div class="bignum"><div class="v">15 of 16</div><div class="k">changes caught replaying a past project</div></div>
+        <div class="bignum"><div class="v">3</div><div class="k">standards the org adopted</div></div>
+        <div class="bignum"><div class="v">18 steps</div><div class="k">moved to scripts: 3,106 runs, no model tokens</div></div>
       </div>
     </div>
   </div>
   <div class="wrap">
     <div class="block">
       <div class="pdr">
-        <div class="card p"><p class="lbl">Problem</p><p>PMs hand-wrote stories with no shared standard; correct AI output went unused.</p></div>
-        <div class="card d"><p class="lbl">What I did</p><p>Built shared tools on a Jira MCP, then pulled back, trained, and made the PM the confirmer.</p></div>
-        <div class="card r"><p class="lbl">Result</p><p>The second adoption wave stuck.</p></div>
+        <div class="card p"><p class="lbl">Problem</p><p>PMs hand-wrote stories and test plans with no shared standard.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Published 73 skills with install scripts, a guide, and one checked contribution path.</p></div>
+        <div class="card r"><p class="lbl">Result</p><p>Another PM contributes; the org adopted three of my standards.</p></div>
       </div>
     </div>
 
     <div class="block" id="ai-tools">
-      <div class="sec-h"><span class="kicker">Four tools for other teams</span></div>
-      <div class="tools">
-        <div class="tool"><strong>Story toolchain</strong>: BRDs into stories, test plans, defect reports</div>
-        <div class="tool"><strong>Epic router</strong>: learned from 240 tickets; PM confirms each link</div>
-        <div class="tool"><strong>Segment orchestrator</strong>: 5 segment variants per requirement, traceable</div>
-        <div class="tool"><strong>AI-DLC pilot with AWS</strong>: AI at every gate, PM reviews</div>
-      </div>
-      <details class="more"><summary>Tool details</summary><div class="more-body">
+      <div class="sec-h"><span class="kicker">In the repository</span></div>
+      <p class="tool" style="margin:0">Skills for the AI document chain, ticket writing, cross-team requests, release, and reporting, each with a lessons file.</p>
+      <details class="more"><summary>Repository details</summary><div class="more-body">
         <ul>
-          <li><strong>Story toolchain:</strong> 18 skills on a Jira MCP with a cache-first architecture; 20 steering rules enforce formatting, epic naming, and hierarchy; backed by a 9-document domain knowledge base.</li>
-          <li><strong>Epic router:</strong> JQL surfaces unlinked tickets; a routing map learned from 240 real tickets over 120 days, with confidence levels and a confirmation gate. Accuracy improved with each confirmation.</li>
-          <li><strong>Segment orchestrator:</strong> maps each requirement to 5 customer segments, generates variant stories, and emits a coverage matrix. <a href="#charter-demo">Try the traceability demo</a> (invented content).</li>
-          <li><strong>AI-DLC with AWS:</strong> replaced a sequential SDLC that lost context at every handoff. AI participates at each gate with a defined handoff contract; the PM reviews. Run as a pilot.</li>
+          <li><strong>Shared resources repository:</strong> install and update scripts, a guide, and one required contribution path that checks every change and writes the change log. 73 skills, with a section for each of 4 product people; another product manager contributes.</li>
+          <li><strong>Skill families:</strong> AI document chain (brief review, vision, requirements, draft tickets, measurement plan seed, current-state capture, analytics event check); ticket writing (story style, standards, spikes, tech tasks, defects, Gherkin, Definition of Ready, gap analysis, duplicate finder, test plan generator); requests to other teams (content, Spanish translation, accessibility, data, customer communication, design QA, config); release (canary launch guide, canary report email, canary release plan, launch record); reporting (readout builder, slides, HTML pages, summarizers).</li>
+          <li><strong>Lessons files</strong> for every skill and steering file, so a correction is written once and everyone gets it on update.</li>
+          <li><strong>Training:</strong> a 38-minute training page on the AI document skill chains, a connector setup guide, and a 9-step setup checklist for new team members.</li>
+          <li><strong>Also built:</strong> 36 steering files, 23 agents, 9 automatic hooks, and 9 multi-step workflow recipes.</li>
+          <li><strong>Cost discipline:</strong> 18 repeatable steps moved from the AI assistant into scripts so they run the same way every time and cost no model tokens (26 more candidates listed); 3,106 script runs in the first 16 days of tracking.</li>
+          <li><strong>Earlier tools:</strong> an epic router (a routing map learned from past tickets, with confidence levels and a confirmation gate); a segment orchestrator that maps each requirement to 5 customer segments with a coverage grid (<a href="#charter-demo">try the traceability demo</a>, invented content); and an AI-driven development lifecycle pilot co-developed with AWS, with AI at each gate and the PM reviewing.</li>
         </ul>
       </div></details>
+    </div>
+
+    <div class="block" id="ai-backtest">
+      <div class="sec-h"><span class="kicker">I test my AI tools against real past projects</span><span class="aside">Leave-one-out replays: a lesson never grades itself.</span></div>
+      <div class="pair">
+        <div class="card neutral"><span class="tag">Portal convergence replay</span><p><strong>15 of 32</strong> changes prevented, 16 more flagged, 1 missed.</p></div>
+        <div class="card neutral"><span class="tag">Second version</span><p>Open questions <strong>219 → 9</strong>; docs 280 KB → 82 KB.</p></div>
+      </div>
+      <details class="more"><summary>More backtests</summary><div class="more-body">
+        <ul>
+          <li><strong>Method:</strong> replay a skill on past work and score it against what really happened, with leave-one-out so a lesson cannot grade itself.</li>
+          <li><strong>Notification redesign:</strong> the AI document skills covered 15 of 16 changes the real project had to make by hand.</li>
+          <li><strong>Business and enterprise portal convergence (Platform):</strong> the first skill set would have prevented 15 of 32 changes and flagged 16 more before the vision, missing 1. The second version cut the five core documents from 280 KB to 82 KB (my hand-written set was 93 KB) and open questions from 219 to 9, keeping the blocking catches.</li>
+          <li><strong>Defect triage:</strong> the Account Support Onboarding skill matched 12 of 18 known outcomes; the Platform skill matched 13 of 19.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="block" id="ai-standards">
+      <div class="sec-h"><span class="kicker">Standards the org adopted</span></div>
+      <div class="tools">
+        <div class="tool"><strong>Canary release plan</strong>: required for every project</div>
+        <div class="tool"><strong>Canary launch record</strong>: required for every canary</div>
+        <div class="tool"><strong>Readout template</strong>: standard milestone for every readout</div>
+      </div>
     </div>
 
     <div class="block" id="ai-adoption">
@@ -492,33 +515,32 @@
       <details class="more"><summary>Where I've applied each principle</summary><div class="more-body">
         <p>The approach draws on spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC, adapted from building agent systems of my own.</p>
         <ul>
-          <li><strong>Progressive disclosure:</strong> Charter's 20 always-on steering rules, 18 on-demand skills, and 9-document knowledge base behind a cache-first design; Hermes Agent's retention classes (critical, durable, session, ephemeral) auto-compressing at 85% capacity; a lean global steering file with domain rules in on-demand skill files.</li>
+          <li><strong>Progressive disclosure:</strong> Charter's shared skills and steering files load only when a task matches; Hermes Agent's retention classes (critical, durable, session, ephemeral) auto-compressing at 85% capacity; a lean global steering file with domain rules in on-demand skill files.</li>
           <li><strong>Artifact-gated state machines:</strong> Charter AI-DLC gates with defined handoff contracts and PM review; my pipelines write one artifact per stage and update a state file, so runs survive crashes.</li>
           <li><strong>Least privilege:</strong> Hermes Agent's 4 personas with tool whitelists, iteration caps, and blocked actions; the parent verifies every side effect; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping. Separate planning, building, and auditing agents.</li>
           <li><strong>Model routing:</strong> stronger paid models for high-synthesis strategy and writing; cheaper or free tiers for atomic research, verification, and simulation, with automatic fallback on rate limits.</li>
           <li><strong>Adaptive granularity:</strong> a decomposer agent picks single-pass (coarse) or sub-task (fine) execution by complexity.</li>
-          <li><strong>Closed-loop reflexion:</strong> Charter's epic router improved with each PM confirmation; a reflector step distills critic findings into memory and patches skill files.</li>
-          <li><strong>Evals over intuition:</strong> Intelligent Audit's confidence threshold with human review; Story Sundays' four-layer test gate and weekly dual-track A/B; coarse-vs-fine A/B trials scored by independent critic agents.</li>
+          <li><strong>Closed-loop reflexion:</strong> Charter's lessons files, so a correction is written once and everyone gets it on update; the epic router improved with each PM confirmation; a reflector step distills critic findings into memory and patches skill files.</li>
+          <li><strong>Evals over intuition:</strong> Charter skill backtests with leave-one-out replays of past projects; Intelligent Audit's confidence threshold with human review; Story Sundays' four-layer test gate and weekly dual-track A/B; coarse-vs-fine A/B trials scored by independent critic agents.</li>
         </ul>
       </div></details>
       <details class="more" id="ai-reference"><summary>Quick reference: what each principle prevents</summary><div class="more-body">
         <div class="fit-wrap"><table class="fit-table">
           <thead><tr><th scope="col">Principle</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
           <tbody>
-            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter rules + on-demand skills; Hermes 85% auto-compression</td></tr>
+            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter on-demand skills; Hermes 85% auto-compression</td></tr>
             <tr><td>Artifact-gated state machines</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Charter AI-DLC gates; artifact per stage plus a state file</td></tr>
             <tr><td>Least privilege</td><td>Agents overwriting sources or grading their own work</td><td>Hermes personas; separate plan / build / audit agents</td></tr>
             <tr><td>Model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for atomic work</td></tr>
             <tr><td>Adaptive granularity</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>Decomposer choosing coarse vs. fine</td></tr>
             <tr><td>Closed-loop reflexion</td><td>Repeating the same mistakes</td><td>Epic router confirmations; reflector patching skills</td></tr>
-            <tr><td>Evals over intuition</td><td>Changes judged by gut feel</td><td>IA confidence gate; Story Sundays test gate and A/B; critic-scored trials</td></tr>
+            <tr><td>Evals over intuition</td><td>Changes judged by gut feel</td><td>Charter skill backtests; IA confidence gate; Story Sundays test gate and A/B</td></tr>
           </tbody>
         </table></div>
       </div></details>
     </div>
 
-    <div class="block" id="ai-anatomy">
-      <div class="sec-h"><span class="kicker">Anatomy of a reusable skill</span></div>
+    <details class="more" id="ai-anatomy"><summary>Anatomy of a reusable skill</summary><div class="more-body">
       <div class="anatomy" role="list" aria-label="Skill architecture, in order">
         <div class="anat" role="listitem"><strong>Global steering file</strong><span>always loaded</span></div>
         <div class="anat" role="listitem"><strong>Skill files</strong><span>loaded on match</span></div>
@@ -526,7 +548,7 @@
         <div class="anat a4" role="listitem"><strong>Independent checker</strong><span>verifies output</span></div>
       </div>
       <p class="one-liner" id="ai-portfolio">This site was built the same way: scoped research, build, and fact-check agents.</p>
-    </div>
+    </div></details>
   </div>
 </section>
 
@@ -704,7 +726,8 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Senior Product Manager <span class="dot-sep"></span> Charter Communications <span class="dot-sep"></span> Jul 2025 – Present</p>
-      <h2 id="charter-h">Enterprise delivery through a merger, plus an AI toolchain PMs use.</h2>
+      <h2 id="charter-h">Merger delivery, experimentation, and AI tools the product team shares.</h2>
+      <p class="lede">Account Support Onboarding and Platform product areas.</p>
       <div class="bignums">
         <div class="bignum"><div class="v">$8.25M / qtr</div><div class="k">traffic value, 15 A/B experiments</div></div>
         <div class="bignum"><div class="v">4 yrs → 4 mo</div><div class="k">backlog age, in 6 months</div></div>
@@ -717,7 +740,7 @@
     <div class="block">
       <div class="pdr">
         <div class="card p"><p class="lbl">Problem</p><p>Two customer bases had to land on one platform during a merger.</p></div>
-        <div class="card d"><p class="lbl">What I did</p><p>Ran integration across 8 teams; built a design system and an AI toolchain.</p></div>
+        <div class="card d"><p class="lbl">What I did</p><p>Ran integration across 8 teams; built a design system and shared AI skills.</p></div>
         <div class="card r"><p class="lbl">Result</p><p>Timeline held with no drop in release quality.</p></div>
       </div>
       <details class="more"><summary>More detail</summary><div class="more-body">
@@ -725,10 +748,13 @@
           <li>Directed accounts, support, and onboarding integration across 8 onshore and offshore teams, and carried the highest-risk cutovers myself on nights and weekends.</li>
           <li>Built a design system from scratch on Storybook covering design patterns, performance, and WCAG accessibility; backlog age fell from 4 years to 4 months in 6 months.</li>
           <li>The $8.25M per quarter was measured across 15 homepage A/B experiments on quicklinks and new deep links into revenue-driving products.</li>
-          <li>15 projects in 7 months, spanning authentication, partner streaming integrations, and privacy self-service tooling; 20+ production features across ~30 epics and 265+ stories in under a year.</li>
+          <li>15 projects in 7 months, spanning authentication, partner streaming integrations, and privacy self-service tooling; 20+ production features in under a year.</li>
+          <li><strong>Shared product hub</strong> for Account Support Onboarding and Platform: 23 active and 17 past projects documented, with 4 contributors.</li>
+          <li><strong>Feature library:</strong> 27 features at launch (14 Account Support Onboarding, 13 Platform), each researched by four agents plus an updater; a lessons catalog of 42 lessons from past projects.</li>
+          <li><strong>Release work:</strong> canary setup and reporting for a mobile app create-username step; Android reached 100% of the canary.</li>
           <li>A route-guard refactor with 6 teams: one schema-driven authorization model with a failsafe URL tree.</li>
           <li>Authentication failures −3% after modernizing the mobile biometric login flow.</li>
-          <li>The AI toolchain and its adoption story are on the <a href="#ai">How I build with AI</a> tab.</li>
+          <li>The 73 published skills, backtests, and adopted standards are on the <a href="#ai">How I build with AI</a> tab.</li>
         </ul>
       </div></details>
     </div>
