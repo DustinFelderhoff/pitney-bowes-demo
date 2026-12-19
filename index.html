@@ -41,8 +41,9 @@
   .wordmark { color: #fff; text-decoration: none; font-weight: 760; white-space: nowrap; font-size: .95rem; }
   .wordmark span { color: #a9c9f5; font-weight: 600; }
   .topnav { flex: 1; min-width: 0; }
-  .tabs { display: flex; gap: 4px; list-style: none; margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: thin; }
-  .tab { display: block; padding: 7px 12px; border-radius: 8px; color: #d3e2f6; text-decoration: none; font-size: .84rem; font-weight: 650; white-space: nowrap; }
+  .tabs { display: flex; gap: 2px; list-style: none; margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { display: block; padding: 7px 10px; border-radius: 8px; color: #d3e2f6; text-decoration: none; font-size: .84rem; font-weight: 650; white-space: nowrap; }
   .tab:hover { background: rgba(255, 255, 255, .1); color: #fff; }
   .tab[aria-current="page"] { background: #fff; color: var(--navy); }
   .tab:focus-visible { outline-color: #9ecbff; }
@@ -155,6 +156,27 @@
   .role-mini h4 { margin: 0; font-size: .98rem; color: var(--navy); }
   .role-mini .meta { margin: 2px 0 6px; font-size: .78rem; color: var(--muted); font-weight: 600; }
   .role-mini p { margin: 0; font-size: .9rem; }
+
+  /* ---------- Seven practices (AI tab) ---------- */
+  .prc-intro { margin: 0 0 12px; font-size: .92rem; color: var(--muted); max-width: 860px; }
+  .prc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .prc { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .prc .no { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); }
+  .prc h4 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+  .prc .gloss { margin: 0; font-size: .88rem; color: var(--muted); }
+  .prc .applied { margin: 6px 0 0; font-size: .9rem; background: #f3f6fb; border-radius: 8px; padding: 7px 10px; }
+  .prc .applied b { color: var(--blue-dark); }
+  .prc details { margin-top: 4px; font-size: .86rem; }
+  .prc details > summary { cursor: pointer; color: var(--blue-dark); font-weight: 650; font-size: .82rem; }
+  .prc details ul { margin: 6px 0 0; padding-left: 18px; }
+  .prc details li { margin-bottom: 3px; }
+  .ships { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ships .card { padding: 12px 14px; font-size: .9rem; }
+  .ships .card h4 { margin: 0 0 4px; font-size: .92rem; color: var(--navy); }
+  .ships .card p { margin: 0; }
+  .bignums.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 760px) { .ships, .prc-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .bignums.three { grid-template-columns: 1fr; } }
 
   /* ---------- Simulator ---------- */
   .sim-label { display: flex; gap: 10px; align-items: flex-start; background: #f3f5f9; border: 1px dashed #b6c2d3; border-radius: 12px; padding: 8px 12px; font-size: .84rem; color: #3d4a60; margin-bottom: 10px; }
@@ -415,7 +437,7 @@
     <div class="block">
       <div class="sec-h"><span class="kicker">Explore</span></div>
       <div class="tab-cards">
-        <a class="card tab-card featured" href="#ai"><h4>How I build with AI</h4><p>Tooling other teams trust</p></a>
+        <a class="card tab-card featured" href="#ai"><h4>How I build with AI</h4><p>Seven agent-engineering practices, applied</p></a>
         <a class="card tab-card featured" href="#intelligent-audit"><h4>Intelligent Audit</h4><p>Parser, confidence gate, simulator</p></a>
         <a class="card tab-card" href="#charter"><h4>Charter</h4><p>Merger delivery, experiments, AI toolchain</p></a>
         <a class="card tab-card" href="#nymbl"><h4>Nymbl</h4><p>HIPAA / SOC 2 releases, 42 → 12 onboarding</p></a>
@@ -433,28 +455,92 @@
 <section class="view" id="ai" aria-labelledby="ai-h">
   <div class="vhero feature">
     <div class="wrap">
-      <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Charter Communications</p>
-      <h2 id="ai-h">I build AI tools the product team shares, and I test them against real work.</h2>
-      <div class="bignums">
+      <p class="eyebrow">How I build with AI <span class="dot-sep"></span> Charter Communications and my own agent builds</p>
+      <h2 id="ai-h">Seven established agent-engineering practices I build by, and where I've shipped them.</h2>
+      <div class="bignums three">
         <div class="bignum"><div class="v">73</div><div class="k">skills published to a shared product-team repository</div></div>
-        <div class="bignum"><div class="v">15 of 16</div><div class="k">changes caught replaying a past project</div></div>
+        <div class="bignum"><div class="v">15 of 16</div><div class="k">changes caught in a backtest</div></div>
         <div class="bignum"><div class="v">3</div><div class="k">standards the org adopted</div></div>
-        <div class="bignum"><div class="v">18 steps</div><div class="k">moved to scripts: 3,106 runs, no model tokens</div></div>
       </div>
     </div>
   </div>
   <div class="wrap">
-    <div class="block">
-      <div class="pdr">
-        <div class="card p"><p class="lbl">Problem</p><p>PMs hand-wrote stories and test plans with no shared standard.</p></div>
-        <div class="card d"><p class="lbl">What I did</p><p>Published 73 skills with install scripts, a guide, and one checked contribution path.</p></div>
-        <div class="card r"><p class="lbl">Result</p><p>Another PM contributes; the org adopted three of my standards.</p></div>
+    <div class="block" id="ai-principles">
+      <div class="sec-h"><span class="kicker">The seven practices</span></div>
+      <p class="prc-intro">Established agent-engineering patterns I apply, and where I've applied them.</p>
+      <div class="prc-grid">
+        <div class="card prc">
+          <span class="no">1</span><h4>Progressive disclosure</h4>
+          <p class="gloss">Load context just in time (also called context engineering).</p>
+          <p class="applied"><b>Applied:</b> lean always-on steering with skills loaded on demand at Charter; Hermes Agent auto-compresses context at 85%.</p>
+          <details><summary>More</summary><ul><li>Hermes Agent sorts context into retention classes (critical, durable, session, ephemeral).</li><li>Compact artifacts pass between stages instead of raw conversation logs.</li></ul></details>
+        </div>
+        <div class="card prc">
+          <span class="no">2</span><h4>Durable workflows with approval gates</h4>
+          <p class="gloss">Files are the state, not the chat (checkpointed state; blackboard pattern).</p>
+          <p class="applied"><b>Applied:</b> one artifact per stage plus a state file, so runs survive crashes; AI-DLC gates with handoff contracts.</p>
+          <details><summary>More</summary><ul><li>The AI-driven development lifecycle was co-developed with AWS and run as a pilot, with the PM reviewing at every gate.</li></ul></details>
+        </div>
+        <div class="card prc">
+          <span class="no">3</span><h4>Least-privilege agents</h4>
+          <p class="gloss">Planner, builder, and independent checker (maker–checker; separation of duties).</p>
+          <p class="applied"><b>Applied:</b> Hermes Agent's 4 personas with tool whitelists; the parent verifies every side effect.</p>
+          <details><summary>More</summary><ul><li>Iteration caps and blocked actions per persona; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping.</li><li id="ai-portfolio">This site was built the same way: separate research, build, and fact-check agents with scoped write access.</li></ul></details>
+        </div>
+        <div class="card prc">
+          <span class="no">4</span><h4>Cost-aware model routing</h4>
+          <p class="gloss">Right model for each step, with fallback chains.</p>
+          <p class="applied"><b>Applied:</b> stronger models for synthesis and writing, cheaper tiers for research and checks, automatic fallback on rate limits.</p>
+          <details><summary>More</summary><ul><li>At Charter, 18 repeatable steps moved from the AI assistant into scripts that cost no model tokens: 3,106 runs in the first 16 days of tracking.</li></ul></details>
+        </div>
+        <div class="card prc">
+          <span class="no">5</span><h4>Dynamic task decomposition</h4>
+          <p class="gloss">Coarse or fine-grained, as the task needs.</p>
+          <p class="applied"><b>Applied:</b> a decomposer agent toggles single-pass or sub-task execution by complexity.</p>
+          <details><summary>More</summary><ul><li>Coarse-vs-fine A/B trials, scored by independent critic agents, keep the splits that help and prune the ones that hurt.</li></ul></details>
+        </div>
+        <div class="card prc">
+          <span class="no">6</span><h4>Evaluator–optimizer loops</h4>
+          <p class="gloss">Evaluation scores become updated rules and skills (reflection loop).</p>
+          <p class="applied"><b>Applied:</b> Charter's epic router improved with each PM confirmation; lessons files are patched once on correction.</p>
+          <details><summary>More</summary><ul><li>Every skill and steering file has a lessons file, so everyone gets a correction on update.</li><li>A reflector step distills critic findings into memory and patches skill files.</li></ul></details>
+        </div>
+        <div class="card prc" id="ai-backtest">
+          <span class="no">7</span><h4>Evals-driven development</h4>
+          <p class="gloss">Offline evals, regression backtests, and online telemetry.</p>
+          <p class="applied"><b>Applied:</b> leave-one-out backtests on past projects caught 15 of 16 changes; open questions 219 → 9.</p>
+          <details><summary>More</summary><ul>
+            <li>Leave-one-out, so a lesson cannot grade itself.</li>
+            <li>Portal convergence replay: 15 of 32 changes prevented, 16 more flagged, 1 missed. The second version cut five core documents from 280 KB to 82 KB (my hand-written set was 93 KB), keeping the blocking catches.</li>
+            <li>Defect triage: 12 of 18 known outcomes matched (Account Support Onboarding) and 13 of 19 (Platform).</li>
+            <li>Intelligent Audit's confidence threshold with human review; Story Sundays' four-layer test gate and weekly dual-track A/B.</li>
+          </ul></details>
+        </div>
       </div>
+      <p class="foot-note">Approach shaped by spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC.</p>
+      <details class="more" id="ai-reference"><summary>Quick reference: what each practice prevents</summary><div class="more-body">
+        <div class="fit-wrap"><table class="fit-table">
+          <thead><tr><th scope="col">Practice</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
+          <tbody>
+            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter on-demand skills; Hermes 85% auto-compression</td></tr>
+            <tr><td>Durable workflows with approval gates</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Artifact per stage plus a state file; Charter AI-DLC gates</td></tr>
+            <tr><td>Least-privilege agents</td><td>Agents overwriting sources or grading their own work</td><td>Hermes personas; separate plan / build / check agents</td></tr>
+            <tr><td>Cost-aware model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for checks, fallback</td></tr>
+            <tr><td>Dynamic task decomposition</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>Decomposer choosing coarse vs. fine</td></tr>
+            <tr><td>Evaluator–optimizer loops</td><td>Repeating the same mistakes</td><td>Epic router confirmations; lessons files; reflector patching skills</td></tr>
+            <tr><td>Evals-driven development</td><td>Changes judged by gut feel</td><td>Leave-one-out backtests; IA confidence gate; Story Sundays test gate and A/B</td></tr>
+          </tbody>
+        </table></div>
+      </div></details>
     </div>
 
-    <div class="block" id="ai-tools">
-      <div class="sec-h"><span class="kicker">In the repository</span></div>
-      <p class="tool" style="margin:0">Skills for the AI document chain, ticket writing, cross-team requests, release, and reporting, each with a lessons file.</p>
+    <div class="block">
+      <div class="sec-h"><span class="kicker">Where it ships</span></div>
+      <div class="ships">
+        <div class="card" id="ai-tools"><h4>Tools for other teams</h4><p>73 skills published with install scripts, a guide, and one checked contribution path; another PM contributes.</p></div>
+        <div class="card" id="ai-adoption"><h4>Adoption, twice</h4><p>At Intelligent Audit and Charter: pulled back, trained, made the human the confirmer. Both stuck.</p></div>
+        <div class="card" id="ai-standards"><h4>Standards the org adopted</h4><p>Canary release plan, canary launch record, readout template.</p></div>
+      </div>
       <details class="more"><summary>Repository details</summary><div class="more-body">
         <ul>
           <li><strong>Shared resources repository:</strong> install and update scripts, a guide, and one required contribution path that checks every change and writes the change log. 73 skills, with a section for each of 4 product people; another product manager contributes.</li>
@@ -466,77 +552,14 @@
           <li><strong>Earlier tools:</strong> an epic router (a routing map learned from past tickets, with confidence levels and a confirmation gate); a segment orchestrator that maps each requirement to 5 customer segments with a coverage grid (<a href="#charter-demo">try the traceability demo</a>, invented content); and an AI-driven development lifecycle pilot co-developed with AWS, with AI at each gate and the PM reviewing.</li>
         </ul>
       </div></details>
-    </div>
-
-    <div class="block" id="ai-backtest">
-      <div class="sec-h"><span class="kicker">I test my AI tools against real past projects</span><span class="aside">Leave-one-out replays: a lesson never grades itself.</span></div>
-      <div class="pair">
-        <div class="card neutral"><span class="tag">Portal convergence replay</span><p><strong>15 of 32</strong> changes prevented, 16 more flagged, 1 missed.</p></div>
-        <div class="card neutral"><span class="tag">Second version</span><p>Open questions <strong>219 → 9</strong>; docs 280 KB → 82 KB.</p></div>
-      </div>
-      <details class="more"><summary>More backtests</summary><div class="more-body">
+      <details class="more"><summary>Adoption and standards detail</summary><div class="more-body">
         <ul>
-          <li><strong>Method:</strong> replay a skill on past work and score it against what really happened, with leave-one-out so a lesson cannot grade itself.</li>
-          <li><strong>Notification redesign:</strong> the AI document skills covered 15 of 16 changes the real project had to make by hand.</li>
-          <li><strong>Business and enterprise portal convergence (Platform):</strong> the first skill set would have prevented 15 of 32 changes and flagged 16 more before the vision, missing 1. The second version cut the five core documents from 280 KB to 82 KB (my hand-written set was 93 KB) and open questions from 219 to 9, keeping the blocking catches.</li>
-          <li><strong>Defect triage:</strong> the Account Support Onboarding skill matched 12 of 18 known outcomes; the Platform skill matched 13 of 19.</li>
+          <li><strong>Intelligent Audit:</strong> ops re-checked everything by hand → I pulled back and ran three training sessions → a confidence gate with ops-owned rules; the relaunch stuck.</li>
+          <li><strong>Charter:</strong> correct output sat unused → I pulled back and ran a workshop with 3 guided exercises → AI recommends, the PM confirms; the second wave stuck.</li>
+          <li><strong>Canary release plan:</strong> a required intake item for every project.</li>
+          <li><strong>Canary launch record:</strong> a required step for every canary.</li>
+          <li><strong>Readout template:</strong> the standard milestone for every project with a readout.</li>
         </ul>
-      </div></details>
-    </div>
-
-    <div class="block" id="ai-standards">
-      <div class="sec-h"><span class="kicker">Standards the org adopted</span></div>
-      <div class="tools">
-        <div class="tool"><strong>Canary release plan</strong>: required for every project</div>
-        <div class="tool"><strong>Canary launch record</strong>: required for every canary</div>
-        <div class="tool"><strong>Readout template</strong>: standard milestone for every readout</div>
-      </div>
-    </div>
-
-    <div class="block" id="ai-adoption">
-      <div class="sec-h"><span class="kicker">The differentiator</span><h3>Adoption, twice: same play, both stuck.</h3></div>
-      <div class="pair">
-        <div class="card neutral"><span class="tag">Intelligent Audit</span><p class="flow-line">Ops re-checked everything by hand <span class="arr">→</span> pulled back, three training sessions <span class="arr">→</span> confidence gate; relaunch stuck</p></div>
-        <div class="card neutral"><span class="tag">Charter</span><p class="flow-line">Correct output sat unused <span class="arr">→</span> pulled back, workshop with 3 exercises <span class="arr">→</span> AI recommends, PM confirms; second wave stuck</p></div>
-      </div>
-    </div>
-
-    <div class="block" id="ai-principles">
-      <div class="sec-h"><span class="kicker">Seven principles</span></div>
-      <div class="principles">
-        <div><strong>Progressive disclosure</strong>Load only the context each step needs.</div>
-        <div><strong>Artifact-gated state</strong>Files on disk, not chat, hold state.</div>
-        <div><strong>Least privilege</strong>Narrowest tools; no agent grades itself.</div>
-        <div><strong>Model routing</strong>Match model cost to task complexity.</div>
-        <div><strong>Adaptive granularity</strong>Split tasks only until workers succeed.</div>
-        <div><strong>Closed-loop reflexion</strong>Turn evaluations into updated skills.</div>
-        <div><strong>Evals over intuition</strong>Measure changes against repeatable rubrics.</div>
-      </div>
-      <details class="more"><summary>Where I've applied each principle</summary><div class="more-body">
-        <p>The approach draws on spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC, adapted from building agent systems of my own.</p>
-        <ul>
-          <li><strong>Progressive disclosure:</strong> Charter's shared skills and steering files load only when a task matches; Hermes Agent's retention classes (critical, durable, session, ephemeral) auto-compressing at 85% capacity; a lean global steering file with domain rules in on-demand skill files.</li>
-          <li><strong>Artifact-gated state machines:</strong> Charter AI-DLC gates with defined handoff contracts and PM review; my pipelines write one artifact per stage and update a state file, so runs survive crashes.</li>
-          <li><strong>Least privilege:</strong> Hermes Agent's 4 personas with tool whitelists, iteration caps, and blocked actions; the parent verifies every side effect; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping. Separate planning, building, and auditing agents.</li>
-          <li><strong>Model routing:</strong> stronger paid models for high-synthesis strategy and writing; cheaper or free tiers for atomic research, verification, and simulation, with automatic fallback on rate limits.</li>
-          <li><strong>Adaptive granularity:</strong> a decomposer agent picks single-pass (coarse) or sub-task (fine) execution by complexity.</li>
-          <li><strong>Closed-loop reflexion:</strong> Charter's lessons files, so a correction is written once and everyone gets it on update; the epic router improved with each PM confirmation; a reflector step distills critic findings into memory and patches skill files.</li>
-          <li><strong>Evals over intuition:</strong> Charter skill backtests with leave-one-out replays of past projects; Intelligent Audit's confidence threshold with human review; Story Sundays' four-layer test gate and weekly dual-track A/B; coarse-vs-fine A/B trials scored by independent critic agents.</li>
-        </ul>
-      </div></details>
-      <details class="more" id="ai-reference"><summary>Quick reference: what each principle prevents</summary><div class="more-body">
-        <div class="fit-wrap"><table class="fit-table">
-          <thead><tr><th scope="col">Principle</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
-          <tbody>
-            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter on-demand skills; Hermes 85% auto-compression</td></tr>
-            <tr><td>Artifact-gated state machines</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Charter AI-DLC gates; artifact per stage plus a state file</td></tr>
-            <tr><td>Least privilege</td><td>Agents overwriting sources or grading their own work</td><td>Hermes personas; separate plan / build / audit agents</td></tr>
-            <tr><td>Model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for atomic work</td></tr>
-            <tr><td>Adaptive granularity</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>Decomposer choosing coarse vs. fine</td></tr>
-            <tr><td>Closed-loop reflexion</td><td>Repeating the same mistakes</td><td>Epic router confirmations; reflector patching skills</td></tr>
-            <tr><td>Evals over intuition</td><td>Changes judged by gut feel</td><td>Charter skill backtests; IA confidence gate; Story Sundays test gate and A/B</td></tr>
-          </tbody>
-        </table></div>
       </div></details>
     </div>
 
@@ -547,7 +570,6 @@
         <div class="anat a3" role="listitem"><strong>Artifacts + state file</strong><span>on disk</span></div>
         <div class="anat a4" role="listitem"><strong>Independent checker</strong><span>verifies output</span></div>
       </div>
-      <p class="one-liner" id="ai-portfolio">This site was built the same way: scoped research, build, and fact-check agents.</p>
     </div></details>
   </div>
 </section>
