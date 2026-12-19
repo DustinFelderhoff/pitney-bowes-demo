@@ -443,7 +443,7 @@
         <a class="card tab-card" href="#nymbl"><h4>Nymbl</h4><p>HIPAA / SOC 2 releases, 42 → 12 onboarding</p></a>
         <a class="card tab-card" href="#amp-robotics"><h4>AMP Robotics</h4><p>AI sorting deployments</p></a>
         <a class="card tab-card" href="#earlier-roles"><h4>Earlier roles</h4><p>Operations and manufacturing</p></a>
-        <a class="card tab-card" href="#independent"><h4>Independent builds</h4><p>Story Sundays, Hermes Agent</p></a>
+        <a class="card tab-card" href="#independent"><h4>Independent builds</h4><p>Story Sundays, home automation agents</p></a>
       </div>
     </div>
   </div>
@@ -485,7 +485,7 @@
           <span class="no">3</span><h4>Least-privilege agents</h4>
           <p class="gloss">Planner, builder, and independent checker (maker–checker; separation of duties).</p>
           <p class="applied"><b>Applied:</b> each agent is granted only the tools and write paths it needs: planners read, builders write to their own folder, and an independent checker audits. Each persona has a tool whitelist, and the parent agent verifies every side effect.</p>
-          <details><summary>More</summary><ul><li>In a multi-agent system I built: 4 personas with iteration caps and blocked actions; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping.</li><li>No agent grades its own work or writes to protected source files.</li><li id="ai-portfolio">This site was built the same way: separate research, build, and fact-check agents with scoped write access.</li></ul></details>
+          <details><summary>More</summary><ul><li>In my home automation agents: 4 personas with iteration caps and blocked actions; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping.</li><li>No agent grades its own work or writes to protected source files.</li><li id="ai-portfolio">This site was built the same way: separate research, build, and fact-check agents with scoped write access.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">4</span><h4>Cost-aware model routing</h4>
@@ -517,7 +517,7 @@
           </ul></details>
         </div>
       </div>
-      <p class="foot-note"><b>Harnesses I use:</b> Kiro at work and OpenCode for my own projects, including this site. The approach follows spec-driven workflows and the artifact gates in AWS's AI-DLC.</p>
+      <p class="foot-note"><b>Harnesses I use:</b> Kiro at work, OpenCode for my own projects (including this site), and Hermes Agent for home automation. The approach follows spec-driven workflows and the artifact gates in AWS's AI-DLC.</p>
       <details class="more" id="ai-reference"><summary>Quick reference: what each practice prevents</summary><div class="more-body">
         <div class="fit-wrap"><table class="fit-table">
           <thead><tr><th scope="col">Practice</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
@@ -936,12 +936,12 @@
   <div class="vhero">
     <div class="wrap">
       <p class="eyebrow">Independent builds <span class="dot-sep"></span> 2024 – present</p>
-      <h2 id="indep-h">Products I designed and built myself.</h2>
+      <h2 id="indep-h">What I design and build on my own time.</h2>
       <div class="bignums">
         <div class="bignum"><div class="v">165</div><div class="k">releases in 13 weeks</div><span class="from">Story Sundays</span></div>
         <div class="bignum"><div class="v">0</div><div class="k">data leakage</div><span class="from">Story Sundays</span></div>
-        <div class="bignum"><div class="v">65 / 26</div><div class="k">tools / toolsets audited</div><span class="from">Hermes Agent</span></div>
-        <div class="bignum"><div class="v">0</div><div class="k">unverified-artifact incidents</div><span class="from">Hermes Agent</span></div>
+        <div class="bignum"><div class="v">65 / 26</div><div class="k">tools / toolsets audited</div><span class="from">Home automation agents</span></div>
+        <div class="bignum"><div class="v">0</div><div class="k">unverified-artifact incidents</div><span class="from">Home automation agents</span></div>
       </div>
     </div>
   </div>
@@ -949,12 +949,12 @@
     <div class="block">
       <div class="role-cards two">
         <div class="card role-mini"><h4>Story Sundays</h4><p class="meta">Founder &amp; sole product/engineer · 2024 – present</p><p>Privacy-first family storytelling platform, built alone on a gated test pipeline.</p></div>
-        <div class="card role-mini"><h4>Hermes Agent</h4><p class="meta">Architect &amp; builder · 2025 – 2026</p><p>Multi-agent system with scoped personas and parent-verified handoffs.</p></div>
+        <div class="card role-mini"><h4>Home automation agents</h4><p class="meta">Designed on the Hermes Agent harness · 2025 – 2026</p><p>Multi-agent setup for my home automation, with scoped personas and parent-verified handoffs.</p></div>
       </div>
       <details class="more"><summary>More detail</summary><div class="more-body">
         <h4>Story Sundays</h4>
         <ul><li>Built alone across 8 feature areas on Postgres row-level security, for grandparents who had no private way to pass on family stories.</li><li>A prompt recommendation engine with zero ongoing LLM spend, compared weekly in a dual-track A/B test.</li><li>A four-layer test gate (unit, hooks, integration on real Postgres, end-to-end), added after a green mocked suite still shipped bugs.</li></ul>
-        <h4>Hermes Agent</h4>
+        <h4>Home automation agents (Hermes Agent harness)</h4>
         <ul><li>4 personas, each with a tool whitelist, iteration cap, and blocked actions; a handoff contract makes the parent verify every side effect.</li><li>4 guardrail checks before every tool call; context auto-compresses at 85% capacity.</li></ul>
       </div></details>
     </div>
