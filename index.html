@@ -472,8 +472,8 @@
         <div class="card prc">
           <span class="no">1</span><h4>Progressive disclosure</h4>
           <p class="gloss">Load context just in time (also called context engineering).</p>
-          <p class="applied"><b>Applied:</b> lean always-on steering with skills loaded on demand at Charter; Hermes Agent auto-compresses context at 85%.</p>
-          <details><summary>More</summary><ul><li>Hermes Agent sorts context into retention classes (critical, durable, session, ephemeral).</li><li>Compact artifacts pass between stages instead of raw conversation logs.</li></ul></details>
+          <p class="applied"><b>Applied:</b> in Kiro, steering files keep the always-on rules lean and skills load only when a task needs them. Hermes Agent sorts context into retention classes (critical, durable, session, ephemeral).</p>
+          <details><summary>More</summary><ul><li>The harness decides what the model sees at each step, so the prompt stays small and the rules that matter don't get buried.</li><li>Hermes Agent auto-compresses context at 85% capacity.</li><li>Compact artifacts pass between stages instead of raw conversation logs.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">2</span><h4>Durable workflows with approval gates</h4>
@@ -522,7 +522,7 @@
         <div class="fit-wrap"><table class="fit-table">
           <thead><tr><th scope="col">Practice</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
           <tbody>
-            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Charter on-demand skills; Hermes 85% auto-compression</td></tr>
+            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Kiro steering files + on-demand skills; Hermes retention classes</td></tr>
             <tr><td>Durable workflows with approval gates</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Artifact per stage plus a state file; Charter AI-DLC gates</td></tr>
             <tr><td>Least-privilege agents</td><td>Agents overwriting sources or grading their own work</td><td>Hermes personas; separate plan / build / check agents</td></tr>
             <tr><td>Cost-aware model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Strong models for synthesis, cheaper tiers for checks, fallback</td></tr>
