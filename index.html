@@ -472,37 +472,37 @@
         <div class="card prc">
           <span class="no">1</span><h4>Progressive disclosure</h4>
           <p class="gloss">Load context just in time (also called context engineering).</p>
-          <p class="applied"><b>Applied:</b> in Kiro, steering files keep the always-on rules lean and skills load only when a task needs them. Hermes Agent sorts context into retention classes (critical, durable, session, ephemeral).</p>
-          <details><summary>More</summary><ul><li>The harness decides what the model sees at each step, so the prompt stays small and the rules that matter don't get buried.</li><li>Hermes Agent auto-compresses context at 85% capacity.</li><li>Compact artifacts pass between stages instead of raw conversation logs.</li></ul></details>
+          <p class="applied"><b>Applied:</b> lean always-on steering files, with skills that load only when a task needs them. Context is sorted into retention classes (critical, durable, session, ephemeral).</p>
+          <details><summary>More</summary><ul><li>The harness decides what the model sees at each step, so the prompt stays small and the rules that matter don't get buried.</li><li>Context auto-compresses at 85% capacity.</li><li>Compact artifacts pass between stages instead of raw conversation logs.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">2</span><h4>Durable workflows with approval gates</h4>
           <p class="gloss">Files are the state, not the chat (checkpointed state; blackboard pattern).</p>
-          <p class="applied"><b>Applied:</b> in my OpenCode pipelines, each stage writes one artifact and updates a state file, so a run resumes after a crash instead of starting over. In Kiro, spec stages pass through gates with defined handoffs.</p>
+          <p class="applied"><b>Applied:</b> each pipeline stage writes one artifact and updates a state file, so a run resumes after a crash instead of starting over. Spec stages pass through approval gates with defined handoffs.</p>
           <details><summary>More</summary><ul><li>The AI-driven development lifecycle was co-developed with AWS and run as a pilot, with the PM reviewing at every gate.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">3</span><h4>Least-privilege agents</h4>
           <p class="gloss">Planner, builder, and independent checker (maker–checker; separation of duties).</p>
-          <p class="applied"><b>Applied:</b> in OpenCode, each agent is granted only the tools and write paths it needs: planners read, builders write to their own folder, and an independent checker audits. Hermes Agent enforces a tool whitelist per persona, and the parent verifies every side effect.</p>
-          <details><summary>More</summary><ul><li>Hermes Agent: 4 personas with iteration caps and blocked actions; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping.</li><li>No agent grades its own work or writes to protected source files.</li><li id="ai-portfolio">This site was built the same way: separate research, build, and fact-check agents with scoped write access.</li></ul></details>
+          <p class="applied"><b>Applied:</b> each agent is granted only the tools and write paths it needs: planners read, builders write to their own folder, and an independent checker audits. Each persona has a tool whitelist, and the parent agent verifies every side effect.</p>
+          <details><summary>More</summary><ul><li>In a multi-agent system I built: 4 personas with iteration caps and blocked actions; 65 tools audited across 26 toolsets; zero unverified-artifact incidents since shipping.</li><li>No agent grades its own work or writes to protected source files.</li><li id="ai-portfolio">This site was built the same way: separate research, build, and fact-check agents with scoped write access.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">4</span><h4>Cost-aware model routing</h4>
           <p class="gloss">Right model for each step, with fallback chains.</p>
-          <p class="applied"><b>Applied:</b> the OpenCode harness sends synthesis and writing to stronger models and research and verification to cheaper tiers, with automatic fallback when a model hits a rate limit.</p>
+          <p class="applied"><b>Applied:</b> the harness sends synthesis and writing to stronger models and research and verification to cheaper tiers, with automatic fallback when a model hits a rate limit.</p>
           <details><summary>More</summary><ul><li>Repeatable steps move out of the model entirely: 18 steps converted to scripts that cost no model tokens, with 3,106 runs in the first 16 days of tracking.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">5</span><h4>Dynamic task decomposition</h4>
           <p class="gloss">Coarse or fine-grained, as the task needs.</p>
-          <p class="applied"><b>Applied:</b> in OpenCode, a decomposer agent chooses single-pass or a sub-task directory based on how complex the work is.</p>
+          <p class="applied"><b>Applied:</b> a decomposer agent chooses single-pass or a sub-task directory based on how complex the work is.</p>
           <details><summary>More</summary><ul><li>Coarse-vs-fine A/B trials, scored by independent critic agents, keep the splits that help and prune the ones that hurt.</li></ul></details>
         </div>
         <div class="card prc">
           <span class="no">6</span><h4>Evaluator–optimizer loops</h4>
           <p class="gloss">Evaluation scores become updated rules and skills (reflection loop).</p>
-          <p class="applied"><b>Applied:</b> in OpenCode, a reflector agent turns critic findings into memory and patches skill files after each run. In Kiro, every skill and steering file has a lessons file, so a correction is written once and everyone gets it on update.</p>
+          <p class="applied"><b>Applied:</b> a reflector agent turns critic findings into memory and patches skill files after each run. Every skill and steering file has a lessons file, so a correction is written once and everyone gets it on update.</p>
           <details><summary>More</summary><ul><li>An epic router learned from 240 real tickets over 120 days, with a confirmation gate; accuracy improved with each confirmation.</li></ul></details>
         </div>
         <div class="card prc" id="ai-backtest">
@@ -517,17 +517,17 @@
           </ul></details>
         </div>
       </div>
-      <p class="foot-note">Approach shaped by spec-driven workflows (the Kiro style) and the artifact gates in AWS's AI-DLC.</p>
+      <p class="foot-note"><b>Harnesses I use:</b> Kiro at work and OpenCode for my own projects, including this site. The approach follows spec-driven workflows and the artifact gates in AWS's AI-DLC.</p>
       <details class="more" id="ai-reference"><summary>Quick reference: what each practice prevents</summary><div class="more-body">
         <div class="fit-wrap"><table class="fit-table">
           <thead><tr><th scope="col">Practice</th><th scope="col">What it prevents</th><th scope="col">Where I applied it</th></tr></thead>
           <tbody>
-            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Kiro steering files + on-demand skills; Hermes retention classes</td></tr>
-            <tr><td>Durable workflows with approval gates</td><td>Context rot, lost handoffs, lost work after a crash</td><td>OpenCode artifact per stage + state file; Kiro spec gates</td></tr>
-            <tr><td>Least-privilege agents</td><td>Agents overwriting sources or grading their own work</td><td>OpenCode scoped agent permissions; Hermes tool whitelists</td></tr>
-            <tr><td>Cost-aware model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>OpenCode routing with fallback; scripts for repeatable steps</td></tr>
-            <tr><td>Dynamic task decomposition</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>OpenCode decomposer choosing coarse vs. fine</td></tr>
-            <tr><td>Evaluator–optimizer loops</td><td>Repeating the same mistakes</td><td>OpenCode reflector patching skills; Kiro lessons files</td></tr>
+            <tr><td>Progressive disclosure</td><td>Bloated prompts where instructions get ignored</td><td>Steering files + on-demand skills; context retention classes</td></tr>
+            <tr><td>Durable workflows with approval gates</td><td>Context rot, lost handoffs, lost work after a crash</td><td>Artifact per stage + state file; spec gates</td></tr>
+            <tr><td>Least-privilege agents</td><td>Agents overwriting sources or grading their own work</td><td>Scoped agent permissions; per-persona tool whitelists</td></tr>
+            <tr><td>Cost-aware model routing</td><td>Overspending on simple tasks; stalls on rate limits</td><td>Model routing with fallback; scripts for repeatable steps</td></tr>
+            <tr><td>Dynamic task decomposition</td><td>Over-splitting that loses cohesion, or overloaded workers</td><td>Decomposer choosing coarse vs. fine</td></tr>
+            <tr><td>Evaluator–optimizer loops</td><td>Repeating the same mistakes</td><td>Reflector patching skills; lessons files</td></tr>
             <tr><td>Evals-driven development</td><td>Changes judged by gut feel</td><td>Leave-one-out backtests; IA confidence gate; Story Sundays test gate and A/B</td></tr>
           </tbody>
         </table></div>
