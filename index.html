@@ -373,6 +373,31 @@
   @media (max-width: 520px) {
     .bignums, .tab-cards, .principles, .role-cards, .anatomy { grid-template-columns: 1fr; }
   }
+  /* ---------- For Production Shipping ---------- */
+  .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .ws { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .ws .no { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); }
+  .ws h4 { margin: 0; font-size: 1rem; color: var(--navy); }
+  .ws p { margin: 0; font-size: .88rem; }
+  .ws .need { color: var(--muted); }
+  .ws .need a { font-size: .8rem; }
+  .ws .proof { background: #f3f6fb; border-radius: 8px; padding: 7px 10px; }
+  .ws .proof b { color: var(--navy); }
+  .ws .go { margin-top: auto; font-weight: 700; font-size: .84rem; }
+  .ws .lbl { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; display: block; }
+  .ws .need .lbl { color: var(--red); }
+  .ws .proof .lbl { color: var(--green); }
+  .plan3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .plan3 .card { padding: 12px 14px; font-size: .9rem; }
+  .plan3 h4 { margin: 0 0 4px; font-size: .92rem; color: var(--navy); }
+  .plan3 p { margin: 0; }
+  table.ps-orders { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 640px; }
+  table.ps-orders th { text-align: left; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 7px 8px; border-bottom: 1px solid var(--line); font-weight: 750; }
+  table.ps-orders td { padding: 7px 8px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+  table.ps-orders tr.is-review td { background: #fff9ef; }
+  table.ps-orders .why { display: block; color: var(--muted); font-size: .76rem; }
+  .stats.two { grid-template-columns: repeat(2, minmax(0, 200px)); }
+  @media (max-width: 760px) { .plan3 { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .touch { transition: none; } }
 </style>
 </head>
@@ -385,6 +410,7 @@
     <nav class="topnav" aria-label="Portfolio sections">
       <ul class="tabs" id="tabs">
         <li><a class="tab" href="#overview" data-view="overview">Overview</a></li>
+        <li><a class="tab" href="#production-shipping" data-view="production-shipping">For Production Shipping</a></li>
         <li><a class="tab" href="#ai" data-view="ai">How I build with AI</a></li>
         <li><a class="tab" href="#intelligent-audit" data-view="intelligent-audit">Intelligent Audit</a></li>
         <li><a class="tab" href="#charter" data-view="charter">Charter</a></li>
@@ -416,7 +442,7 @@
       </div>
       <div class="hero-actions">
         <a class="btn-hero" href="#ai">How I build with AI →</a>
-        <a class="btn-hero ghost" href="#intelligent-audit">Intelligent Audit deep-dive</a>
+        <a class="btn-hero ghost" href="#production-shipping">What I'd do in this role</a>
       </div>
     </div>
   </div>
@@ -437,6 +463,7 @@
     <div class="block">
       <div class="sec-h"><span class="kicker">Explore</span></div>
       <div class="tab-cards">
+        <a class="card tab-card featured" href="#production-shipping"><h4>For Production Shipping</h4><p>What I'd do in this role, mapped to proof</p></a>
         <a class="card tab-card featured" href="#ai"><h4>How I build with AI</h4><p>Seven agent-engineering practices, applied</p></a>
         <a class="card tab-card featured" href="#intelligent-audit"><h4>Intelligent Audit</h4><p>Parser, confidence gate, simulator</p></a>
         <a class="card tab-card" href="#charter"><h4>Charter</h4><p>Merger delivery, experiments, AI toolchain</p></a>
@@ -445,6 +472,86 @@
         <a class="card tab-card" href="#earlier-roles"><h4>Earlier roles</h4><p>Operations and manufacturing</p></a>
         <a class="card tab-card" href="#independent"><h4>Independent builds</h4><p>Story Sundays, home automation agents</p></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- FOR PRODUCTION SHIPPING                                           -->
+<!-- ================================================================ -->
+<section class="view" id="production-shipping" aria-labelledby="ps-h">
+  <div class="vhero feature">
+    <div class="wrap">
+      <p class="eyebrow">For Production Shipping <span class="dot-sep"></span> How I read the role from public information</p>
+      <h2 id="ps-h">Turning a modern shipping platform into retained, growing enterprise accounts.</h2>
+      <div class="bignums three">
+        <div class="bignum"><div class="v">6 days → 14 hrs</div><div class="k">troubleshooting time</div><span class="from">Intelligent Audit</span></div>
+        <div class="bignum"><div class="v">$2.6M</div><div class="k">incremental sales across 4 customer sites</div><span class="from">AMP Robotics</span></div>
+        <div class="bignum"><div class="v">5% → 35%</div><div class="k">self-service resolution</div><span class="from">Intelligent Audit</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="block" id="ps-workstreams">
+      <div class="sec-h"><span class="kicker">Five workstreams</span></div>
+      <div class="ws-grid">
+        <div class="card ws"><span class="no">W1</span><h4>Legacy gap closure &amp; migration</h4>
+          <p class="need"><span class="lbl">Needs</span>Close legacy gaps blocking enterprise deals; advance the modern platform. <span class="sub">(role description)</span></p>
+          <p class="proof"><span class="lbl">Proof</span><b>6 days → 14 hrs</b> on a modernized audit stack.</p>
+          <a class="go" href="#intelligent-audit">Intelligent Audit →</a></div>
+        <div class="card ws"><span class="no">W2</span><h4>Carrier, service &amp; origin decisions, plus freight</h4>
+          <p class="need"><span class="lbl">Needs</span>Pick "the right carrier, service and origin for every order," now with LTL. <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/freightshipment" target="_blank" rel="noopener noreferrer">LTL APIs</a></p>
+          <p class="proof"><span class="lbl">Proof</span><b>$16.8B</b> a year of parcel and LTL invoices at 99.95%.</p>
+          <a class="go" href="#ia-audit">The audit I worked on →</a></div>
+        <div class="card ws"><span class="no">W3</span><h4>Vertical packaging without forking</h4>
+          <p class="need"><span class="lbl">Needs</span>Pharma, retail, 3PL and manufacturing on one platform, scoped by division and location. <a href="https://docs.shipping360.pitneybowes.com/openapi/location" target="_blank" rel="noopener noreferrer">Shipping 360 docs</a></p>
+          <p class="proof"><span class="lbl">Proof</span>Worked directly with <b>3PL customers</b> whose accounts had separate sub-clients.</p>
+          <a class="go" href="#ia-fit">Pitney Bowes fit →</a></div>
+        <div class="card ws"><span class="no">W4</span><h4>Deal support &amp; ROI</h4>
+          <p class="need"><span class="lbl">Needs</span>Demos and ROI narratives for field sales. <span class="sub">(role description)</span></p>
+          <p class="proof"><span class="lbl">Proof</span><b>$2.6M</b> incremental sales across 4 sites.</p>
+          <a class="go" href="#amp-robotics">AMP Robotics →</a></div>
+        <div class="card ws"><span class="no">W5</span><h4>Trusted automation &amp; AI</h4>
+          <p class="need"><span class="lbl">Needs</span>AI/ML for carrier selection and predictive shipping. <span class="sub">(role description)</span></p>
+          <p class="proof"><span class="lbl">Proof</span>Confidence gate plus human review; a backtest caught <b>15 of 16</b> changes.</p>
+          <a class="go" href="#ai-backtest">How I build with AI →</a></div>
+      </div>
+    </div>
+
+    <div class="block" id="ps-90-days">
+      <div class="sec-h"><span class="kicker">First 90 days</span><h3>A plan, not a promise.</h3></div>
+      <div class="plan3">
+        <div class="card"><h4>Days 0–30 · Listen</h4><p>Account calls, win/loss notes, usage data; rank legacy gaps by revenue at risk.</p></div>
+        <div class="card"><h4>Days 31–60 · Choose</h4><p>Top 2–3 gaps with engineering; success metrics; the configure-vs-build line.</p></div>
+        <div class="card"><h4>Days 61–90 · Ship</h4><p>First gap closure; one reusable ROI narrative; a human-review standard for automated decisions.</p></div>
+      </div>
+      <p class="one-liner"><strong>Where I'd ramp:</strong> TL, multi-DC network design, ERP/WMS product ownership, 3PL client re-billing, and 21 CFR Part 11.</p>
+    </div>
+
+    <div class="block" id="ps-concept">
+      <div class="sec-h"><span class="kicker">Concept</span><h3>Decide, check, route.</h3></div>
+      <div class="card" style="padding:14px">
+        <div class="sim-label"><span class="mk illus" aria-hidden="true" style="margin-top:4px"></span><div><strong>My concept. Invented data. Not Pitney Bowes software.</strong></div></div>
+        <div class="sim-controls" role="group" aria-label="Concept controls">
+          <div class="ctrl">
+            <label for="psThreshold">Review below <span class="threshold-val" id="psThresholdVal">80%</span></label>
+            <div class="threshold-wrap"><input type="range" id="psThreshold" min="50" max="99" step="1" value="80"></div>
+          </div>
+        </div>
+        <div class="stats two" role="status" aria-live="polite">
+          <div class="stat"><div class="v" id="psAuto">0</div><div class="k">Auto-ship</div></div>
+          <div class="stat"><div class="v" id="psReview">0</div><div class="k">Human review</div></div>
+        </div>
+        <div class="table-scroll"><table class="ps-orders">
+          <thead><tr><th scope="col">Order</th><th scope="col">Origin</th><th scope="col">Carrier · service</th><th scope="col">Confidence</th><th scope="col">Route</th></tr></thead>
+          <tbody id="psRows"></tbody>
+        </table></div>
+      </div>
+      <details class="more"><summary>How the concept works</summary><div class="more-body">
+        <p><strong>Decide:</strong> a rule picks the origin with stock nearest the customer, then the cheapest carrier service that meets the delivery promise.</p>
+        <p><strong>Check:</strong> each decision gets a confidence score from simple signals: verified address, stock in one place, item needing special handling.</p>
+        <p><strong>Route:</strong> below the threshold, the order waits for a person; above it, it ships. It's the same pattern as my <a href="#ia-simulator">invoice simulator</a>, moved before the shipment. Orders, locations, carriers, and scores are invented.</p>
+      </div></details>
     </div>
   </div>
 </section>
@@ -716,6 +823,7 @@
         <div class="row-line"><span><strong>Banking integrations</strong> and GraphQL move</span><span class="arrow" aria-hidden="true">→</span><span>Legacy-to-modern platform migration</span></div>
       </div>
       <p class="row-src">Sources: <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com, Production Shipping</a> · role description.</p>
+      <p class="one-liner">All five workstreams I'd expect this role to drive: <a href="#production-shipping">For Production Shipping</a>.</p>
       <details class="more"><summary>More fit detail</summary><div class="more-body">
         <ul>
           <li><strong>Confidence gate ↔ carrier selection:</strong> Production Shipping is described as automatically picking "the right carrier, service and origin for every order," driven by no-code business rules. Automated decisions earn trust when operators own the rules and uncertain cases are routed rather than guessed.</li>
@@ -1603,6 +1711,45 @@
   });
 
   renderAll();
+
+  /* ==================================================================
+     For Production Shipping concept: decide, check, route.
+     Every order, location, carrier, and score is invented.
+     ================================================================== */
+  (function () {
+    var rowsEl = document.getElementById('psRows');
+    var psSlider = document.getElementById('psThreshold');
+    if (!rowsEl || !psSlider) { return; }
+    var ORDERS = [
+      { id: 'ORD-1001', to: 'Denver, CO', origin: 'DC West', carrier: 'Example Parcel Co. · Ground', conf: 96, why: 'In stock at nearest DC; promise met.' },
+      { id: 'ORD-1002', to: 'Columbus, OH', origin: 'DC East', carrier: 'Sample LTL Freight · LTL', conf: 88, why: '2 pallets; freight class from item data.' },
+      { id: 'ORD-1003', to: 'Austin, TX', origin: 'DC Central', carrier: 'Northwind Parcel · Next day', conf: 72, why: 'Address unverified: suite missing.' },
+      { id: 'ORD-1004', to: 'Miami, FL', origin: 'DC East + DC Central', carrier: 'Example Parcel Co. · Ground', conf: 64, why: 'Stock split across two DCs.' },
+      { id: 'ORD-1005', to: 'Seattle, WA', origin: 'DC West', carrier: 'Harborline Express · 2-day', conf: 91, why: 'Cheapest service meeting the promise.' },
+      { id: 'ORD-1006', to: 'Chicago, IL', origin: 'DC Central', carrier: 'Northwind Parcel · Overnight', conf: 58, why: 'Temperature-controlled item.' }
+    ];
+    function renderPs() {
+      var t = parseInt(psSlider.value, 10);
+      if (isNaN(t)) { t = 80; }
+      document.getElementById('psThresholdVal').textContent = t + '%';
+      var auto = 0, review = 0;
+      rowsEl.innerHTML = ORDERS.map(function (o) {
+        var ok = o.conf >= t;
+        if (ok) { auto++; } else { review++; }
+        return '<tr class="' + (ok ? '' : 'is-review') + '">' +
+          '<td><strong>' + esc(o.id) + '</strong><span class="why">' + esc(o.to) + '</span></td>' +
+          '<td>' + esc(o.origin) + '</td>' +
+          '<td>' + esc(o.carrier) + '<span class="why">' + esc(o.why) + '</span></td>' +
+          '<td>' + o.conf + '%</td>' +
+          '<td>' + (ok ? '<span class="pill pill-green">Auto-ship</span>' : '<span class="pill pill-amber">Human review</span>') + '</td>' +
+          '</tr>';
+      }).join('');
+      document.getElementById('psAuto').textContent = String(auto);
+      document.getElementById('psReview').textContent = String(review);
+    }
+    psSlider.addEventListener('input', renderPs);
+    renderPs();
+  })();
 
   /* Route last, so every widget exists before we scroll to a target. */
   window.addEventListener('hashchange', route);
